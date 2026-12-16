@@ -35,8 +35,8 @@
   depuis le bord droit. « Quitter sans sauvegarder » est aussi mis à part.
 - [x] **Bouton de menu en mode paysage** : il se place à gauche quand un widget
   occupe le coin en haut à droite. « Retour » ferme aussi le menu latéral.
-- [ ] **Carte hors de l'écran en mode paysage** : elle est parfois mal centrée
-  après une rotation. Chercher du côté de `MapViewport.java`.
+- [x] **Carte hors de l'écran après une rotation** : elle restait parfois
+  dessinée à l'ancienne taille de l'écran.
 - [x] **Taille du texte des boutons** : il était plus petit juste après la
   création d'un personnage, jusqu'au redémarrage du jeu.
 - [x] **Barre d'état plus lisible** : jauge de PV colorée, et cadres de l'état
