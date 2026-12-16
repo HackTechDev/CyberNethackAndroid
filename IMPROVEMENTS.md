@@ -31,9 +31,11 @@
 
 ## Confort de jeu
 
-- [ ] **Bouton de menu visible** : le menu latéral ne s'ouvre qu'en glissant
-  depuis le bord droit, un geste qu'Android peut prendre pour « Retour » dans
-  le haut de l'écran.
+- [x] **Bouton de menu visible** : le menu latéral ne s'ouvrait qu'en glissant
+  depuis le bord droit. « Quitter sans sauvegarder » est aussi mis à part.
+- [ ] **Bouton de menu en mode paysage** : vérifier sa place à l'écran.
+- [ ] **Taille du texte des boutons** : il est plus petit juste après la
+  création d'un personnage, jusqu'au redémarrage du jeu.
 - [ ] **Barre d'état plus lisible** : ajouter une jauge de PV colorée et
   réduire le cadre, plus haut que ses trois lignes de texte.
 - [ ] **Choix de la langue dans les réglages** : il faut modifier
