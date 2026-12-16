@@ -391,7 +391,8 @@ Java_com_tbd_forkfront_engine_NetHackIO_RunNetHack(JNIEnv *env, jobject thiz,
     NetHackMain(1, params);
 }
 
-/* Save current game state: called by Java on Activity.onPause() */
+/* Save current game state: requested by Java in
+   Activity.onSaveInstanceState(), then called on the engine thread */
 JNIEXPORT void JNICALL
 Java_com_tbd_forkfront_engine_NetHackIO_SaveNetHackState(JNIEnv *env,
                                                          jobject thiz)

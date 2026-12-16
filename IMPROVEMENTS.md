@@ -27,7 +27,7 @@
 
 ## Mineur
 
-- [ ] **Commentaire inexact dans `win/android/winandroid.c`** : il indique que
+- [x] **Commentaire inexact dans `win/android/winandroid.c`** : il indique que
   `SaveNetHackState` est appelée depuis `onPause()`, alors que c'est depuis
   `onSaveInstanceState()`.
 - [ ] **README de ForkFront** : il parle encore de NetHack 3.6.7 et de l'ancien
