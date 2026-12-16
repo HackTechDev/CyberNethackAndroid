@@ -30,7 +30,7 @@
 		</activity>
 		<activity
 			android:name="com.tbd.forkfront.settings.Settings"
-			android:label="CyberNethackAndroid Settings"
+			android:label="@string/settings_title"
 			android:parentActivityName="com.tbd.forkfront.ForkFront"
 			android:exported="true">
 			<meta-data

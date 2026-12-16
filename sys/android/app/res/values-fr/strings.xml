@@ -15,4 +15,18 @@
     <string name="cmd_cast_spell_desc">Lancer un programme</string>
     <string name="cmd_read_scroll">Lire puce</string>
     <string name="cmd_read_scroll_desc">Lire une puce ou un logiciel</string>
+
+    <string name="settings_title">Réglages de CyberNethackAndroid</string>
+
+    <!-- Same order as tileValues in values/tiles.xml -->
+    <string-array name="tileNames">
+        <item>Absurd</item>
+        <item>Ascii (sans tuiles)</item>
+        <item>Chozo</item>
+        <item>DawnHack</item>
+        <item>Par défaut</item>
+        <item>Geoduck</item>
+        <item>Nevanda</item>
+        <item>Personnalisées (votre propre image)</item>
+    </string-array>
 </resources>

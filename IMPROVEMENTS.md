@@ -32,7 +32,7 @@
 
 - [x] **Traduire ForkFront** : boutons de commande, dialogues, menu latéral,
   barre d'état (`St:`, `Blind`...).
-- [ ] **Traduire le reste de ForkFront** : réglages et configuration de la
+- [x] **Traduire le reste de ForkFront** : réglages et configuration de la
   manette.
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval.
 
