@@ -58,17 +58,17 @@ https://github.com/user-attachments/assets/9ae8ba2b-7f65-4efd-8f7e-309b227151b7
 The port follows a **thick native, thin wrapper** model:
 
 - The vanilla NetHack 5.0.0 engine compiles to a native shared library (`libnethack.so`) via the
-  Android NDK. The core game logic is untouched.
-- A thin JNI bridge (`sys/android/winandroid.c`) connects the engine to the Java UI layer by
+  Android NDK. The core game logic is untouched;
+  the engine only carries a few small, guarded Android blocks.
+- A thin JNI bridge (`win/android/winandroid.c`) connects the engine to the Java UI layer by
   implementing NetHack's standard `window_procs` interface.
-- The UI is implemented by [ForkFront-DS](https://github.com/fancypantalons/ForkFront-Android-DS), a dedicated Android
+- The UI is implemented by [ForkFront-DS](https://github.com/fancypantalons/ForkFront-Android-NG), a dedicated Android
   library that lives in `sys/android/forkfront/` as a Git submodule. It handles rendering, input,
   menus, dialogs, and settings.
 
 For a deeper dive, see the docs in [`DEVEL/`](DEVEL/):
 
-- [Port Overview](DEVEL/android-port-overview.md) — strategy and directory structure
-- [Architecture](DEVEL/port-architecture.md) — data flow and component layers
+- [Architecture](DEVEL/port-architecture.md) — structure, data flow and component layers
 - [Build Guide](DEVEL/android-port-build.md) — full prerequisites and troubleshooting
 
 ---
@@ -77,14 +77,15 @@ For a deeper dive, see the docs in [`DEVEL/`](DEVEL/):
 
 Requirements: JDK 17, Android SDK 34, NDK `21.4.7075529`.
 
+A fresh checkout needs a one-time setup first (submodule, Makefiles, Lua and NDK path); see the
+[Build Guide](DEVEL/android-port-build.md). Then:
+
 ```bash
 cd sys/android
 ./gradlew assembleDebug
 ```
 
 The resulting APK is at `sys/android/app/build/outputs/apk/debug/app-debug.apk`.
-
-See [`DEVEL/android-port-build.md`](DEVEL/android-port-build.md) for full setup instructions.
 
 ---
 
@@ -97,7 +98,7 @@ The UI library, [ForkFront](sys/android/forkfront/README.md), is similarly a har
 in architecture and design philosophy, and while it could not exist without all that previous hard work, I've opted to deviate pretty substantially without a focus on contributing back to the original (now fairly quiet) project.
 
 NetHack itself is the work of the [NetHack Dev Team](https://www.nethack.org/) and a long line of
-contributors stretching back to 1987. See [`README.NetHack`](README.NetHack) for the original
+contributors stretching back to 1987. See [`README.Nethack`](README.Nethack) for the original
 upstream README.
 
 ---

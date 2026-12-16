@@ -18,8 +18,9 @@ Every change should respect the core design philosophy:
 - Interactions should feel native to Android, not like a ported desktop UI.
 - Configurability is a feature. Don't hard-code what can reasonably be a preference.
 - Fullscreen and immersive mode are always on. Don't add opt-outs.
-- The vanilla NetHack engine is untouched. Android-specific logic lives exclusively in
-  `sys/android/`. Do not modify `src/` or `include/` unless fixing a genuine engine bug.
+- The NetHack engine stays as close to vanilla as possible. Android-specific logic lives in
+  `sys/android/`, `win/android/` and `include/androidconf.h`. Do not modify other files in `src/`
+  or `include/` unless fixing a genuine engine bug or adding a small hook guarded by `ANDROID`.
 
 ### Opening an Issue First
 
@@ -32,11 +33,10 @@ This project is primarily C (the NetHack engine and JNI bridge) and Java (the An
 
 ### C Style
 
-All C code in `sys/android/` must follow the NetHack project's conventions:
+All C code in `sys/android/` and `win/android/` must follow the NetHack project's conventions:
 
 - 4-space indentation, no tabs.
-- K&R-style function declarations: return type and name on one line, argument types before the
-  opening brace.
+- ANSI function definitions: return type, declarator and opening brace each on their own line.
 - 78-character line limit.
 
 See [`DEVEL/code_style.txt`](DEVEL/code_style.txt) for the exhaustive reference.
@@ -92,7 +92,7 @@ refactor(androidmain): replace exit() with longjmp for lifecycle control
 
 ### Submitting a PR
 
-- Open PRs against `master`.
+- Open PRs against `NetHack-5.0.0-android`.
 - Write a clear PR description: what changed, why, and what a reviewer should focus on.
   Reference related issues with `Fixes #123`.
 - PRs should be complete and reviewable on submission. No work-in-progress PRs.

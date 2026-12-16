@@ -1,69 +1,119 @@
 # Amphitere Port Architecture
 
-This document provides a detailed overview of the Amphitere port's architecture, designed to guide developers and AI agents in navigating and modifying the codebase.
+How the Amphitere Android port is put together on top of NetHack 5.0.0. For
+build instructions, see [android-port-build.md](android-port-build.md).
 
-## 1. Architectural Philosophy: The Clean Overlay
-The port follows a **Clean Overlay** strategy. This means:
-*   The core NetHack source tree (`src/`, `include/`, `dat/`, etc.) remains identical to the vanilla 5.0.0 release.
-*   All Android-specific logic is contained within the `sys/android/` directory.
-*   The port interacts with the engine via the standard NetHack `window_procs` interface, avoiding invasive changes to the game logic.
+## 1. Overview
+
+The port follows a "thick native, thin wrapper" model. The NetHack engine is
+compiled into a native shared library (`libnethack.so`), and a Java
+application provides the UI. The two communicate over JNI, through NetHack's
+standard `window_procs` interface.
+
+It is a **clean overlay**: Android code is kept apart from the engine, and the
+few changes the engine needs are small and guarded by `ANDROID` or
+`ANDROID_GRAPHICS`.
 
 ## 2. Repository Structure
-The project is split across two primary components:
 
-### A. Amphitere (The Host)
-*   **Role**: Contains the NetHack engine, the native bridge, and the Android application shell.
-*   **Key Locations**:
-    *   `src/`, `include/`: Vanilla NetHack engine.
-    *   `sys/android/`: Native bridge (`winandroid.c`), Android main entry (`androidmain.c`), and build logic (`Makefile.*`).
-    *   `sys/android/app/`: The Android Gradle module, manifest, and resources.
+### Amphitere (this repository)
 
-### B. ForkFront-Android (The UI Library)
-*   **Role**: A dedicated Android library that implements the actual User Interface (Map rendering, Menus, Input handling).
-*   **Integration**: Managed as a **Git Submodule** in `sys/android/forkfront/`.
-*   **Local Development**: Integrated via Gradle **Composite Build** (`includeBuild`). Any changes made in `sys/android/forkfront/` will be picked up during the main APK build.
-*   **Key Package**: `com.tbd.forkfront`
+| Path | Role |
+| :--- | :--- |
+| `src/`, `include/`, `dat/`, `util/` | NetHack 5.0.0 engine, data and build tools |
+| `win/android/winandroid.c` | JNI bridge and window port (`android_procs`) |
+| `sys/android/androidmain.c` | Engine entry point (`NetHackMain`), exit and startup logic |
+| `sys/android/androidunix.c` | Unix-like system glue |
+| `include/androidconf.h` | Engine configuration for Android |
+| `sys/unix/hints/android.500` | Compiler, flags and link rule for `libnethack.so` |
+| `sys/android/app/` | Gradle application module: manifest, resources, assets |
 
-## 3. Component Layers & Data Flow
+Engine files that contain Android-specific blocks:
 
-### Layer 1: The Native Engine (C)
-The game logic runs in a native background thread. It knows nothing about Android; it only knows it is calling functions in a `window_procs` struct named `and_procs`.
+- `include/global.h`: includes `androidconf.h`
+- `include/winprocs.h`, `src/windows.c`: register the window port
+- `src/cfgfiles.c`: configuration file lookup
+- `src/files.c`: listing of saved and still-running games
 
-### Layer 2: The JNI Bridge (`winandroid.c`)
-This C file implements the `and_procs` interface.
-*   **Initialization**: `Java_com_tbd_forkfront_NetHackIO_RunNetHack` caches JNI Method IDs for Java callbacks.
-*   **Event Translation**: When the engine calls `and_putstr(wid, attr, text)`, the bridge calls the corresponding Java method `putString` on the `NetHackIO` instance.
+### ForkFront (the UI library)
 
-### Layer 3: The IO & State Management (Java)
-Located in `com.tbd.forkfront`:
-*   **`NetHackIO.java`**: The low-level JNI interface. It spawns the `nh_thread` and hosts the callback methods invoked by the C bridge.
-*   **`NH_Handler.java`**: An interface defining the callbacks from the engine.
-*   **`NH_State.java`**: The "Brain" of the UI. It implements `NH_Handler` and coordinates between the game engine's requests and the various UI components.
+The UI lives in a separate repository, included as a Git submodule in
+`sys/android/forkfront/`. Gradle includes it as a composite build
+(`includeBuild`), so local changes there are picked up by the APK build.
 
-### Layer 4: The UI Display (Java/Android)
-*   **`NHW_Map.java`**: Handles tile-based rendering of the game map.
-*   **`NHW_Message.java`**: Manages the message log/top line.
-*   **`NHW_Status.java`**: Displays player stats (HP, AC, Gold, etc.).
-*   **`NHW_Menu.java` / `NH_Dialog.java`**: Handles NetHack's various menu and text windows using Android Fragments/Dialogs.
-*   **`Input.java` / `SoftKeyboard.java`**: Manages touch events, gestures, and the virtual keyboard.
+Java sources are under `lib/src/com/tbd/forkfront/`.
+
+## 3. Layers and Data Flow
+
+### Native engine (C)
+
+The game runs on a background thread. It knows nothing about Android; it only
+calls functions in the `window_procs` struct named `android_procs`.
+
+### JNI bridge (`winandroid.c`)
+
+Each `and_*` function implements one `window_procs` operation by calling a
+Java method. For example, `and_putstr` calls `putString` on the `NetHackIO`
+instance.
+
+`Java_com_tbd_forkfront_engine_NetHackIO_RunNetHack` looks up the Java methods
+by name and signature. If a required one is missing, it logs the failure and
+returns without starting the game.
+
+### Engine interface (Java, package `engine`)
+
+- `NetHackIO`: owns the engine thread (`nh_thread`) and receives the calls
+  from the bridge. It posts UI work to the main thread, and queues player
+  input for the engine thread.
+- `NH_Handler`: interface defining the engine's callbacks.
+- `NhEngineCallbacks`: implements `NH_Handler` on the main thread.
+- `NetHackViewModel`: creates the engine and state objects and keeps them
+  alive when the activity is recreated.
+
+### UI (Java)
+
+- `NH_State`: coordinates the UI components.
+- `window/map/`: map rendering and input (`NHW_Map`, `Tileset`).
+- `window/message/`: message log and status (`NHW_Message`, `NHW_Status`).
+- `window/menu/`, `window/text/`, `dialog/`: menus, text windows and dialogs.
+- `gamepad/`, `input/`: gamepad bindings, touch and key handling.
+- `widgets/`: the configurable on-screen overlay.
 
 ## 4. Execution Lifecycle
-1.  **Launch**: `AndroidManifest.xml` starts `com.tbd.forkfront.ForkFront` (the main Activity).
-2.  **Startup**: `ForkFront` creates an `NH_State` instance.
-3.  **Engine Start**: `NH_State` tells `NetHackIO` to `start()`.
-4.  **Native Boot**: `NetHackIO` spawns a thread that calls the native `RunNetHack`.
-5.  **Game Loop**: The engine runs its loop, sending UI updates back through the JNI bridge to `NH_State`, which updates the Android Views.
+
+1. The manifest starts the `com.tbd.forkfront.ForkFront` activity.
+2. `NetHackViewModel` creates `NetHackIO` and `NH_State`.
+3. `NH_State` calls `NetHackIO.start()` with the data directory.
+4. The engine thread loads the native library and calls `RunNetHack`, which
+   changes to the data directory and calls `NetHackMain`.
+5. The engine runs its game loop, sending UI updates through the bridge.
+6. When the game ends, `nethack_exit()` uses `longjmp` to return to
+   `NetHackMain`, and from there to Java, which then ends the process.
 
 ## 5. Build System
-The build is a hybrid process managed by Gradle:
-1.  **Native Setup**: Gradle invokes `sys/android/setup.sh` to configure the source tree.
-2.  **Utility Compilation**: `Makefile.utl` builds host-side tools (`makedefs`, etc.).
-3.  **Data Compilation**: `Makefile.dat` uses the host tools to compile dungeons and data into `assets/nethackdir/`.
-4.  **Native Library**: `Makefile.src` compiles the C engine and bridge into `libnethack.so` using the Android NDK.
-5.  **APK Packaging**: Gradle bundles the assets, the native library, and the Java code into the final APK.
+
+Gradle's `buildNative` task (`sys/android/app/build.gradle`) runs before every
+APK build:
+
+1. Runs `sys/unix/setup.sh` with the `android.500` hints file if
+   `src/Makefile` is missing.
+2. Builds the host tools (`makedefs`, `dlb`, `tilemap`) with `gcc`.
+3. Generates `src/tile.c` and packs the game data into `dat/nhdat`.
+4. Removes host objects, then runs `make android-all` to compile Lua and the
+   engine with the NDK.
+5. Copies `libnethack.so` to `app/libs/<abi>/` and the data files to
+   `app/assets/nethackdir/`.
+
+Gradle then packages the APK and aligns it for 16KB pages.
 
 ## 6. Key Files for Modification
-*   **Adding a JNI Callback**: Modify `winandroid.c` (C), `NetHackIO.java` (Java), and `NH_Handler.java` (Interface).
-*   **Changing UI Layout**: Modify `ForkFront-Android`'s layout XMLs and `NH_State.java`.
-*   **Updating Engine Logic**: Modify the core C files in `src/` (standard NetHack development).
-*   **Adjusting Build Flags**: Modify `sys/android/Makefile.src`.
+
+- **Adding an engine-to-UI callback**: `win/android/winandroid.c`, then
+  `NetHackIO.java`, `NH_Handler.java` and `NhEngineCallbacks.java` in
+  ForkFront.
+- **Changing the UI**: the ForkFront submodule.
+- **Changing engine features for Android**: `include/androidconf.h`.
+- **Changing native build flags**: `sys/unix/hints/android.500`, then re-run
+  `setup.sh`.
+- **Adding a packed data file**: the `dlb` file list in
+  `sys/android/app/build.gradle`.
