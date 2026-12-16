@@ -21,9 +21,9 @@
 
 ## Ambiance cyberpunk
 
-- [ ] **Habillage néon** : fond sombre, boutons et barre d'état cyan et
-  magenta, à la place du blanc et du gris. Concerne surtout les couleurs de
-  ForkFront.
+- [x] **Habillage néon** : fond sombre, boutons et barre d'état cyan et
+  magenta, à la place du blanc et du gris.
+- [ ] **Captures du README** : seule celle du jeu montre l'habillage néon.
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval
   (parchemin pour une puce, fiole pour un stim). Commencer par les objets de
   départ et les rôles.

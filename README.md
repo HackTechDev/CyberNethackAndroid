@@ -34,7 +34,7 @@ et un appareil `arm64-v8a`.
 
 ### Thème cyberpunk
 
-Seuls les textes changent : les règles du jeu et le format des sauvegardes
+Seuls les textes et les couleurs changent : les règles du jeu et le format des sauvegardes
 restent ceux de NetHack 5.0.0.
 
 | NetHack | CyberNethackAndroid |
@@ -45,6 +45,9 @@ restent ceux de NetHack 5.0.0.
 | baguette | implant |
 | anneau | module |
 | magicien | Netrunner |
+
+L'application a aussi un habillage néon, cyan et magenta sur fond sombre. Le thème
+clair reste disponible dans **Réglages > Thème**.
 
 Les images de la carte sont encore celles du monde médiéval. Le thème est décrit
 dans [CYBERPUNK.md](CYBERPUNK.md).

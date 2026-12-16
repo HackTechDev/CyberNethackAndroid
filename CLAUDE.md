@@ -68,6 +68,7 @@ Imported from a separate PC project (`NetHack-5.0.0`, branch `cybernethack`), wi
 - Bump `sys/android/app/assets/ver` when data files change, or existing installs keep the old ones. Change only the last digit: a new tens digit replaces the player's `defaults.nh`, and a new hundreds digit deletes saves.
 - Do not run `make update-po` here: the Qt, X11 and curses sources are missing, so their strings would be dropped.
 - Text drawn by ForkFront is in its `res/values/strings.xml` and `res/values-fr/`, and follows the phone's language, not the `language` option. `sys/android/app/res/values-fr/` overrides it with the Cyberpunk words. Its `tileNames` array must stay in the same order as `tileValues`.
+- The neon look is the app's dark theme: `sys/android/app/res/values-night/colors.xml` overrides ForkFront's colors (`md_theme_*`, `nh_*`). Keep ForkFront's own defaults neutral, since the English branch uses them.
 
 ## Commits
 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neon look: cyan and magenta on a night blue background -->
+<resources>
+    <color name="md_theme_primary">#00E5FF</color>
+    <color name="md_theme_onPrimary">#00222A</color>
+    <color name="md_theme_primaryContainer">#004E5C</color>
+    <color name="md_theme_onPrimaryContainer">#B8F6FF</color>
+    <color name="md_theme_secondary">#9FB4FF</color>
+    <color name="md_theme_onSecondary">#101B45</color>
+    <color name="md_theme_secondaryContainer">#29356B</color>
+    <color name="md_theme_onSecondaryContainer">#DDE3FF</color>
+    <color name="md_theme_tertiary">#FF4FD8</color>
+    <color name="md_theme_onTertiary">#3D0030</color>
+    <color name="md_theme_tertiaryContainer">#6B0055</color>
+    <color name="md_theme_onTertiaryContainer">#FFD7F3</color>
+    <color name="md_theme_error">#FF5C7A</color>
+    <color name="md_theme_onError">#40000F</color>
+    <color name="md_theme_errorContainer">#7A0022</color>
+    <color name="md_theme_onErrorContainer">#FFD9DF</color>
+    <color name="md_theme_background">#070914</color>
+    <color name="md_theme_onBackground">#E6F1FF</color>
+    <color name="md_theme_surface">#0B0E1C</color>
+    <color name="md_theme_onSurface">#E6F1FF</color>
+    <color name="md_theme_surfaceVariant">#232A47</color>
+    <color name="md_theme_onSurfaceVariant">#AEBBDA</color>
+    <color name="md_theme_surfaceContainerLowest">#05060D</color>
+    <color name="md_theme_surfaceContainerLow">#0E1224</color>
+    <color name="md_theme_surfaceContainer">#12172C</color>
+    <color name="md_theme_surfaceContainerHigh">#171D36</color>
+    <color name="md_theme_surfaceContainerHighest">#1E2544</color>
+    <color name="md_theme_outline">#4A6FA5</color>
+    <color name="md_theme_outlineVariant">#2A3558</color>
+    <color name="md_theme_surfaceTint">#00E5FF</color>
+    <color name="nh_dialog_scrim">#B3000000</color>
+    <color name="nh_game_background">#05060D</color>
+    <color name="nh_system_bar">@color/md_theme_background</color>
+    <color name="nh_button_text">@color/md_theme_onSurface</color>
+    <color name="nh_button_stroke">@color/md_theme_primary</color>
+    <color name="nh_status_title">@color/md_theme_tertiary</color>
+    <color name="nh_status_label">@color/md_theme_primary</color>
+
+    <!-- Same order as in ForkFront -->
+    <array name="nh_palette">
+        <item>#FF5A6380</item> <!-- CLR_BLACK -->
+        <item>#FFFF3B5C</item> <!-- CLR_RED -->
+        <item>#FF2EE66B</item> <!-- CLR_GREEN -->
+        <item>#FFC98A3C</item> <!-- CLR_BROWN -->
+        <item>#FF4D8DFF</item> <!-- CLR_BLUE -->
+        <item>#FFD94BFF</item> <!-- CLR_MAGENTA -->
+        <item>#FF00C8E0</item> <!-- CLR_CYAN -->
+        <item>#FFA9B4CC</item> <!-- CLR_GRAY -->
+        <item>#FFE6F1FF</item> <!-- NO_COLOR -->
+        <item>#FFFF8A1F</item> <!-- CLR_ORANGE -->
+        <item>#FF7CFF6B</item> <!-- CLR_BRIGHT_GREEN -->
+        <item>#FFFFE94A</item> <!-- CLR_YELLOW -->
+        <item>#FF7DB4FF</item> <!-- CLR_BRIGHT_BLUE -->
+        <item>#FFFF5CE1</item> <!-- CLR_BRIGHT_MAGENTA -->
+        <item>#FF3DF5FF</item> <!-- CLR_BRIGHT_CYAN -->
+        <item>#FFFFFFFF</item> <!-- CLR_WHITE -->
+    </array>
+</resources>

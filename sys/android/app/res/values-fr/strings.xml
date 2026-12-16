@@ -29,4 +29,11 @@
         <item>Nevanda</item>
         <item>Personnalisées (votre propre image)</item>
     </string-array>
+
+    <!-- Same order as themeValues in ForkFront's values.xml -->
+    <string-array name="themeNames">
+        <item>Clair</item>
+        <item>Néon (sombre)</item>
+        <item>Comme le système</item>
+    </string-array>
 </resources>

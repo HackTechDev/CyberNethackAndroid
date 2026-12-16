@@ -14,4 +14,6 @@
 	<string name="hearseRoles">Arc|Bar|Cav|Hea|Kni|Mon|Pri|Rog|Ran|Sam|Tou|Val|Wiz</string>
 	<string name="hearseNethackVersion">54</string>
 	<string name="settings_title">CyberNethackAndroid Settings</string>
+	<!-- Dark: the neon look -->
+	<string name="default_theme_mode" translatable="false">2</string>
 </resources>
