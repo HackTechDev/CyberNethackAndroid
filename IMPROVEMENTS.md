@@ -34,10 +34,13 @@
 - [x] **Bouton de menu visible** : le menu latéral ne s'ouvrait qu'en glissant
   depuis le bord droit. « Quitter sans sauvegarder » est aussi mis à part.
 - [ ] **Bouton de menu en mode paysage** : vérifier sa place à l'écran.
-- [ ] **Taille du texte des boutons** : il est plus petit juste après la
+- [x] **Taille du texte des boutons** : il était plus petit juste après la
   création d'un personnage, jusqu'au redémarrage du jeu.
-- [ ] **Barre d'état plus lisible** : ajouter une jauge de PV colorée et
-  réduire le cadre, plus haut que ses trois lignes de texte.
+- [x] **Barre d'état plus lisible** : jauge de PV colorée, et cadres de l'état
+  et des messages ajustés au texte.
+- [ ] **Vérifier en jouant** : la jauge quand le personnage est blessé (jaune,
+  orange, rouge), et la taille du texte des boutons après la création d'un
+  personnage.
 - [ ] **Choix de la langue dans les réglages** : il faut modifier
   `defaults.nh` à la main. Les boutons suivent la langue du téléphone ; ils
   pourraient suivre ce choix.
