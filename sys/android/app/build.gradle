@@ -95,7 +95,8 @@ task buildNative(type: Exec) {
         // Generate src/tile.c from the host tilemap binary.
         "( cd util && ./tilemap ) && " +
         // Generate the loose data files (data, rumors, oracles, ...).
-        "make -C dat && " +
+        // "options" is not part of the default target but is packed below.
+        "make -C dat all options && " +
         // Pack the librarian payload into dat/nhdat. The file list mirrors
         // DATDLB in sys/unix/Makefile.top and the macOS Xcode project.
         "( cd dat && LC_ALL=C ../util/dlb cf nhdat " +
@@ -119,11 +120,11 @@ task buildNative(type: Exec) {
         // Refresh assets/nethackdir: ship nhdat plus the few files NetHack
         // still reads outside the librarian.
         "ASSET_DIR=sys/android/app/assets/nethackdir && " +
+        "mkdir -p \$ASSET_DIR && " +
         "find \$ASSET_DIR -maxdepth 1 -name '*.lua' -delete && " +
         "for f in bogusmon data engrave epitaph oracles options quest.lua rumors tribute " +
                  "help hh cmdhelp keyhelp history opthelp optmenu usagehlp wizhelp dungeon.lua; do " +
             "rm -f \$ASSET_DIR/\$f; done && " +
-        "mkdir -p \$ASSET_DIR && " +
         "cp dat/nhdat \$ASSET_DIR/nhdat && " +
         "cp dat/symbols \$ASSET_DIR/symbols && " +
         "cp dat/license \$ASSET_DIR/license && " +
