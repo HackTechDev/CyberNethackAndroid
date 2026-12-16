@@ -53,7 +53,9 @@ override GAME =
 NETHACK_SO = libnethack.so
 
 # Shared library link flags.
-SO_LFLAGS = -shared -Wl,-soname,libnethack.so
+# NDK r21 links for 4KB pages by default; devices with 16KB pages need
+# the segments aligned to 16KB. This also works on 4KB devices.
+SO_LFLAGS = -shared -Wl,-soname,libnethack.so -Wl,-z,max-page-size=16384
 WINLIB =
 LIBS = -lm -llog
 
