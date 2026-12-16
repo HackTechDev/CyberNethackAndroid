@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cyberpunk vocabulary, replacing ForkFront's plain French (same words as
-     po/themes/fr@cyber.po) -->
+<!-- The Cyberpunk words are in values-fr-rXC -->
 <resources>
-    <string name="cat_magic">Programmes</string>
-    <string name="cmd_zap_wand">Implant</string>
-    <string name="cmd_zap_wand_desc">Utiliser un implant</string>
-    <string name="cmd_put_on_accessory">Module</string>
-    <string name="cmd_put_on_accessory_desc">Mettre un module ou une amulette</string>
-    <string name="cmd_remove_accessory">Ôter mod.</string>
-    <string name="cmd_remove_accessory_desc">Ôter un module ou une amulette</string>
-    <string name="cmd_quaff_potion">Prendre stim</string>
-    <string name="cmd_quaff_potion_desc">Prendre un stim</string>
-    <string name="cmd_cast_spell">Programme</string>
-    <string name="cmd_cast_spell_desc">Lancer un programme</string>
-    <string name="cmd_read_scroll">Lire puce</string>
-    <string name="cmd_read_scroll_desc">Lire une puce ou un logiciel</string>
-
     <string name="settings_title">Réglages de CyberNethackAndroid</string>
 
     <!-- Same order as tileValues in values/tiles.xml -->
@@ -35,5 +20,13 @@
         <item>Clair</item>
         <item>Néon (sombre)</item>
         <item>Comme le système</item>
+    </string-array>
+
+    <!-- Same order as languageValues in values/config.xml -->
+    <string-array name="languageNames">
+        <item>Par défaut (selon defaults.nh)</item>
+        <item>Français (Cyberpunk)</item>
+        <item>Français (classique)</item>
+        <item>English</item>
     </string-array>
 </resources>

@@ -77,18 +77,13 @@ Ce qui reste à faire est noté dans [IMPROVEMENTS.md](IMPROVEMENTS.md).
 
 ## Changer de langue
 
-Le jeu démarre en français cyberpunk. Pour changer, ouvrez
-**Réglages > Modifier le fichier d'options** et ajoutez une de ces lignes :
+Dans **Réglages > Langue**, choisissez le français Cyberpunk, le français classique ou
+l'anglais. Le choix vaut pour le jeu et pour les boutons, et s'applique au prochain
+démarrage du jeu.
 
-```
-OPTIONS=language:fr@cyber
-OPTIONS=language:fr
-OPTIONS=language:en
-```
-
-Elles donnent, dans l'ordre : le thème cyberpunk, le français sans le thème, et
-l'anglais. Les boutons et les réglages suivent la langue du téléphone, pas cette
-option.
+Avec « Par défaut », le jeu suit l'option `language` de `defaults.nh` (`fr@cyber`, `fr` ou
+`en`), et les boutons suivent la langue du téléphone. Sans cette option, le jeu est en
+français Cyberpunk.
 
 ## Les branches
 

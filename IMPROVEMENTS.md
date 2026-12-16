@@ -33,7 +33,8 @@
 
 - [x] **Bouton de menu visible** : le menu latéral ne s'ouvrait qu'en glissant
   depuis le bord droit. « Quitter sans sauvegarder » est aussi mis à part.
-- [ ] **Bouton de menu en mode paysage** : vérifier sa place à l'écran.
+- [ ] **Bouton de menu en mode paysage** : il recouvre le bouton de commande en
+  haut à droite. Le placer ailleurs.
 - [x] **Taille du texte des boutons** : il était plus petit juste après la
   création d'un personnage, jusqu'au redémarrage du jeu.
 - [x] **Barre d'état plus lisible** : jauge de PV colorée, et cadres de l'état
@@ -41,9 +42,8 @@
 - [ ] **Vérifier en jouant** : la jauge quand le personnage est blessé (jaune,
   orange, rouge), et la taille du texte des boutons après la création d'un
   personnage.
-- [ ] **Choix de la langue dans les réglages** : il faut modifier
-  `defaults.nh` à la main. Les boutons suivent la langue du téléphone ; ils
-  pourraient suivre ce choix.
+- [x] **Choix de la langue dans les réglages** : français Cyberpunk, français
+  classique ou anglais, pour le jeu et pour les boutons.
 - [ ] **Aide au premier lancement** : expliquer les gestes et le vocabulaire du
   thème (stim, puce, implant...).
 

@@ -67,7 +67,8 @@ Imported from a separate PC project (`NetHack-5.0.0`, branch `cybernethack`), wi
 - `make android-i18n` builds the catalogs and translated data with the host `makedefs`. Translated data files go into `nhdat`; the `.mo` files are separate assets.
 - Bump `sys/android/app/assets/ver` when data files change, or existing installs keep the old ones. Change only the last digit: a new tens digit replaces the player's `defaults.nh`, and a new hundreds digit deletes saves.
 - Do not run `make update-po` here: the Qt, X11 and curses sources are missing, so their strings would be dropped.
-- Text drawn by ForkFront is in its `res/values/strings.xml` and `res/values-fr/`, and follows the phone's language, not the `language` option. `sys/android/app/res/values-fr/` overrides it with the Cyberpunk words. Its `tileNames` array must stay in the same order as `tileValues`.
+- The Language setting (`GameLanguage.java` in ForkFront) passes `language:<lang>` to the engine through `NETHACKOPTIONS`, which overrides `defaults.nh`, and puts the interface in the same language. Without a choice, the engine follows `defaults.nh` and the interface follows the phone. It applies when the game starts.
+- Text drawn by ForkFront is in its `res/values/strings.xml` and `res/values-fr/`. The Cyberpunk words are in `sys/android/app/res/values-fr-rXC/`: XC is a private region code standing for the theme (`fr@cyber`). `sys/android/app/res/values-fr/` holds the app's other French text. Its `tileNames` array must stay in the same order as `tileValues`.
 - The neon look is the app's dark theme: `sys/android/app/res/values-night/colors.xml` overrides ForkFront's colors (`md_theme_*`, `nh_*`). Keep ForkFront's own defaults neutral, since the English branch uses them.
 
 ## Commits

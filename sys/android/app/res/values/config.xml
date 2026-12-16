@@ -16,4 +16,19 @@
 	<string name="settings_title">CyberNethackAndroid Settings</string>
 	<!-- Dark: the neon look -->
 	<string name="default_theme_mode" translatable="false">2</string>
+	<!-- Same as NHI18N_DEFAULT_LANG in include/unixconf.h -->
+	<string name="default_language" translatable="false">fr@cyber</string>
+	<string-array name="languageNames">
+		<item>Default (as in defaults.nh)</item>
+		<item>Français (Cyberpunk)</item>
+		<item>Français (classique)</item>
+		<item>English</item>
+	</string-array>
+	<!-- Catalogs in assets/nethackdir; "en" needs none -->
+	<string-array name="languageValues" translatable="false">
+		<item></item>
+		<item>fr@cyber</item>
+		<item>fr</item>
+		<item>en</item>
+	</string-array>
 </resources>
