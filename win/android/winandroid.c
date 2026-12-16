@@ -1696,9 +1696,14 @@ and_status_update(int idx, genericptr_t ptr, int chg, int percent, int color,
 
     /* BL_WEAPON, BL_ARMOR, BL_TERRAIN and all regular fields: pass as string */
     if (text && status_activefields[idx]) {
-        /* BL_GOLD: skip \GXXXXNNNN glyph encoding prefix */
-        if (idx == BL_GOLD && text[0] == '\\')
-            text += 10;
+        /* BL_GOLD is "$:123" or "\GXXXXNNNN:123"; pass only the amount,
+           since the Java side adds its own "$:" label */
+        if (idx == BL_GOLD) {
+            char *colon = strchr(text, ':');
+
+            if (colon)
+                text = colon + 1;
+        }
 
         /* Cache color for the C-side status rendering path */
         status_colors[idx] = color;
