@@ -11,7 +11,7 @@ Design principles, the UI component map and general constraints are in AGENTS.md
 From the repo root (a fresh checkout has none of this):
 
 ```bash
-git submodule update --init sys/android/forkfront   # SSH URL; required, Gradle includes it as a composite build
+git submodule update --init sys/android/forkfront   # required, Gradle includes it as a composite build
 sh sys/unix/setup.sh sys/unix/hints/android.500     # generates the (gitignored) Makefiles
 make fetch-lua                                      # downloads Lua into lib/
 ```
@@ -67,7 +67,7 @@ Imported from a separate PC project (`NetHack-5.0.0`, branch `cybernethack`), wi
 - `make android-i18n` builds the catalogs and translated data with the host `makedefs`. Translated data files go into `nhdat`; the `.mo` files are separate assets.
 - Bump `sys/android/app/assets/ver` when data files change, or existing installs keep the old ones. Change only the last digit: a new tens digit replaces the player's `defaults.nh`, and a new hundreds digit deletes saves.
 - Do not run `make update-po` here: the Qt, X11 and curses sources are missing, so their strings would be dropped.
-- Labels drawn by ForkFront (command buttons, settings, `St:`, condition names) are still English.
+- Text drawn by ForkFront is in its `res/values/strings.xml` and `res/values-fr/`, and follows the phone's language, not the `language` option. `sys/android/app/res/values-fr/` overrides it with the Cyberpunk words. The settings and gamepad screens are still English.
 
 ## Commits
 

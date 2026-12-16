@@ -30,8 +30,10 @@
 
 ## Traduction
 
-- [ ] **Traduire ForkFront** : boutons de commande, réglages, libellés de la
-  barre d'état (`St:`, `Blind`...). Demande un fork du sous-module.
+- [x] **Traduire ForkFront** : boutons de commande, dialogues, menu latéral,
+  barre d'état (`St:`, `Blind`...).
+- [ ] **Traduire le reste de ForkFront** : réglages et configuration de la
+  manette.
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval.
 
 ## Mineur
