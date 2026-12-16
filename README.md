@@ -1,111 +1,135 @@
 # CyberNethackAndroid
 
-A fork of [Amphitere](https://github.com/fancypantalons/Amphitere) by fancypantalons.
+[English version](README.en.md) : le README d'origine du projet.
 
-A modernized Android port of [NetHack 5.0.0](https://www.nethack.org/), built for touchscreens and
-physical gamepads. This is a personal, in-development project — expect rough edges, but also expect
-it to keep getting better.
+**NetHack 5.0.0 sur Android, en français et dans un monde cyberpunk.**
 
-This project wouldn't exist if not for the [gurrhack Nethack-Android port](https://github.com/gurrhack/NetHack-Android/) so first and foremost, all credit goes to Martin Gurr and his many contributors. This project wouldn't exist if not for their efforts.
+CyberNethackAndroid est un fork d'[Amphitere](https://github.com/fancypantalons/Amphitere),
+de fancypantalons, un portage Android moderne de [NetHack](https://www.nethack.org/)
+pensé pour l'écran tactile et la manette. Cette version ajoute une traduction
+française, un thème cyberpunk et plusieurs corrections.
 
-Releases (APK downloads) of the original Amphitere are posted on its
-[GitHub releases page](https://github.com/fancypantalons/Amphitere/releases).
+Le projet est en cours de développement. **Il demande Android 13 ou plus récent**
+et un appareil `arm64-v8a`.
 
-**Requires Android 13 or later.**
+## Captures d'écran
 
-## Design Philosophy
+| Le jeu | L'inventaire | Le choix du personnage |
+|:---:|:---:|:---:|
+| <img src="doc/captures/jeu.png" width="240" alt="La carte du jeu, la barre d'état et les boutons de commande en français"> | <img src="doc/captures/inventaire.png" width="240" alt="L'inventaire, avec des puces, des logiciels, des stims et des implants"> | <img src="doc/captures/personnage.png" width="240" alt="Le choix du personnage : sam, Netrunneuse humaine neutre"> |
 
-This port is built around a few firm ideas:
+| Les réglages | La configuration de la manette |
+|:---:|:---:|
+| <img src="doc/captures/reglages.png" width="240" alt="L'écran des réglages en français"> | <img src="doc/captures/manette.png" width="240" alt="La liste des boutons de la manette et de leurs commandes"> |
 
-- **Touch and gamepad first.** A physical keyboard or mouse should never be required for gameplay.
-  Navigation, commands, and menus all work through touch gestures or a physical gamepad. The soft
-  keyboard only appears for text entry.
-- **Native Android experience.** This port tries to create a gaming experience that feels natural and not like a soft keyboard bolted onto a terminal-native game. In this way it borrows a lot from my work on
-  [NetHackDS](https://github.com/fancypantalons/NetHack).
-- **Radical configurability.** NetHack is a deep game. The interface must accommodate diverse
-  playstyles rather than enforcing a single correct way to play.
-- **Always fullscreen and immersive.** It's a game. There's no good reason to give up screen real
-  estate.
+## Ce qui a été modifié
 
-## Showcase
+### Traduction française
 
-### Portrait — Touch Mode
+- **Le jeu** : messages, menus, noms des objets et des monstres, aide et autres
+  fichiers de données, avec les accents et les accords. Environ 15 200 textes sur
+  17 100 sont traduits ; les autres s'affichent en anglais.
+- **L'interface** : boutons de commande, barre d'état, dialogues, menu latéral,
+  réglages et configuration de la manette.
 
-Like the [original project this is based on](https://github.com/gurrhack/NetHack-Android/), this port supports tapping to control as well as a widget overlay system allowing for deep customization:
+### Thème cyberpunk
 
-https://github.com/user-attachments/assets/64e5a21e-5a46-4c18-8045-59dd401f6e3b
+Seuls les textes changent : les règles du jeu et le format des sauvegardes
+restent ceux de NetHack 5.0.0.
 
-### Landscape — Touch Mode
+| NetHack | CyberNethackAndroid |
+|---|---|
+| potion | stim |
+| parchemin | puce |
+| grimoire | logiciel |
+| baguette | implant |
+| anneau | module |
+| magicien | Netrunner |
 
-Orientation-specific layouts allow for unique portrait and landscape layouts.
+Les images de la carte sont encore celles du monde médiéval. Le thème est décrit
+dans [CYBERPUNK.md](CYBERPUNK.md).
 
-https://github.com/user-attachments/assets/24721591-48c7-439e-9c49-92b2c60238ce
+### Corrections
 
-### Dual Screen — Gamepad
+- **États du personnage** : les 30 états de NetHack 5.0 sont reconnus. Avant, un
+  personnage aveugle était affiché « Slime ».
+- **Or** : la barre d'état affiche `$:0` au lieu de `$::0`.
+- **Réglages** : le lissage des tuiles et l'affichage de secours ne sont plus liés.
+- **Confirmations** : la protection contre les appuis accidentels marche aussi avec
+  les questions traduites (« Vraiment... ? »).
+- **Pages mémoire de 16 Ko** : la bibliothèque native est alignée pour les appareils
+  Android qui les utilisent. Cela n'a pas encore été testé sur un tel appareil.
+- **Compilation** : elle fonctionne depuis une copie neuve du dépôt.
 
-In truth the reason this port exists is because I wanted something I could play on my Ayn Thor, so this port includes first-class support for dual-screen devices and gamepads:
+### Projet
 
-https://github.com/user-attachments/assets/9ed3e8fd-cebb-450d-806b-4d1c1f3b3503
+- L'application s'appelle CyberNethackAndroid et a son propre identifiant,
+  `dev.hacktech.cybernethackandroid`. Elle s'installe donc à côté d'Amphitere, sans
+  partager ses sauvegardes.
+- Le script `compileCyberNethackAndroid.sh` compile l'application en une commande.
+- L'interface vient d'un [fork de ForkFront](https://github.com/HackTechDev/ForkFront-Android-NG),
+  relié au projet comme sous-module Git.
 
-### Overlay Editor
+Ce qui reste à faire est noté dans [IMPROVEMENTS.md](IMPROVEMENTS.md).
 
-The overlay system is designed to allow the user to relocate nearly any on-screen element, allowing for deep customization:
+## Changer de langue
 
-https://github.com/user-attachments/assets/9ae8ba2b-7f65-4efd-8f7e-309b227151b7
+Le jeu démarre en français cyberpunk. Pour changer, ouvrez
+**Réglages > Modifier le fichier d'options** et ajoutez une de ces lignes :
 
----
-
-## Architecture
-
-The port follows a **thick native, thin wrapper** model:
-
-- The vanilla NetHack 5.0.0 engine compiles to a native shared library (`libnethack.so`) via the
-  Android NDK. The core game logic is untouched;
-  the engine only carries a few small, guarded Android blocks.
-- A thin JNI bridge (`win/android/winandroid.c`) connects the engine to the Java UI layer by
-  implementing NetHack's standard `window_procs` interface.
-- The UI is implemented by [a fork of ForkFront-DS](https://github.com/HackTechDev/ForkFront-Android-NG), a dedicated Android
-  library that lives in `sys/android/forkfront/` as a Git submodule. It handles rendering, input,
-  menus, dialogs, and settings.
-
-For a deeper dive, see the docs in [`DEVEL/`](DEVEL/):
-
-- [Architecture](DEVEL/port-architecture.md) — structure, data flow and component layers
-- [Build Guide](DEVEL/android-port-build.md) — full prerequisites and troubleshooting
-
----
-
-## Building from Source
-
-Requirements: JDK 17, Android SDK 34, NDK `21.4.7075529`.
-
-A fresh checkout needs a one-time setup first (submodule, Makefiles, Lua and NDK path); see the
-[Build Guide](DEVEL/android-port-build.md). Then:
-
-```bash
-cd sys/android
-./gradlew assembleDebug
+```
+OPTIONS=language:fr@cyber
+OPTIONS=language:fr
+OPTIONS=language:en
 ```
 
-The resulting APK is at `sys/android/app/build/outputs/apk/debug/app-debug.apk`.
+Elles donnent, dans l'ordre : le thème cyberpunk, le français sans le thème, et
+l'anglais. Les boutons et les réglages suivent la langue du téléphone, pas cette
+option.
 
----
+## Les branches
 
-## Origins
+| Branche | Contenu |
+|---|---|
+| `cyberpunk-fr` | version française avec le thème cyberpunk |
+| `CyberNetHack-5.0.0-android` | version anglaise, avec les mêmes corrections |
 
-This project is a hard fork of [NetHack-Android](https://github.com/gurrhack/NetHack-Android) by
-gurrhack, which provided the original native bridge and build system for NetHack 5.0.0 on Android.
-The UI library, [ForkFront](sys/android/forkfront/README.md), is similarly a hard fork of gurrhack's
-[ForkFront-Android](https://github.com/gurrhack/ForkFront-Android). Both forks diverge substantially
-in architecture and design philosophy, and while it could not exist without all that previous hard work, I've opted to deviate pretty substantially without a focus on contributing back to the original (now fairly quiet) project.
+## Compiler l'application
 
-NetHack itself is the work of the [NetHack Dev Team](https://www.nethack.org/) and a long line of
-contributors stretching back to 1987. See [`README.Nethack`](README.Nethack) for the original
-upstream README.
+Il faut un JDK 17, `gcc`, `make`, `curl`, les outils gettext (`msgfmt`, `msgcat`), le SDK
+Android 34 et le NDK `21.4.7075529`.
 
----
+```bash
+git clone -b cyberpunk-fr https://github.com/HackTechDev/CyberNethackAndroid.git
+cd CyberNethackAndroid
+./compileCyberNethackAndroid.sh
+```
 
-## Contributing
+L'option `--install-sdk` installe les composants manquants du SDK (plusieurs Go).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The [ForkFront submodule](sys/android/forkfront/) has its
-own [CONTRIBUTING.md](sys/android/forkfront/CONTRIBUTING.md) with the same conventions.
+Pour installer l'application sur un appareil branché en USB :
+
+```bash
+adb install -r sys/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Les détails et le dépannage sont dans le [guide de compilation](DEVEL/android-port-build.md),
+et le fonctionnement du portage dans le [document d'architecture](DEVEL/port-architecture.md),
+tous deux en anglais.
+
+## Origines et remerciements
+
+- [NetHack](https://www.nethack.org/), de la NetHack DevTeam et de ses contributeurs
+  depuis 1987. Son README est dans [README.Nethack](README.Nethack).
+- [NetHack-Android](https://github.com/gurrhack/NetHack-Android) et
+  [ForkFront-Android](https://github.com/gurrhack/ForkFront-Android), de gurrhack, à
+  l'origine du portage Android.
+- [Amphitere](https://github.com/fancypantalons/Amphitere) et sa version de ForkFront, de
+  fancypantalons, dont ce projet est le fork. Des vidéos de l'interface sont dans le
+  [README d'origine](README.en.md).
+
+NetHack est distribué sous la [licence générale publique de NetHack](dat/license).
+
+## Contribuer
+
+Les règles sont dans [CONTRIBUTING.md](CONTRIBUTING.md), en anglais.
