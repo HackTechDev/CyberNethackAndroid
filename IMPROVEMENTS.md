@@ -48,6 +48,15 @@
   classique ou anglais, pour le jeu et pour les boutons.
 - [ ] **Aide au premier lancement** : expliquer les gestes et le vocabulaire du
   thème (stim, puce, implant...).
+- [ ] **Export et import des sauvegardes** : un bouton dans les réglages pour
+  copier sa partie ailleurs et la reprendre. Désinstaller l'application risque
+  de faire perdre les parties.
+- [ ] **Alerte de PV bas** : une vibration et un bord d'écran rouge sous 30 % de
+  PV, avec un réglage pour la couper.
+- [ ] **Jauge de Pm** : une deuxième barre fine sous la jauge de PV, pour les
+  personnages qui lancent des programmes.
+- [ ] **Historique des morts** : un écran avec les anciens personnages, leur
+  score et la cause de leur mort, à partir du fichier `record`.
 
 ## À vérifier
 
