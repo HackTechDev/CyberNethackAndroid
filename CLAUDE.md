@@ -11,7 +11,7 @@ Design principles, the UI component map and general constraints are in AGENTS.md
 From the repo root (a fresh checkout has none of this):
 
 ```bash
-git submodule update --init sys/android/forkfront   # SSH URL; required, Gradle includes it as a composite build
+git submodule update --init sys/android/forkfront   # required, Gradle includes it as a composite build
 sh sys/unix/setup.sh sys/unix/hints/android.500     # generates the (gitignored) Makefiles
 make fetch-lua                                      # downloads Lua into lib/
 ```

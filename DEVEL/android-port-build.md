@@ -18,12 +18,8 @@ These steps are required once per fresh checkout, and again any time you switch 
 git submodule update --init sys/android/forkfront
 ```
 
-The submodule uses an SSH URL, which requires a GitHub account with an SSH key.
-To fetch it over HTTPS instead, run this first:
-
-```bash
-git config submodule.sys/android/forkfront.url https://github.com/fancypantalons/ForkFront-Android-NG.git
-```
+The submodule is this project's fork of ForkFront. In a checkout older than
+this fork, run `git submodule sync sys/android/forkfront` first.
 
 ### 2. Configure the SDK and NDK
 

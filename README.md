@@ -64,7 +64,7 @@ The port follows a **thick native, thin wrapper** model:
   the engine only carries a few small, guarded Android blocks.
 - A thin JNI bridge (`win/android/winandroid.c`) connects the engine to the Java UI layer by
   implementing NetHack's standard `window_procs` interface.
-- The UI is implemented by [ForkFront-DS](https://github.com/fancypantalons/ForkFront-Android-NG), a dedicated Android
+- The UI is implemented by [a fork of ForkFront-DS](https://github.com/HackTechDev/ForkFront-Android-NG), a dedicated Android
   library that lives in `sys/android/forkfront/` as a Git submodule. It handles rendering, input,
   menus, dialogs, and settings.
 
