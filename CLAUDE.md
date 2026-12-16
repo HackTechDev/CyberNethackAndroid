@@ -28,7 +28,7 @@ Run from `sys/android/`:
 ./gradlew clean                    # also runs `make clean` at the repo root
 ./gradlew lint
 ./gradlew connectedAndroidTest     # instrumented tests; needs a device or emulator
-./gradlew connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.hacktechdev.cybernethackandroid.SmokeTest#testLibraryLoading
+./gradlew connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.hacktech.cybernethackandroid.SmokeTest#testLibraryLoading
 ```
 
 `SmokeTest` (library loading and JNI linkage) is the only automated test here; other changes are verified by playing. The `test/*.lua` files are upstream engine tests, run inside the game in wizard mode with `#wizloadlua`, and need a build without DLB.

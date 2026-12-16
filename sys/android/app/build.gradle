@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace 'com.hacktechdev.cybernethackandroid'
+  namespace 'dev.hacktech.cybernethackandroid'
   compileSdk 34
   buildToolsVersion "35.0.0"
 
@@ -17,7 +17,7 @@ android {
   }
 
   defaultConfig {
-    applicationId 'com.hacktechdev.cybernethackandroid'
+    applicationId 'dev.hacktech.cybernethackandroid'
     minSdk 33
     targetSdk 34
     versionName '5.0.0-2'
