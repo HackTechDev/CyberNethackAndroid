@@ -16,6 +16,31 @@
     public.
   - Conserver une copie de la clé : sans elle, Android refuse d'installer les
     mises à jour par-dessus une version existante.
+- [ ] **Publier l'APK sur GitHub** (Releases), une fois la clé créée : les
+  joueurs n'auront plus besoin de compiler le projet.
+
+## Ambiance cyberpunk
+
+- [ ] **Habillage néon** : fond sombre, boutons et barre d'état cyan et
+  magenta, à la place du blanc et du gris. Concerne surtout les couleurs de
+  ForkFront.
+- [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval
+  (parchemin pour une puce, fiole pour un stim). Commencer par les objets de
+  départ et les rôles.
+- [ ] **Icône et écran de démarrage** aux couleurs du thème.
+
+## Confort de jeu
+
+- [ ] **Bouton de menu visible** : le menu latéral ne s'ouvre qu'en glissant
+  depuis le bord droit, un geste qu'Android peut prendre pour « Retour » dans
+  le haut de l'écran.
+- [ ] **Barre d'état plus lisible** : ajouter une jauge de PV colorée et
+  réduire le cadre, plus haut que ses trois lignes de texte.
+- [ ] **Choix de la langue dans les réglages** : il faut modifier
+  `defaults.nh` à la main. Les boutons suivent la langue du téléphone ; ils
+  pourraient suivre ce choix.
+- [ ] **Aide au premier lancement** : expliquer les gestes et le vocabulaire du
+  thème (stim, puce, implant...).
 
 ## À vérifier
 
@@ -24,7 +49,11 @@
 - [ ] **Hearse** (partage de fichiers bones) : `config.xml` annonce encore
   `Gurr Android Nethack 3.6.0` comme client et `54` comme version de NetHack.
   Vérifier ces valeurs pour NetHack 5.0.0.
-
+- [ ] **`SmokeTest`** : ce test (`./gradlew connectedAndroidTest`) n'a pas encore
+  été lancé. Sauvegarder d'abord les parties : il peut désinstaller
+  l'application à la fin.
+- [ ] **Compilation automatique** à chaque push (GitHub Actions), pour repérer
+  tout de suite une erreur.
 - [ ] **Traduction sur Android** : jouer une partie complète en `fr@cyber` et
   relever les textes restés en anglais ou coupés.
 
@@ -34,7 +63,8 @@
   barre d'état (`St:`, `Blind`...).
 - [x] **Traduire le reste de ForkFront** : réglages et configuration de la
   manette.
-- [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval.
+- [ ] **Finir `po/fr.po`** : 1 905 textes ne sont pas traduits. Trier d'abord
+  ceux qui apparaissent vraiment sur Android.
 
 ## Mineur
 
