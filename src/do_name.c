@@ -12,6 +12,14 @@ staticfn boolean alreadynamed(struct monst *, char *, char *) NONNULLPTRS;
 staticfn void do_oname(struct obj *) NONNULLARG1;
 staticfn char *docall_xname(struct obj *) NONNULLARG1;
 staticfn void namefloorobj(void);
+#ifdef NHI18N
+staticfn boolean i18n_feminine(const char *);
+staticfn boolean i18n_elides(const char *, const char *);
+staticfn const char *i18n_adjective(const char *, boolean);
+staticfn char *x_monnam_i18n(struct monst *, char *, int, const char *,
+                             boolean, boolean, boolean, boolean, boolean,
+                             const char *);
+#endif
 
 #define NUMMBUF 5
 
@@ -163,6 +171,12 @@ alreadynamed(struct monst *mtmp, char *monnambuf, char *usrbuf)
         boolean name_not_title = (has_mgivenname(mtmp)
                                   || type_is_pname(mtmp->data)
                                   || mtmp->isshk);
+        if (i18n_active())
+            pline(name_not_title
+                      ? _("%s would rather keep the current name.")
+                      : _("%s would rather keep the current title."),
+                  upstart(monnambuf));
+        else
         pline("%s would rather keep %s existing %s.", upstart(monnambuf),
               is_rider(mtmp->data) ? "its" : mhis(mtmp),
               name_not_title ? "name" : "title");
@@ -177,7 +191,7 @@ alreadynamed(struct monst *mtmp, char *monnambuf, char *usrbuf)
                /* catch trying to name "the priest of Crom" as "Crom" */
                || ((p = strstri(monnambuf, " of ")) != 0
                    && fuzzymatch(usrbuf, p + 4, " -_", TRUE))) {
-        if (is_rider(mtmp->data)) {
+        if (is_rider(mtmp->data) || i18n_active()) {
             /* avoid gendered pronoun for riders */
             pline("%s is already called that.", upstart(monnambuf));
         } else {
@@ -219,6 +233,11 @@ do_mgivenname(void)
         if (u.usteed && canspotmon(u.usteed)) {
             mtmp = u.usteed;
         } else {
+            if (i18n_active())
+                pline(_("This %s creature is called %s and cannot be "
+                        "renamed."),
+                      C_("feminine", beautiful()), svp.plname);
+            else
             pline("This %s creature is called %s and cannot be renamed.",
                   beautiful(), svp.plname);
             return;
@@ -247,7 +266,7 @@ do_mgivenname(void)
         return;
     }
     /* special case similar to the one in lookat() */
-    Sprintf(qbuf, "What do you want to call %s?",
+    Sprintf(qbuf, _("What do you want to call %s?"),
             distant_monnam(mtmp, ARTICLE_THE, monnambuf));
     /* use getlin() to get a name string from the player */
     if (!name_from_player(buf, qbuf,
@@ -299,9 +318,17 @@ do_oname(struct obj *obj)
         return;
     }
 
-    Sprintf(qbuf, "What do you want to name %s ",
-            is_plural(obj) ? "these" : "this");
-    (void) safe_qbuf(qbuf, qbuf, "?", obj, xname, simpleonames, "item");
+    if (i18n_active()) {
+        /* "Quel nom voulez-vous donner @à %s ?" with the definite article
+           of the translated name, contracted since getlin() won't do it */
+        Snprintf(qbuf, sizeof qbuf, _("What do you want to name %s?"),
+                 the(xname(obj)));
+        i18n_contract(qbuf);
+    } else {
+        Sprintf(qbuf, "What do you want to name %s ",
+                is_plural(obj) ? "these" : "this");
+        (void) safe_qbuf(qbuf, qbuf, "?", obj, xname, simpleonames, "item");
+    }
     /* use getlin() to get a name string from the player */
     if (!name_from_player(buf, qbuf, safe_oname(obj)))
         return;
@@ -522,32 +549,32 @@ docallcmd(void)
     any = cg.zeroany;
     any.a_char = 'm'; /* group accelerator 'C' */
     add_menu(win, &nul_glyphinfo, &any, abc ? 0 : any.a_char, 'C',
-             ATR_NONE, clr, "a monster", MENU_ITEMFLAGS_NONE);
+             ATR_NONE, clr, _("a monster"), MENU_ITEMFLAGS_NONE);
     if (gi.invent) {
         /* we use y and n as accelerators so that we can accept user's
            response keyed to old "name an individual object?" prompt */
         any.a_char = 'i'; /* group accelerator 'y' */
         add_menu(win, &nul_glyphinfo, &any, abc ? 0 : any.a_char, 'y',
-                 ATR_NONE, clr, "a particular object in inventory",
+                 ATR_NONE, clr, _("a particular object in inventory"),
                  MENU_ITEMFLAGS_NONE);
         any.a_char = 'o'; /* group accelerator 'n' */
         add_menu(win, &nul_glyphinfo, &any, abc ? 0 : any.a_char, 'n',
-                 ATR_NONE, clr, "the type of an object in inventory",
+                 ATR_NONE, clr, _("the type of an object in inventory"),
                  MENU_ITEMFLAGS_NONE);
     }
     any.a_char = 'f'; /* group accelerator ',' (or ':' instead?) */
     add_menu(win, &nul_glyphinfo, &any, abc ? 0 : any.a_char, ',',
-             ATR_NONE, clr, "the type of an object upon the floor",
+             ATR_NONE, clr, _("the type of an object upon the floor"),
              MENU_ITEMFLAGS_NONE);
     any.a_char = 'd'; /* group accelerator '\' */
     add_menu(win, &nul_glyphinfo, &any, abc ? 0 : any.a_char, '\\',
-             ATR_NONE, clr, "the type of an object on discoveries list",
+             ATR_NONE, clr, _("the type of an object on discoveries list"),
              MENU_ITEMFLAGS_NONE);
     any.a_char = 'a'; /* group accelerator 'l' */
     add_menu(win, &nul_glyphinfo, &any, abc ? 0 : any.a_char, 'l',
-             ATR_NONE, clr, "record an annotation for the current level",
+             ATR_NONE, clr, _("record an annotation for the current level"),
              MENU_ITEMFLAGS_NONE);
-    end_menu(win, "What do you want to name?");
+    end_menu(win, _("What do you want to name?"));
     if (select_menu(win, PICK_ONE, &pick_list) > 0) {
         ch = pick_list[0].item.a_char;
         free((genericptr_t) pick_list);
@@ -564,12 +591,12 @@ docallcmd(void)
         do_mgivenname();
         break;
     case 'i': /* name an individual object in inventory */
-        obj = getobj("name", name_ok, GETOBJ_PROMPT);
+        obj = getobj(NC_("verb", "name"), name_ok, GETOBJ_PROMPT);
         if (obj)
             do_oname(obj);
         break;
     case 'o': /* name a type of object in inventory */
-        obj = getobj("call", call_ok, GETOBJ_NOFLAGS);
+        obj = getobj(NC_("verb", "call"), call_ok, GETOBJ_NOFLAGS);
         if (obj) {
             /* behave as if examining it in inventory;
                this might set dknown if it was picked up
@@ -645,11 +672,11 @@ docall(struct obj *obj)
 
     if (obj->oclass == POTION_CLASS && obj->fromsink)
         /* fromsink: kludge, meaning it's sink water */
-        Sprintf(qbuf, "Call a stream of %s fluid:",
-                OBJ_DESCR(objects[obj->otyp]));
+        Snprintf(qbuf, sizeof qbuf, _("Call a stream of %s fluid:"),
+                 _(OBJ_DESCR(objects[obj->otyp])));
     else
-        (void) safe_qbuf(qbuf, "Call ", ":", obj,
-                         docall_xname, simpleonames, "thing");
+        (void) safe_qbuf(qbuf, _("Call "), _(":"), obj,
+                         docall_xname, simpleonames, _("thing"));
     /* pointer to old name */
     uname_p = &(objects[obj->otyp].oc_uname);
     /* use getlin() to get a name string from the player */
@@ -675,9 +702,20 @@ docall(struct obj *obj)
         update_inventory();
 }
 
+#if 0
+/* forms of the messages of namefloorobj() given to objnam_fmt() */
+C_("feminine", "That %s can't be assigned a type name.")
+C_("plural", "That %s can't be assigned a type name.")
+C_("feminine plural", "That %s can't be assigned a type name.")
+C_("feminine", "You don't know that %s well enough to name it.")
+C_("plural", "You don't know that %s well enough to name it.")
+C_("feminine plural", "You don't know that %s well enough to name it.")
+#endif
+
 staticfn void
 namefloorobj(void)
 {
+    const char *gram_nm;
     coord cc;
     int glyph;
     char buf[BUFSZ];
@@ -703,6 +741,11 @@ namefloorobj(void)
     }
     if (!obj) {
         /* "under you" is safe here since there's no object to hide under */
+        if (i18n_active())
+            pline(u_at(cc.x, cc.y)
+                      ? _("There doesn't seem to be any object under you.")
+                      : _("There doesn't seem to be any object there."));
+        else
         There("doesn't seem to be any object %s.",
               u_at(cc.x, cc.y) ? "under you" : "there");
         return;
@@ -712,9 +755,11 @@ namefloorobj(void)
        would yield "glorkum" so we need to handle it explicitly; it will
        always fail the Hallucination test and pass the !callable test,
        resulting in the "can't be assigned a type name" message */
-    Strcpy(buf, (obj->otyp != STRANGE_OBJECT)
-                 ? simpleonames(obj)
-                 : obj_descr[STRANGE_OBJECT].oc_name);
+    /* the name keeps its grammar (for translated messages) only where
+       simpleonames() put it, not in buf[] */
+    gram_nm = (obj->otyp != STRANGE_OBJECT) ? simpleonames(obj)
+                                             : (const char *) 0;
+    Strcpy(buf, gram_nm ? gram_nm : obj_descr[STRANGE_OBJECT].oc_name);
     use_plural = (obj->quan > 1L);
     if (Hallucination) {
         const char *unames[6];
@@ -738,13 +783,26 @@ namefloorobj(void)
         unames[4] = roguename();
         /* silly */
         unames[5] = "Wibbly Wobbly";
+        if (i18n_active())
+            pline(use_plural ? _("%s decide to call you \"%s.\"")
+                             : _("%s decides to call you \"%s.\""),
+                  The(buf), unames[rn2_on_display_rng(SIZE(unames))]);
+        else
         pline("%s %s to call you \"%s.\"",
               The(buf), use_plural ? "decide" : "decides",
               unames[rn2_on_display_rng(SIZE(unames))]);
     } else if (call_ok(obj) == GETOBJ_EXCLUDE) {
+        if (i18n_active())
+            pline(objnam_fmt("That %s can't be assigned a type name.",
+                             gram_nm, obj), buf);
+        else
         pline("%s %s can't be assigned a type name.",
               use_plural ? "Those" : "That", buf);
     } else if (!obj->dknown) {
+        if (i18n_active())
+            pline(objnam_fmt("You don't know that %s well enough to name it.",
+                             gram_nm, obj), buf);
+        else
         You("don't know %s %s well enough to name %s.",
             use_plural ? "those" : "that", buf, use_plural ? "them" : "it");
     } else {
@@ -798,6 +856,314 @@ rndghostname(void)
  *              article newt    art xan art invisible orc       art dog
  */
 
+/* suffix of the ordinal number n, for a "%d%s" format: ordin() in
+   English, the translated "1st" (masculine or feminine) and "Nth"
+   suffixes otherwise ("1er", "1re", "2e") */
+const char *
+i18n_ordin(int n, boolean fem)
+{
+    if (!i18n_active())
+        return ordin(n);
+    if (n == 1)
+        return fem ? C_("ordinal suffix feminine", "st")
+                   : C_("ordinal suffix", "st");
+    return C_("ordinal suffix", "th");
+}
+
+#ifdef NHI18N
+#if 0
+/* for xgettext: data used by x_monnam_i18n() */
+/* adjectives given to x_monnam(), and their feminine forms */
+N_("invisible"), N_("saddled"), N_("poor"), N_("angry"), N_("sleeping"),
+N_("blind"), N_("blinded"), N_("immobile"), N_("falling"),
+N_("beautiful"), N_("plain"), N_("peaceful"),
+C_("feminine", "invisible"), C_("feminine", "saddled"),
+C_("feminine", "poor"), C_("feminine", "angry"), C_("feminine", "sleeping"),
+C_("feminine", "blind"), C_("feminine", "blinded"),
+C_("feminine", "immobile"), C_("feminine", "falling"),
+C_("feminine", "beautiful"), C_("feminine", "plain"),
+C_("feminine", "peaceful"),
+/* "before" when the language puts the adjective before the noun */
+NC_("adjective-position", "poor"), NC_("adjective-position", "angry"),
+NC_("adjective-position", "sleeping"), NC_("adjective-position", "blind"),
+NC_("adjective-position", "blinded"), NC_("adjective-position", "immobile"),
+NC_("adjective-position", "falling"),
+NC_("adjective-position", "beautiful"), NC_("adjective-position", "plain"),
+/* article formats */
+C_("feminine", "the %s"), C_("elided", "the %s"), C_("feminine", "a %s"),
+C_("feminine", "your %s"),
+#endif
+
+/* is the translation of monster name 'name' grammatically feminine?
+   the "gender" entry of a noun holds "f" for feminine, else masculine */
+staticfn boolean
+i18n_feminine(const char *name)
+{
+    const char *g = i18n_lookup("gender", name);
+
+    return (g && strchr(g, 'f')) ? TRUE : FALSE;
+}
+
+/* does the article elide before 'phrase' (translation of the noun or
+   adjective that follows it)?  'name' is the English noun, whose "gender"
+   entry can force elision ('e', as for a mute h) or prevent it ('n') */
+staticfn boolean
+i18n_elides(const char *phrase, const char *name)
+{
+    const char *g = name ? i18n_lookup("gender", name) : 0;
+
+    if (g && strchr(g, 'n'))
+        return FALSE;
+    if (g && strchr(g, 'e'))
+        return TRUE;
+    return i18n_vowel_start(phrase);
+}
+
+/* translation of an adjective qualifying a noun of the given gender */
+staticfn const char *
+i18n_adjective(const char *adj, boolean fem)
+{
+    return fem ? C_("feminine", adj) : _(adj);
+}
+
+/* translation of the English common noun en (msgctxt "noun"; its
+   grammatical gender is its "gender" entry) with the definite article:
+   "floor" -> "le sol", "ice" -> "la glace", "altar" -> "l'autel" */
+char *
+i18n_the(const char *en)
+{
+    return i18n_the_ctx("noun", en);
+}
+
+/* i18n_the() for a noun translated with msgctxt ctx ("bodypart"...) */
+char *
+i18n_the_ctx(const char *ctx, const char *en)
+{
+    static char buf[4][BUFSZ];
+    static int idx = 0;
+    char *res = buf[idx = (idx + 1) % 4];
+    const char *noun = C_(ctx, en), *g = i18n_lookup("gender", en);
+
+    if (g && strchr(g, 'p')) /* plural noun */
+        Snprintf(res, BUFSZ, C_("plural", "the %s"), noun);
+    else if (i18n_elides(noun, en))
+        Snprintf(res, BUFSZ, C_("elided", "the %s"), noun);
+    else if (i18n_feminine(en))
+        Snprintf(res, BUFSZ, C_("feminine", "the %s"), noun);
+    else
+        Snprintf(res, BUFSZ, _("the %s"), noun);
+    return res;
+}
+
+/* i18n_the_ctx() with the indefinite article: "une cape", "des bottes" */
+char *
+i18n_an_ctx(const char *ctx, const char *en)
+{
+    static char buf[4][BUFSZ];
+    static int idx = 0;
+    char *res = buf[idx = (idx + 1) % 4];
+    const char *noun = C_(ctx, en), *g = i18n_lookup("gender", en);
+
+    if (g && strchr(g, 'p')) /* plural noun */
+        Snprintf(res, BUFSZ, C_("plural", "a %s"), noun);
+    else if (i18n_feminine(en))
+        Snprintf(res, BUFSZ, C_("feminine", "a %s"), noun);
+    else
+        Snprintf(res, BUFSZ, _("a %s"), noun);
+    return res;
+}
+
+/* is the translation of the English noun en feminine? */
+boolean
+i18n_noun_fem(const char *en)
+{
+    return i18n_feminine(en);
+}
+
+/* translated plural of the English monster name en: its msgctxt
+   "monster-plural" entry if there is one, else the translated name with
+   an 's' (an 'x' after "au", "eu") added to each word before a
+   complement ("loups-garous", "nymphes des eaux") */
+char *
+i18n_mon_plural(const char *en)
+{
+    static char buf[2][BUFSZ];
+    static int idx = 0;
+    static const char *const stops[] = {
+        " de ", " d'", " des ", " du ", " \303\240 " /* à */, " en ", 0
+    };
+    char *res = buf[idx = (idx + 1) % 2];
+    const char *tr, *rest = "", *end, *p, *q;
+    int i;
+
+    if ((tr = i18n_lookup("monster-plural", en)) != 0) {
+        Snprintf(res, BUFSZ, "%s", tr);
+        return res;
+    }
+    tr = C_("monster", en);
+    end = eos((char *) tr);
+    for (i = 0; stops[i]; ++i)
+        if ((p = strstr(tr, stops[i])) != 0 && p < end)
+            end = p, rest = p;
+    if (!*rest)
+        rest = end;
+    *res = '\0';
+    for (p = tr; p < end; p = q) {
+        size_t l = strlen(res);
+
+        for (q = p; q < end && *q != ' ' && *q != '-'; ++q)
+            continue;
+        Snprintf(res + l, BUFSZ - l, "%.*s", (int) (q - p), p);
+        l = strlen(res);
+        if (q - p >= 2 && !strchr("sxz", q[-1]))
+            Snprintf(res + l, BUFSZ - l, "%s",
+                     ((q[-1] == 'u' && strchr("ae", q[-2]))) ? "x" : "s");
+        if (q < end) {
+            l = strlen(res);
+            Snprintf(res + l, BUFSZ - l, "%c", *q++);
+        }
+    }
+    {
+        size_t l = strlen(res);
+
+        Snprintf(res + l, BUFSZ - l, "%s", rest);
+    }
+    return res;
+}
+
+/* is the translated name of mtmp, as given by x_monnam(), feminine?
+   (for agreement of the rest of a translated message) */
+boolean
+monnam_is_feminine(struct monst *mtmp)
+{
+    if (!i18n_active() || mtmp == &gy.youmonst)
+        return FALSE;
+    if (has_mgivenname(mtmp) && mtmp->data != &mons[PM_GHOST])
+        return mtmp->female ? TRUE : FALSE;
+    return i18n_feminine(mon_pmname(mtmp));
+}
+
+/* x_monnam() when messages are translated: the English composition
+   ("the invisible saddled newt") is replaced by article + noun +
+   adjectives, the article agreeing with the noun and the adjectives
+   placed before or after it as the "adjective-position" entries say */
+staticfn char *
+x_monnam_i18n(
+    struct monst *mtmp,
+    char *buf,
+    int article,
+    const char *adjective,
+    boolean do_invis,
+    boolean do_saddle,
+    boolean do_hallu,
+    boolean do_name,
+    boolean called,
+    const char *pm_name)
+{
+    struct permonst *mdat = mtmp->data;
+    char noun[BUFSZ], before[BUFSZ], after[BUFSZ], phrase[BUFSZ];
+    const char *english = pm_name, *pos;
+    boolean fem = FALSE, name_at_start, has_adjectives;
+
+    if (do_hallu) {
+        char rnamecode;
+
+        english = rndmonnam(&rnamecode);
+        Strcpy(noun, C_("monster", english));
+        name_at_start = bogon_is_pname(rnamecode);
+    } else if (do_name && has_mgivenname(mtmp)) {
+        char *name = MGIVENNAME(mtmp);
+
+        if (mdat == &mons[PM_GHOST]) {
+            Snprintf(noun, sizeof noun, _("%s ghost"), name);
+            name_at_start = FALSE;
+        } else if (called) {
+            Snprintf(noun, sizeof noun, _("%s called %s"),
+                     C_("monster", pm_name), name);
+            name_at_start = (boolean) type_is_pname(mdat);
+        } else {
+            Strcpy(noun, name);
+            name_at_start = TRUE;
+            english = 0;
+        }
+    } else if (is_mplayer(mdat) && !In_endgame(&u.uz)) {
+        Strcpy(noun, gendered_word(rank_of((int) mtmp->m_lev,
+                                           monsndx(mdat),
+                                           (boolean) mtmp->female),
+                                   mtmp->female ? 1 : 0));
+        english = 0;
+        fem = mtmp->female;
+        name_at_start = FALSE;
+    } else {
+        Strcpy(noun, C_("monster", pm_name));
+        name_at_start = (boolean) type_is_pname(mdat);
+    }
+    if (english)
+        fem = i18n_feminine(english);
+    else if (!is_mplayer(mdat))
+        fem = mtmp->female ? TRUE : FALSE;
+
+    /* adjectives before and after the noun */
+    before[0] = after[0] = '\0';
+    if (adjective) {
+        pos = i18n_lookup("adjective-position", adjective);
+        Strcat((pos && !strcmp(pos, "before")) ? before : after,
+               i18n_adjective(adjective, fem));
+    }
+    if (do_invis) {
+        if (after[0])
+            Strcat(after, " ");
+        Strcat(after, i18n_adjective("invisible", fem));
+    }
+    if (do_saddle && (mtmp->misc_worn_check & W_SADDLE) && !Blind
+        && !Hallucination) {
+        if (after[0])
+            Strcat(after, " ");
+        Strcat(after, i18n_adjective("saddled", fem));
+    }
+    has_adjectives = (before[0] || after[0]);
+    Snprintf(phrase, sizeof phrase, "%s%s%s%s%s",
+             before, before[0] ? " " : "", noun, after[0] ? " " : "", after);
+
+    if (name_at_start && (article == ARTICLE_YOUR || !has_adjectives)) {
+        if (mdat == &mons[PM_WIZARD_OF_YENDOR])
+            article = ARTICLE_THE;
+        else
+            article = ARTICLE_NONE;
+    } else if ((mdat->geno & G_UNIQ) != 0 && article == ARTICLE_A) {
+        article = ARTICLE_THE;
+    }
+
+    switch (article) {
+    case ARTICLE_THE:
+        if (i18n_elides(phrase, before[0] ? 0 : english))
+            Snprintf(buf, BUFSZ, C_("elided", "the %s"), phrase);
+        else if (fem)
+            Snprintf(buf, BUFSZ, C_("feminine", "the %s"), phrase);
+        else
+            Snprintf(buf, BUFSZ, _("the %s"), phrase);
+        break;
+    case ARTICLE_A:
+        if (fem)
+            Snprintf(buf, BUFSZ, C_("feminine", "a %s"), phrase);
+        else
+            Snprintf(buf, BUFSZ, _("a %s"), phrase);
+        break;
+    case ARTICLE_YOUR:
+        if (fem)
+            Snprintf(buf, BUFSZ, C_("feminine", "your %s"), phrase);
+        else
+            Snprintf(buf, BUFSZ, _("your %s"), phrase);
+        break;
+    case ARTICLE_NONE:
+    default:
+        Strcpy(buf, phrase);
+        break;
+    }
+    return buf;
+}
+#endif /* NHI18N */
+
 /*
  * article
  *
@@ -841,7 +1207,7 @@ x_monnam(
     char *bp, buf2[BUFSZ];
 
     if (mtmp == &gy.youmonst)
-        return strcpy(buf, "you"); /* ignore article, "invisible", &c */
+        return strcpy(buf, _("you")); /* ignore article, "invisible", &c */
 
     if (program_state.gameover)
         suppress |= SUPPRESS_HALLUCINATION;
@@ -877,9 +1243,9 @@ x_monnam(
         /* !is_animal excludes all Y; !mindless excludes Z, M, \' */
         boolean s_one = humanoid(mdat) && !is_animal(mdat) && !mindless(mdat);
 
-        Strcpy(buf, !augment_it ? "it"
-                    : (!do_hallu ? s_one : !rn2(2)) ? "someone"
-                      : "something");
+        Strcpy(buf, !augment_it ? _("it")
+                    : (!do_hallu ? s_one : !rn2(2)) ? _("someone")
+                      : _("something"));
         return buf;
     }
 
@@ -934,6 +1300,12 @@ x_monnam(
         }
         return buf;
     }
+
+#ifdef NHI18N
+    if (i18n_active())
+        return x_monnam_i18n(mtmp, buf, article, adjective, do_invis,
+                             do_saddle, do_hallu, do_name, called, pm_name);
+#endif
 
     /* Put the adjectives in the buffer */
     if (adjective)
@@ -1463,6 +1835,37 @@ hcolor(const char *colorpref)
     return (Hallucination || !colorpref)
         ? hcolors[rn2_on_display_rng(SIZE(hcolors))]
         : colorpref;
+}
+
+#if 0
+/* for xgettext: the colors of c_color_names (decl.c) as adjectives */
+N_("black"), N_("amber"), N_("golden"), N_("light blue"), N_("red"),
+N_("green"), N_("silver"), N_("blue"), N_("purple"), N_("white"),
+N_("orange"), N_("gray"),
+C_("feminine", "black"), C_("feminine", "amber"), C_("feminine", "golden"),
+C_("feminine", "light blue"), C_("feminine", "red"),
+C_("feminine", "green"), C_("feminine", "silver"), C_("feminine", "blue"),
+C_("feminine", "purple"), C_("feminine", "white"),
+C_("feminine", "orange"), C_("feminine", "gray"),
+/* colors whose translation differs from that of the same word used for
+   objects ("silver" ring, "en argent") */
+NC_("color", "silver"), NC_("feminine color", "silver"),
+#endif
+
+/* hcolor() translated as an adjective qualifying a masculine or feminine
+   noun (msgctxt "color" or "feminine color" if there is one, else no
+   msgctxt or "feminine") */
+const char *
+hcolor_i18n(const char *colorpref, boolean fem)
+{
+    const char *color = hcolor(colorpref);
+#ifdef NHI18N
+    const char *res = i18n_lookup(fem ? "feminine color" : "color", color);
+
+    if (res)
+        return res;
+#endif
+    return fem ? C_("feminine", color) : _(color);
 }
 
 /* return a random real color unless hallucinating */

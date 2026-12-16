@@ -112,7 +112,7 @@ static boolean opt_set_in_config[OPTCOUNT];
 static char *roleoptvals[MAX_ROLEOPT][num_opt_phases];
 
 static NEARDATA const char *OptS_type[OptS_Advanced+1] = {
-    "General", "Behavior", "Map", "Status", "Advanced"
+    N_("General"), N_("Behavior"), N_("Map"), N_("Status"), N_("Advanced")
 };
 
 static const char def_inv_order[MAXOCLASSES] = {
@@ -312,34 +312,36 @@ typedef struct {
 } menu_cmd_t;
 
 static const menu_cmd_t default_menu_cmd_info[] = {
-    { "menu_next_page",     MENU_NEXT_PAGE,     "Go to next page" },
-    { "menu_previous_page", MENU_PREVIOUS_PAGE, "Go to previous page" },
-    { "menu_first_page",    MENU_FIRST_PAGE,    "Go to first page" },
-    { "menu_last_page",     MENU_LAST_PAGE,     "Go to last page" },
+    { "menu_next_page",     MENU_NEXT_PAGE,     N_("Go to next page") },
+    { "menu_previous_page", MENU_PREVIOUS_PAGE, N_("Go to previous page") },
+    { "menu_first_page",    MENU_FIRST_PAGE,    N_("Go to first page") },
+    { "menu_last_page",     MENU_LAST_PAGE,     N_("Go to last page") },
     { "menu_select_all",    MENU_SELECT_ALL,
-                            "Select all items in entire menu" },
+                            N_("Select all items in entire menu") },
     { "menu_invert_all",    MENU_INVERT_ALL,
-                            "Invert selection for all items" },
+                            N_("Invert selection for all items") },
     { "menu_deselect_all",  MENU_UNSELECT_ALL,
-                            "Unselect all items in entire menu" },
+                            N_("Unselect all items in entire menu") },
     { "menu_select_page",   MENU_SELECT_PAGE,
-                            "Select all items on current page" },
+                            N_("Select all items on current page") },
     { "menu_invert_page",   MENU_INVERT_PAGE,
-                            "Invert current page's selections" },
+                            N_("Invert current page's selections") },
     { "menu_deselect_page", MENU_UNSELECT_PAGE,
-                            "Unselect all items on current page" },
+                            N_("Unselect all items on current page") },
     { "menu_search",        MENU_SEARCH,
-                            "Search and invert matching items" },
+                            N_("Search and invert matching items") },
     { "menu_shift_right",   MENU_SHIFT_RIGHT,
-                            "Pan current page to right (perm_invent only)" },
+      N_("Pan current page to right (perm_invent only)") },
     { "menu_shift_left",    MENU_SHIFT_LEFT,
-                            "Pan current page to left (perm_invent only)" },
+      N_("Pan current page to left (perm_invent only)") },
     { (char *) 0, '\0', (char *) 0 }
 };
 
 static const char n_currently_set[] = "(%d currently set)";
 
 staticfn void nmcpy(char *, const char *, int);
+staticfn int mc_strwidth(const char *);
+staticfn void mc_line(char *, const char *, const char *, const char *);
 staticfn void escapes(const char *, char *);
 staticfn void rejectoption(const char *);
 staticfn char *string_for_opt(char *, boolean);
@@ -443,8 +445,8 @@ ask_do_tutorial(void)
         rc = nh_basename(get_configfile(), TRUE);
         norc = !strcmp(get_configfile(), "/dev/null");
         Snprintf(buf, sizeof buf,
-                 "Put \"OPTIONS=!tutorial\" in %s to skip this query.",
-                 (rc && *rc && !norc) ? rc : "your configuration file");
+                 _("Put \"OPTIONS=!tutorial\" in %s to skip this query."),
+                 (rc && *rc && !norc) ? rc : _("your configuration file"));
         do {
             win = create_nhwindow(NHW_MENU);
             start_menu(win, MENU_BEHAVE_STANDARD);
@@ -452,18 +454,18 @@ ask_do_tutorial(void)
             any.a_char = 'y';
             add_menu(win, &nul_glyphinfo, &any, any.a_char, 0,
                      ATR_NONE, NO_COLOR,
-                     "Yes, do a tutorial", MENU_ITEMFLAGS_NONE);
+                     _("Yes, do a tutorial"), MENU_ITEMFLAGS_NONE);
             any.a_char = 'n';
             add_menu(win, &nul_glyphinfo, &any, any.a_char, 0,
                      ATR_NONE, NO_COLOR,
-                     "No, just start play", MENU_ITEMFLAGS_NONE);
+                     _("No, just start play"), MENU_ITEMFLAGS_NONE);
 
             add_menu_str(win, "");
             add_menu_str(win, buf);
             if (pass++) /* we'll get here after <space> or <return> */
-                add_menu_str(win, "(Please choose 'y' or 'n'.)");
+                add_menu_str(win, _("(Please choose 'y' or 'n'.)"));
 
-            end_menu(win, "Do you want a tutorial?");
+            end_menu(win, _("Do you want a tutorial?"));
 
             n = select_menu(win, PICK_ONE, &sel);
             destroy_nhwindow(win);
@@ -1958,6 +1960,40 @@ optfn_IBMgraphics(
     }
     return optn_ok;
 }
+
+#ifdef NHI18N
+staticfn int
+optfn_language(
+    int optidx, int req,
+    boolean negated UNUSED,
+    char *opts, char *op)
+{
+    if (req == do_init) {
+#ifdef NHI18N_DEFAULT_LANG
+        /* language used when no language option is given; English if
+           its catalog can't be loaded */
+        (void) i18n_set_language(NHI18N_DEFAULT_LANG);
+#endif
+        return optn_ok;
+    }
+    if (req == do_set) {
+        /* language:fr  loads the message catalog fr.mo from HACKDIR */
+        if ((op = string_for_env_opt(allopt[optidx].name, opts, FALSE))
+            == empty_optstr)
+            return optn_err;
+        if (!i18n_set_language(op)) {
+            config_error_add("No message catalog for language '%s'", op);
+            return optn_silenterr;
+        }
+        return optn_ok;
+    }
+    if (req == get_val || req == get_cnf_val) {
+        Sprintf(opts, "%s", i18n_language());
+        return optn_ok;
+    }
+    return optn_ok;
+}
+#endif /* NHI18N */
 
 staticfn int
 optfn_map_mode(
@@ -3999,12 +4035,11 @@ optfn_sortvanquished(
 
         /* return handler_sortvanquished(); */
         (void) set_vanq_order(TRUE); /* insight.c */
-        pline("'%s' %s \"%s: %s\".", optname,
-              (flags.vanq_sortmode == prev_sortmode)
-                 ? "not changed, still"
-                 : "changed to",
+        pline((flags.vanq_sortmode == prev_sortmode)
+                 ? "'%s' not changed, still \"%s: %s\"."
+                 : "'%s' changed to \"%s: %s\".", optname,
               vanqorders[flags.vanq_sortmode][0],
-              vanqorders[flags.vanq_sortmode][1]);
+              _(vanqorders[flags.vanq_sortmode][1]));
     }
     return optn_ok;
 }
@@ -4511,9 +4546,9 @@ optfn_versinfo(
     } else if (req == do_handler) {
         /* return handler_versinfo(); */
         (void) handler_versinfo();
-        pline("'%s' %s %u.", optname,
-              (flags.versinfo == vi) ? "not changed, still" : "changed to",
-              flags.versinfo);
+        pline((flags.versinfo == vi) ? "'%s' not changed, still %u."
+                                     : "'%s' changed to %u.",
+              optname, flags.versinfo);
     } else if (req == get_val) {
         char vbuf[QBUFSZ];
         boolean g = (vi & VI_NAME) != 0,
@@ -5436,8 +5471,9 @@ optfn_boolean(
            still be pending at this point (mainly for opt_need_redraw);
            give the toggled message now regardless */
         if (give_opt_msg)
-            pline("'%s' option toggled %s.", allopt[optidx].name,
-                  !negated ? "on" : "off");
+            pline(!negated ? "'%s' option toggled on."
+                           : "'%s' option toggled off.",
+                  allopt[optidx].name);
 
         return optn_ok;
     }
@@ -5577,7 +5613,8 @@ handler_menustyle(void)
     destroy_nhwindow(tmpwin);
     chngd = (flags.menu_style != old_menu_style);
     if (chngd || flags.verbose)
-        pline("'menustyle' %s \"%s\".", chngd ? "changed to" : "is still",
+        pline(chngd ? "'menustyle' changed to \"%s\"."
+                    : "'menustyle' is still \"%s\".",
               menutype[(int) flags.menu_style][0]);
     return optn_ok;
 }
@@ -5665,8 +5702,8 @@ handler_autounlock(int optidx)
     chngd = (flags.autounlock != oldflags);
     if ((chngd || flags.verbose) && give_opt_msg) {
         optfn_autounlock(optidx, get_val, FALSE, buf, (char *) NULL);
-        pline("'%s' %s '%s'.", optname,
-              chngd ? "changed to" : "is still", buf);
+        pline(chngd ? "'%s' changed to '%s'." : "'%s' is still '%s'.",
+              optname, buf);
     }
     return res;
 }
@@ -5879,8 +5916,8 @@ handler_msg_window(void)
         if (chngd || flags.verbose) {
             (void) optfn_msg_window(opt_msg_window, get_val,
                                     FALSE, buf, empty_optstr);
-            pline("'msg_window' %.20s \"%.20s\".",
-                  chngd ? "changed to" : "is still", buf);
+            pline(chngd ? "'msg_window' changed to \"%.20s\"."
+                        : "'msg_window' is still \"%.20s\".", buf);
         }
     } else
 #endif /* PREV_MSGS (for tty or curses) */
@@ -6058,8 +6095,8 @@ handler_perminv_mode(void)
     if (n >= 0) { /* not ESC */
         buf[0] = '\0';
         (void) optfn_perminv_mode(opt_perm_invent, get_val, FALSE, buf, NULL);
-        pline("'perminv_mode' %s '%s' (%s).",
-              (new_pi != old_pi) ? "changed to" : "is still",
+        pline((new_pi != old_pi) ? "'perminv_mode' changed to '%s' (%s)."
+                                 : "'perminv_mode' is still '%s' (%s).",
               perminv_modes[new_pi][0], buf);
         if (new_pi != InvOptNone && !old_perm_invent)
             iflags.perm_invent = can_set_perm_invent();
@@ -8568,20 +8605,20 @@ doset_simple_menu(void)
            and show that, or whether #reqmenu and #options are both still
            bound to keys and show those, but if meta keys are involved
            the player might not know how to type them; keep this simple */
-        Strcpy(buf, "Use command '#optionsfull'"
-                    " to get the complete options list.");
+        Strcpy(buf, _("Use command '#optionsfull'"
+                      " to get the complete options list."));
         add_menu_str(tmpwin, buf);
     }
     any = cg.zeroany;
     any.a_int = -2 + 1;
     add_menu(tmpwin, &nul_glyphinfo, &any, '?', 0, ATR_NONE, NO_COLOR,
-             gs.simple_options_help ? "hide help" : "show help",
+             gs.simple_options_help ? _("hide help") : _("show help"),
              MENU_ITEMFLAGS_NONE);
 
     for (section = OptS_General; section < OptS_Advanced; section++) {
         any = cg.zeroany;
         add_menu_str(tmpwin, "");
-        Sprintf(buf, " %-30s ", OptS_type[section]);
+        Sprintf(buf, " %-30s ", _(OptS_type[section]));
         add_menu_heading(tmpwin, buf);
         for (i = 0; (name = allopt[i].name) != 0; i++) {
             if (allopt[i].section != section)
@@ -8629,17 +8666,17 @@ doset_simple_menu(void)
                 || allopt[i].idx == opt_pickup_thrown
                 || allopt[i].idx == opt_pickup_stolen
                 || allopt[i].idx == opt_dropped_nopick)
-                Strcat(buf, "  (for autopickup)");
+                Strcat(buf, _("  (for autopickup)"));
             add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0,
                      ATR_NONE, NO_COLOR, buf, MENU_ITEMFLAGS_NONE);
             if (gs.simple_options_help && allopt[i].descr) {
-                Sprintf(buf, "    %s", allopt[i].descr);
+                Snprintf(buf, sizeof buf, "    %s", _(allopt[i].descr));
                 add_menu_str(tmpwin, buf);
                 add_menu_str(tmpwin, "");
             }
         }
     }
-    end_menu(tmpwin, "Options");
+    end_menu(tmpwin, _("Options"));
 
     go.opt_need_redraw = FALSE;
     go.opt_need_glyph_reset = FALSE;
@@ -8669,7 +8706,8 @@ doset_simple_menu(void)
                 if (reslt == optn_ok && allopt[k].idx != pfx_cond_)
                     opt_set_in_config[k] = TRUE;
             } else {
-                Sprintf(buf, "Set %s to what?", allopt[k].name);
+                Snprintf(buf, sizeof buf, _("Set %s to what?"),
+                         allopt[k].name);
                 getlin(buf, abuf);
                 if (abuf[0] != '\033') { /* ESC */
                     Sprintf(buf, "%s:", allopt[k].name);
@@ -8788,22 +8826,24 @@ doset(void) /* changing options via menu by Per Liboriussen */
     if (!skiphelp) {
         /* help text surrounding '?' choice should have exactly one NULL */
         static const char *const helptext[] = {
-            "For a brief explanation of how this works, type '?' to select",
-            "the next menu choice, then press <enter> or <return>.",
+            N_("For a brief explanation of how this works, type '?' to "
+               "select"),
+            N_("the next menu choice, then press <enter> or <return>."),
             NULL, /* actual '?' menu entry gets inserted here */
-            ("[To suppress this menu help,"
-             " toggle off the 'cmdassist' option.]"),
+            N_("[To suppress this menu help,"
+               " toggle off the 'cmdassist' option.]"),
             "",
         };
         any = cg.zeroany;
         for (i = 0; i < SIZE(helptext); ++i) {
             if (helptext[i]) {
-                Sprintf(buf, "%4s%.75s", "", helptext[i]);
+                Sprintf(buf, "%4s%.75s", "", *helptext[i] ? _(helptext[i])
+                                                         : "");
                 add_menu_str(tmpwin, buf);
             } else {
                 any.a_int = HELP_IDX + 1; /* handling pick_list subtracts 1 */
                 add_menu(tmpwin, &nul_glyphinfo, &any, '?', '?', ATR_NONE,
-                         clr, "view help for options menu",
+                         clr, _("view help for options menu"),
                          MENU_ITEMFLAGS_SKIPINVERT);
             }
         }
@@ -8828,7 +8868,7 @@ doset(void) /* changing options via menu by Per Liboriussen */
 
     indexoffset = 1;
     any = cg.zeroany;
-    add_menu_heading(tmpwin, "Booleans (selecting will toggle value):");
+    add_menu_heading(tmpwin, _("Booleans (selecting will toggle value):"));
     any.a_int = 0;
     /* first list any other non-modifiable booleans, then modifiable ones */
     for (pass = 0; pass <= 1; pass++)
@@ -8861,7 +8901,7 @@ doset(void) /* changing options via menu by Per Liboriussen */
 
     add_menu_str(tmpwin, "");
     add_menu_heading(tmpwin,
-                     "Compounds (selecting will prompt for new value):");
+                     _("Compounds (selecting will prompt for new value):"));
 
     for (pass = startpass; pass <= endpass; pass++)
         for (i = 0; (name = allopt[i].name) != 0; i++) {
@@ -8878,7 +8918,7 @@ doset(void) /* changing options via menu by Per Liboriussen */
         }
 
     add_menu_str(tmpwin, "");
-    add_menu_heading(tmpwin, "Other settings:");
+    add_menu_heading(tmpwin, _("Other settings:"));
 
     for (pass = startpass; pass <= endpass; pass++)
         for (i = 0; (name = allopt[i].name) != 0; i++) {
@@ -8896,11 +8936,11 @@ doset(void) /* changing options via menu by Per Liboriussen */
 
 #ifdef PREFIXES_IN_USE
     add_menu_str(tmpwin, "");
-    add_menu_heading(tmpwin, "Variable playground locations:");
+    add_menu_heading(tmpwin, _("Variable playground locations:"));
     for (i = 0; i < PREFIX_COUNT; i++)
         doset_add_menu(tmpwin, fqn_prefix_names[i], fmtstr_doset, -1, 0);
 #endif
-    end_menu(tmpwin, "Set what options?");
+    end_menu(tmpwin, _("Set what options?"));
     go.opt_need_redraw = FALSE;
     go.opt_need_glyph_reset = FALSE;
 
@@ -8914,7 +8954,7 @@ doset(void) /* changing options via menu by Per Liboriussen */
         for (pick_idx = 0; pick_idx < pick_cnt; ++pick_idx) {
             opt_indx = pick_list[pick_idx].item.a_int - 1;
             if (opt_indx == HELP_IDX) {
-                display_file(OPTMENUHELP, FALSE);
+                display_file(I18N_FILE(OPTMENUHELP), FALSE);
                 gavehelp = TRUE;
                 continue; /* just handled '?'; there might be more picks */
             }
@@ -8941,7 +8981,8 @@ doset(void) /* changing options via menu by Per Liboriussen */
                 } else {
                     char abuf[BUFSZ];
 
-                    Sprintf(buf, "Set %s to what?", allopt[opt_indx].name);
+                    Snprintf(buf, sizeof buf, _("Set %s to what?"),
+                             allopt[opt_indx].name);
                     abuf[0] = '\0';
                     getlin(buf, abuf);
                     if (abuf[0] == '\033')
@@ -9073,18 +9114,21 @@ show_menu_controls(winid win, boolean dolist)
         const char *key, *desc;
     };
     static const struct xtra_cntrls hardcoded[] = {
-        { "Return", "Accept current choice(s) and dismiss menu" },
-        { "Enter",  "Same as Return" },
-        { "Space",  "If not on last page, advance one page;" },
-        { "     ",  "when on last page, treat like Return" },
-        { "Escape", "Cancel menu without making any choice(s)" },
+        { NC_("key", "Return"),
+          N_("Accept current choice(s) and dismiss menu") },
+        { NC_("key", "Enter"),  N_("Same as Return") },
+        { NC_("key", "Space"),
+          N_("If not on last page, advance one page;") },
+        { "     ",  N_("when on last page, treat like Return") },
+        { NC_("key", "Escape"),
+          N_("Cancel menu without making any choice(s)") },
         { (char *) 0, (char *) 0}
     };
-    static const char mc_fmt[] = "%8s     %-6s %s",
-                      mc_altfmt[] = "%9s  %-6s %s";
+    static const char mc_altfmt[] = "%9s  %-6s %s";
     char buf[BUFSZ];
     const char *fmt, *arg;
     const struct xtra_cntrls *xcp;
+    int keywidth;
     boolean has_menu_shift = wc2_supported("menu_shift");
 
     /*
@@ -9092,7 +9136,7 @@ show_menu_controls(winid win, boolean dolist)
      * with a fixed-width font or will look dreadful.
      */
 
-    putstr(win, 0, "Menu control keys:");
+    putstr(win, 0, _("Menu control keys:"));
     if (dolist) { /* key bindings help: '?i' */
         int i;
         char ch;
@@ -9105,72 +9149,106 @@ show_menu_controls(winid win, boolean dolist)
                 continue;
             Sprintf(buf, fmt,
                     visctrl(get_menu_cmd_key(ch)),
-                    default_menu_cmd_info[i].desc);
+                    _(default_menu_cmd_info[i].desc));
             putstr(win, 0, buf);
         }
         /* no separator before hardcoded */
-        fmt = "%s%-7s %s"; /* extra specifier to absorb 'arg' */
+        fmt = "%s"; /* specifier to absorb 'arg' */
         arg = ""; /* no extra prefix for 'dolist' */
+        keywidth = 7;
     } else { /* menu controls help: '?k' */
         putstr(win, 0, "");
-        Sprintf(buf, mc_altfmt, "", "Whole", "Current");
+        Sprintf(buf, mc_altfmt, "", C_("menu controls", "Whole"),
+                C_("menu controls", "Current"));
         putstr(win, 0, buf);
-        Sprintf(buf, mc_altfmt, "", " Menu", " Page");
+        Sprintf(buf, mc_altfmt, "", C_("menu controls", " Menu"),
+                C_("menu controls", " Page"));
         putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "Select",
+        mc_line(buf, C_("menu controls", "Select"),
                 visctrl(get_menu_cmd_key(MENU_SELECT_ALL)),
                 visctrl(get_menu_cmd_key(MENU_SELECT_PAGE)));
         putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "Invert",
+        mc_line(buf, C_("menu controls", "Invert"),
                 visctrl(get_menu_cmd_key(MENU_INVERT_ALL)),
                 visctrl(get_menu_cmd_key(MENU_INVERT_PAGE)));
         putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "Deselect",
+        mc_line(buf, C_("menu controls", "Deselect"),
                 visctrl(get_menu_cmd_key(MENU_UNSELECT_ALL)),
                 visctrl(get_menu_cmd_key(MENU_UNSELECT_PAGE)));
         putstr(win, 0, buf);
         putstr(win, 0, "");
-        Sprintf(buf, mc_fmt, "Go to",
+        mc_line(buf, C_("menu controls", "Go to"),
                 visctrl(get_menu_cmd_key(MENU_NEXT_PAGE)),
-                "Next page");
+                _("Next page"));
         putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "",
+        mc_line(buf, "",
                 visctrl(get_menu_cmd_key(MENU_PREVIOUS_PAGE)),
-                "Previous page");
+                _("Previous page"));
         putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "",
+        mc_line(buf, "",
                 visctrl(get_menu_cmd_key(MENU_FIRST_PAGE)),
-                "First page");
+                _("First page"));
         putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "",
+        mc_line(buf, "",
                 visctrl(get_menu_cmd_key(MENU_LAST_PAGE)),
-                "Last page");
+                _("Last page"));
         putstr(win, 0, buf);
         if (has_menu_shift) {
-            Sprintf(buf, mc_fmt, "Pan view",
+            mc_line(buf, C_("menu controls", "Pan view"),
                     visctrl(get_menu_cmd_key(MENU_SHIFT_RIGHT)),
-                    "Right (perm_invent only)");
+                    _("Right (perm_invent only)"));
             putstr(win, 0, buf);
-            Sprintf(buf, mc_fmt, "",
+            mc_line(buf, "",
                     visctrl(get_menu_cmd_key(MENU_SHIFT_LEFT)),
-                    "Left");
+                    _("Left"));
             putstr(win, 0, buf);
         }
         putstr(win, 0, "");
-        Sprintf(buf, mc_fmt, "Search",
+        mc_line(buf, C_("menu controls", "Search"),
                 visctrl(get_menu_cmd_key(MENU_SEARCH)),
-                "Exter a target string and invert all matching entries");
+                _("Exter a target string and invert all matching entries"));
         putstr(win, 0, buf);
         /* separator before hardcoded */
         putstr(win, 0, "");
-        fmt = "%9s  %-8s %s";
-        arg = "Other "; /* prefix for first hardcoded[] entry, then reset */
+        fmt = "%9s  ";
+        /* prefix for first hardcoded[] entry, then reset */
+        arg = C_("menu controls", "Other ");
+        keywidth = 8;
     }
     for (xcp = hardcoded; xcp->key; ++xcp) {
-        Sprintf(buf, fmt, arg, xcp->key, xcp->desc);
+        const char *key = (*xcp->key != ' ') ? C_("key", xcp->key)
+                                             : xcp->key;
+
+        /* pad the key by its width on screen, not by its bytes, since a
+           translated key name such as "Entrée" can be UTF-8 */
+        Sprintf(buf, fmt, arg);
+        Sprintf(eos(buf), "%s%*s %s", key,
+                max(keywidth - mc_strwidth(key), 0), "", _(xcp->desc));
         putstr(win, 0, buf);
         arg = "";
     }
+}
+
+/* a line of the menu controls help: label right-aligned on 8 columns
+   (by width on screen, the label being possibly translated), then key
+   and what it does or another key */
+staticfn void
+mc_line(char *buf, const char *label, const char *key, const char *what)
+{
+    Sprintf(buf, "%*s%s     %-6s %s", max(8 - mc_strwidth(label), 0), "",
+            label, key, what);
+}
+
+/* number of characters of a UTF-8 string (skipping continuation bytes) */
+staticfn int
+mc_strwidth(const char *str)
+{
+    int width = 0;
+
+    for (; *str; ++str)
+        if ((*str & 0xc0) != 0x80)
+            ++width;
+    return width;
 }
 
 RESTORE_WARNING_FORMAT_NONLITERAL
@@ -9255,21 +9333,29 @@ RESTORE_WARNING_FORMAT_NONLITERAL
 int
 dotogglepickup(void)
 {
-    char buf[BUFSZ], ocl[MAXOCLASSES + 1];
+    char ocl[MAXOCLASSES + 1];
 
     flags.pickup = !flags.pickup;
+    /* whole sentences, so that each can be translated */
     if (flags.pickup) {
+        int exc = !ga.apelist ? 0 : (count_apes() == 1) ? 1 : 2;
+
         oc_to_str(flags.pickup_types, ocl);
-        Sprintf(buf, "ON, for %s objects%s", ocl[0] ? ocl : "all",
-                (ga.apelist)
-                    ? ((count_apes() == 1)
-                           ? ", with one exception"
-                           : ", with some exceptions")
-                    : "");
+        if (ocl[0])
+            pline(!exc ? "Autopickup: ON, for %s objects."
+                  : (exc == 1)
+                    ? "Autopickup: ON, for %s objects, with one exception."
+                    : "Autopickup: ON, for %s objects, with some "
+                      "exceptions.", ocl);
+        else
+            pline(!exc ? "Autopickup: ON, for all objects."
+                  : (exc == 1)
+                    ? "Autopickup: ON, for all objects, with one exception."
+                    : "Autopickup: ON, for all objects, with some "
+                      "exceptions.");
     } else {
-        Strcpy(buf, "OFF");
+        pline("Autopickup: OFF.");
     }
-    pline("Autopickup: %s.", buf);
     return ECMD_OK;
 }
 
@@ -9503,7 +9589,7 @@ option_help(void)
             || (is_wc2_option(optname) && !wc2_supported(optname)))
             continue;
         Sprintf(buf2, "`%s'", optname);
-        Snprintf(buf, sizeof(buf), "%-20s - %s%c", buf2, allopt[i].descr,
+        Snprintf(buf, sizeof(buf), "%-20s - %s%c", buf2, _(allopt[i].descr),
                  allopt[i + 1].name ? ',' : '.');
         putstr(datawin, 0, buf);
     }
@@ -9827,6 +9913,7 @@ static struct wc_Opt wc2_options[] = {
     { "hilite_status", WC2_HILITE_STATUS },
     { "hitpointbar", WC2_HITPOINTBAR },
     { "menu_shift", WC2_MENU_SHIFT },
+    { "paperdoll", WC2_PAPERDOLL },
     { "petattr", WC2_PETATTR },
     { "softkeyboard", WC2_SOFTKEYBOARD },
     /* name shown in 'O' menu is different */

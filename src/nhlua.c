@@ -55,6 +55,7 @@ staticfn int nhl_setmap(lua_State *);
 #endif
 staticfn int nhl_impossible(lua_State *);
 staticfn int nhl_pline(lua_State *);
+staticfn int nhl_gettext(lua_State *);
 staticfn int nhl_verbalize(lua_State *);
 staticfn int nhl_parse_config(lua_State *);
 staticfn int nhl_menu(lua_State *);
@@ -805,6 +806,33 @@ nhl_menu(lua_State *L)
     return 1;
 }
 
+#if 0
+/* texts given to nh.text() by dat/nhcore.lua */
+N_("Tip: Farlooking or selecting a map location\n"
+   "\n"
+   "You are now in a \"farlook\" mode - the movement keys move the cursor,\n"
+   "not your character.  Game time does not advance.  This mode is used\n"
+   "to look around the map, or to select a location on it.\n"
+   "\n"
+   "When in this mode, you can press ESC to return to normal game mode,\n"
+   "and pressing ? will show the key help.\n")
+#endif
+
+/* local s = nh.gettext("Move around with %s");
+   the translation of a text of the Lua files (extracted by
+   po/update-pot.sh; dat/nhlib.lua's tr() formats it) */
+staticfn int
+nhl_gettext(lua_State *L)
+{
+    int argc = lua_gettop(L);
+
+    if (argc == 1)
+        lua_pushstring(L, _(luaL_checkstring(L, 1)));
+    else
+        nhl_error(L, "Wrong args");
+    return 1;
+}
+
 /* text("foo\nbar\nbaz") */
 staticfn int
 nhl_text(lua_State *L)
@@ -819,7 +847,8 @@ nhl_text(lua_State *L)
         start_menu(tmpwin, MENU_BEHAVE_STANDARD);
 
         while (lua_gettop(L) > 0) {
-            char *ostr = dupstr(luaL_checkstring(L, 1));
+            /* translated as a whole (see the list before nhl_text()) */
+            char *ostr = dupstr(_(luaL_checkstring(L, 1)));
             char *ptr, *str = ostr;
             char *lstr = str + strlen(str) - 1;
 
@@ -1864,6 +1893,7 @@ static const struct luaL_Reg nhl_functions[] = {
 
     { "impossible", nhl_impossible },
     { "pline", nhl_pline },
+    { "gettext", nhl_gettext },
     { "verbalize", nhl_verbalize },
     { "menu", nhl_menu },
     { "text", nhl_text },

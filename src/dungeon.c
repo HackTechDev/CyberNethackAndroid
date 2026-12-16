@@ -76,6 +76,7 @@ staticfn void save_mapseen(NHFILE *, mapseen *);
 staticfn mapseen *find_mapseen(d_level *);
 staticfn mapseen *find_mapseen_by_str(const char *);
 staticfn void print_mapseen(winid, mapseen *, int, int, boolean);
+staticfn void ov_interest_i18n(char *, int *, int, const char *);
 staticfn boolean interest_mapseen(mapseen *);
 staticfn void count_feat_lastseentyp(mapseen *, coordxy, coordxy);
 staticfn void traverse_mapseenchn(int, winid, int, int, int *);
@@ -1746,6 +1747,33 @@ ceiling(coordxy x, coordxy y)
     return what;
 }
 
+#if 0
+/* for xgettext: nouns given by ceiling() and surface() */
+NC_("noun", "vault's ceiling"), NC_("noun", "temple's ceiling"),
+NC_("noun", "shop's ceiling"), NC_("noun", "water above"),
+NC_("noun", "sky"), NC_("noun", "flames above"),
+NC_("noun", "expanse above"), NC_("noun", "water's surface"),
+NC_("noun", "ceiling"), NC_("noun", "rock cavern"),
+NC_("noun", "maw"), NC_("noun", "husk"), NC_("noun", "air bubble"),
+NC_("noun", "cloud"), NC_("noun", "air"), NC_("noun", "bottom"),
+NC_("noun", "water"), NC_("noun", "ice"), NC_("noun", "lava"),
+NC_("noun", "bridge"), NC_("noun", "altar"), NC_("noun", "headstone"),
+NC_("noun", "fountain"), NC_("noun", "stairs"), NC_("noun", "wall"),
+NC_("noun", "doorway"), NC_("noun", "floor"), NC_("noun", "ground"),
+NC_("gender", "vault's ceiling"), NC_("gender", "temple's ceiling"),
+NC_("gender", "shop's ceiling"), NC_("gender", "water above"),
+NC_("gender", "sky"), NC_("gender", "flames above"),
+NC_("gender", "expanse above"), NC_("gender", "water's surface"),
+NC_("gender", "ceiling"), NC_("gender", "rock cavern"),
+NC_("gender", "maw"), NC_("gender", "husk"), NC_("gender", "air bubble"),
+NC_("gender", "cloud"), NC_("gender", "air"), NC_("gender", "bottom"),
+NC_("gender", "water"), NC_("gender", "ice"), NC_("gender", "lava"),
+NC_("gender", "bridge"), NC_("gender", "altar"),
+NC_("gender", "headstone"), NC_("gender", "fountain"),
+NC_("gender", "stairs"), NC_("gender", "wall"), NC_("gender", "doorway"),
+NC_("gender", "floor"), NC_("gender", "ground"),
+#endif
+
 const char *
 surface(coordxy x, coordxy y)
 {
@@ -2239,17 +2267,18 @@ tport_menu(
 staticfn const char *
 br_string(int type)
 {
+    /* translated: only used for display */
     switch (type) {
     case BR_PORTAL:
-        return "Portal";
+        return _("Portal");
     case BR_NO_END1:
-        return "Connection";
+        return _("Connection");
     case BR_NO_END2:
-        return "One way stair";
+        return _("One way stair");
     case BR_STAIR:
-        return "Stair";
+        return _("Stair");
     }
-    return " (unknown)";
+    return _(" (unknown)");
 }
 
 staticfn char
@@ -2272,10 +2301,11 @@ print_branch(
     for (br = svb.branches; br; br = br->next) {
         if (br->end1.dnum == dnum && lower_bound < br->end1.dlevel
             && br->end1.dlevel <= upper_bound) {
-            Sprintf(buf, "%c %s to %s: %d",
-                    bymenu ? chr_u_on_lvl(&br->end1) : ' ',
-                    br_string(br->type),
-                    svd.dungeons[br->end2.dnum].dname, depth(&br->end1));
+            Snprintf(buf, sizeof buf, _("%c %s to %s: %d"),
+                     bymenu ? chr_u_on_lvl(&br->end1) : ' ',
+                     br_string(br->type),
+                     _(svd.dungeons[br->end2.dnum].dname),
+                     depth(&br->end1));
             if (bymenu)
                 tport_menu(win, buf, lchoices_p, &br->end1,
                            unreachable_level(&br->end1, FALSE));
@@ -2291,7 +2321,6 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
 {
     int i, last_level, nlev;
     char buf[BUFSZ];
-    const char *descr;
     boolean first, unplaced;
     s_level *slev;
     dungeon *dptr;
@@ -2309,23 +2338,27 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
         if (bymenu && In_endgame(&u.uz) && i != astral_level.dnum)
             continue;
         unplaced = unplaced_floater(dptr);
-        descr = unplaced ? "depth" : "level";
         nlev = dptr->num_dunlevs;
+        /* whole formats, so that each can be translated */
         if (nlev > 1)
-            Snprintf(buf, sizeof buf, "%s: %s %d to %d", dptr->dname,
-                     makeplural(descr), dptr->depth_start,
+            Snprintf(buf, sizeof buf,
+                     unplaced ? _("%s: depths %d to %d")
+                              : _("%s: levels %d to %d"),
+                     _(dptr->dname), dptr->depth_start,
                      dptr->depth_start + nlev - 1);
         else
-            Snprintf(buf, sizeof buf, "%s: %s %d", dptr->dname,
-                     descr, dptr->depth_start);
+            Snprintf(buf, sizeof buf,
+                     unplaced ? _("%s: depth %d") : _("%s: level %d"),
+                     _(dptr->dname), dptr->depth_start);
 
         /* Most entrances are uninteresting. */
         if (dptr->entry_lev != 1) {
             if (dptr->entry_lev == nlev)
-                Strcat(buf, ", entrance from below");
+                Strcat(buf, _(", entrance from below"));
             else
-                Sprintf(eos(buf), ", entrance on %d",
-                        dptr->depth_start + dptr->entry_lev - 1);
+                Snprintf(eos(buf), sizeof buf - strlen(buf),
+                         _(", entrance on %d"),
+                         dptr->depth_start + dptr->entry_lev - 1);
         }
         if (bymenu) {
             add_menu_heading(win, buf);
@@ -2348,7 +2381,7 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
                     chr_u_on_lvl(&slev->dlevel),
                     slev->proto, depth(&slev->dlevel));
             if (Is_stronghold(&slev->dlevel))
-                Sprintf(eos(buf), " (tune %s)", svt.tune);
+                Sprintf(eos(buf), _(" (tune %s)"), svt.tune);
             if (bymenu)
                 tport_menu(win, buf, &lchoices, &slev->dlevel,
                            unreachable_level(&slev->dlevel, unplaced));
@@ -2366,7 +2399,7 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
         menu_item *selected;
         int idx;
 
-        end_menu(win, "Level teleport to where:");
+        end_menu(win, _("Level teleport to where:"));
         n = select_menu(win, PICK_ONE, &selected);
         destroy_nhwindow(win);
         if (n > 0) {
@@ -2386,11 +2419,11 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
         if (br->end1.dnum == svn.n_dgns) {
             if (first) {
                 putstr(win, 0, "");
-                putstr(win, 0, "Floating branches");
+                putstr(win, 0, _("Floating branches"));
                 first = FALSE;
             }
-            Sprintf(buf, "   %s to %s", br_string(br->type),
-                    svd.dungeons[br->end2.dnum].dname);
+            Snprintf(buf, sizeof buf, _("   %s to %s"), br_string(br->type),
+                     _(svd.dungeons[br->end2.dnum].dname));
             putstr(win, 0, buf);
         }
     }
@@ -2398,7 +2431,7 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
     /* I hate searching for the invocation pos while debugging. -dean */
     if (Invocation_lev(&u.uz)) {
         putstr(win, 0, "");
-        Sprintf(buf, "Invocation position @ (%d,%d), hero @ (%d,%d)",
+        Sprintf(buf, _("Invocation position @ (%d,%d), hero @ (%d,%d)"),
                 svi.inv_pos.x, svi.inv_pos.y, u.ux, u.uy);
         putstr(win, 0, buf);
     } else {
@@ -2415,7 +2448,7 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
                 break;
 
         if (trap)
-            Sprintf(buf, "Portal @ (%d,%d), hero @ (%d,%d)",
+            Sprintf(buf, _("Portal @ (%d,%d), hero @ (%d,%d)"),
                     trap->tx, trap->ty, u.ux, u.uy);
 
         /* only report "no portal found" when actually expecting a portal */
@@ -2423,7 +2456,7 @@ print_dungeon(boolean bymenu, schar *rlev, xint16 *rdgn)
                  || Is_firelevel(&u.uz) || Is_airlevel(&u.uz)
                  || Is_qstart(&u.uz) || at_dgn_entrance("The Quest")
                  || Is_knox(&u.uz))
-            Strcpy(buf, "No portal found.");
+            Strcpy(buf, _("No portal found."));
 
         /* only give output if we found a portal or expected one and didn't */
         if (*buf) {
@@ -2515,8 +2548,9 @@ query_annotation(d_level *lev)
     if (mptr->custom) {
         char tmpbuf[BUFSZ];
 
-        Sprintf(tmpbuf, "Replace annotation \"%.30s%s\" with?", mptr->custom,
-                (strlen(mptr->custom) > 30) ? "..." : "");
+        Snprintf(tmpbuf, sizeof tmpbuf,
+                 _("Replace annotation \"%.30s%s\" with?"), mptr->custom,
+                 (strlen(mptr->custom) > 30) ? "..." : "");
         getlin(tmpbuf, nbuf);
     } else
 #endif
@@ -2782,18 +2816,18 @@ overview_stats(
         }
     }
 
-    Sprintf(hdrbuf, "general, size %ld", (long) sizeof (mapseen));
-    Sprintf(buf, statsfmt, hdrbuf, ocount, osize);
+    Sprintf(hdrbuf, _("general, size %ld"), (long) sizeof (mapseen));
+    Sprintf(buf, statsfmt, wiz_stat_label(hdrbuf), ocount, osize);
     putstr(win, 0, buf);
     if (bcount) {
-        Sprintf(hdrbuf, "cemetery, size %ld",
+        Sprintf(hdrbuf, _("cemetery, size %ld"),
                 (long) sizeof (struct cemetery));
-        Sprintf(buf, statsfmt, hdrbuf, bcount, bsize);
+        Sprintf(buf, statsfmt, wiz_stat_label(hdrbuf), bcount, bsize);
         putstr(win, 0, buf);
     }
     if (acount) {
-        Sprintf(hdrbuf, "annotations, text");
-        Sprintf(buf, statsfmt, hdrbuf, acount, asize);
+        Strcpy(hdrbuf, _("annotations, text"));
+        Sprintf(buf, statsfmt, wiz_stat_label(hdrbuf), acount, asize);
         putstr(win, 0, buf);
     }
     *total_count += ocount + bcount + acount;
@@ -3467,10 +3501,11 @@ tunesuffix(
         char tmp[BUFSZ];
 
         if (u.uevent.uheard_tune == 2)
-            Sprintf(tmp, "notes \"%s\"", svt.tune);
+            Snprintf(tmp, sizeof tmp, _("notes \"%s\""), svt.tune);
         else
-            Strcpy(tmp, "5-note tune");
-        Snprintf(outbuf, bsz, " (play %s to open or close drawbridge)", tmp);
+            Strcpy(tmp, _("5-note tune"));
+        Snprintf(outbuf, bsz, _(" (play %s to open or close drawbridge)"),
+                 tmp);
     }
     return outbuf;
 }
@@ -3512,6 +3547,39 @@ tunesuffix(
         }                                                               \
     } while (0)
 
+#if 0
+/* #overview texts translated where displayed */
+N_("The Dungeons of Doom") N_("The Gnomish Mines") N_("Sokoban")
+N_("The Quest") N_("Fort Ludios") N_("Gehennom") N_("The Elemental Planes")
+N_("Vlad's Tower") N_("The Tutorial") N_("Astral Plane") N_("Plane of Water")
+N_("Plane of Fire") N_("Plane of Air") N_("Plane of Earth")
+N_("Sealed portal") N_("Portal") N_("Connection") N_("One way stairs up")
+N_("One way stairs down") N_("Stairs up") N_("Stairs down")
+NC_("noun plural", "shop") NC_("noun plural", "temple")
+NC_("noun plural", "altar") NC_("noun plural", "throne")
+NC_("noun plural", "fountain") NC_("noun plural", "sink")
+NC_("noun plural", "grave") NC_("noun plural", "tree")
+NC_("noun", "temple") NC_("gender", "temple") NC_("noun", "tree")
+NC_("gender", "tree") NC_("noun", "fountain") NC_("gender", "fountain")
+#endif
+
+/* translated "a fountain", "some fountains", "many fountains" &c,
+   appended to the #overview interests in buf */
+staticfn void
+ov_interest_i18n(char *buf, int *ip, int n, const char *noun)
+{
+    char tmp[BUFSZ];
+
+    if (!n)
+        return;
+    if (n == 1)
+        Strcpy(tmp, i18n_an_ctx("noun", noun));
+    else
+        Snprintf(tmp, sizeof tmp, (n == 2) ? _("some %s") : _("many %s"),
+                 C_("noun plural", noun));
+    Sprintf(eos(buf), "%s%s", ((*ip)++ > 0) ? ", " : PREFIX, tmp);
+}
+
 staticfn void
 print_mapseen(
     winid win, mapseen *mptr,
@@ -3539,16 +3607,16 @@ print_mapseen(
         if (svd.dungeons[dnum].dunlev_ureached == svd.dungeons[dnum].entry_lev
             /* suppress the negative numbers in the endgame */
             || In_endgame(&mptr->lev))
-            Sprintf(buf, "%s:", svd.dungeons[dnum].dname);
+            Snprintf(buf, sizeof buf, _("%s:"), _(svd.dungeons[dnum].dname));
         else if (builds_up(&mptr->lev))
-            Sprintf(buf, "%s: levels %d up to %d",
-                    svd.dungeons[dnum].dname,
-                    depthstart + svd.dungeons[dnum].entry_lev - 1,
-                    depthstart + svd.dungeons[dnum].dunlev_ureached - 1);
+            Snprintf(buf, sizeof buf, _("%s: levels %d up to %d"),
+                     _(svd.dungeons[dnum].dname),
+                     depthstart + svd.dungeons[dnum].entry_lev - 1,
+                     depthstart + svd.dungeons[dnum].dunlev_ureached - 1);
         else
-            Sprintf(buf, "%s: levels %d to %d",
-                    svd.dungeons[dnum].dname, depthstart,
-                    depthstart + svd.dungeons[dnum].dunlev_ureached - 1);
+            Snprintf(buf, sizeof buf, _("%s: levels %d to %d"),
+                     _(svd.dungeons[dnum].dname), depthstart,
+                     depthstart + svd.dungeons[dnum].dunlev_ureached - 1);
 
         add_menu_heading(win, buf);
     }
@@ -3557,9 +3625,10 @@ print_mapseen(
     i = depthstart + mptr->lev.dlevel - 1;
     if (In_endgame(&mptr->lev))
         Sprintf(buf, "%s%s:", (final != -1) ? TAB : "",
-                endgamelevelname(tmpbuf, i));
+                _(endgamelevelname(tmpbuf, i)));
     else
-        Sprintf(buf, "%sLevel %d:", (final != -1) ? TAB : "", i);
+        Snprintf(buf, sizeof buf, _("%sLevel %d:"),
+                 (final != -1) ? TAB : "", i);
 
     /* wizmode prints out proto dungeon names for clarity */
     if (wizard) {
@@ -3572,10 +3641,11 @@ print_mapseen(
     if (mptr->custom)
         Sprintf(eos(buf), " \"%s\"", mptr->custom);
     if (on_level(&u.uz, &mptr->lev))
-        Sprintf(eos(buf), " <- You %s here.",
-                (final <= 0 || (final == 1 && how == ASCENDED)) ? "are"
-                  : (final == 1 && how == ESCAPED) ? "left from"
-                    : "were");
+        Strcat(buf, (final <= 0 || (final == 1 && how == ASCENDED))
+                    ? _(" <- You are here.")
+                    : (final == 1 && how == ESCAPED)
+                      ? _(" <- You left from here.")
+                      : _(" <- You were here."));
 
     any = cg.zeroany;
     if (final == -1)
@@ -3586,7 +3656,50 @@ print_mapseen(
     if (mptr->flags.forgot)
         return;
 
-    if (OF_INTEREST(mptr->feat)) {
+    if (OF_INTEREST(mptr->feat) && i18n_active()) {
+        buf[0] = 0;
+        i = 0; /* interest counter */
+        if (mptr->feat.nshop == 1)
+            Sprintf(eos(buf), "%s%s", COMMA,
+                    i18n_an_ctx("noun", shop_string(mptr->feat.shoptype)));
+        else
+            ov_interest_i18n(buf, &i, mptr->feat.nshop, "shop");
+        if (mptr->feat.ntemple > 0 && mptr->feat.naltar > 0) {
+            int j = 0;
+            char tbuf[BUFSZ], abuf[BUFSZ];
+
+            tbuf[0] = abuf[0] = '\0';
+            ov_interest_i18n(tbuf, &j, mptr->feat.ntemple, "temple");
+            j = 0;
+            ov_interest_i18n(abuf, &j, mptr->feat.naltar, "altar");
+            Snprintf(eos(buf), sizeof buf - strlen(buf), "%s%s",
+                     COMMA, tbuf + strlen(PREFIX));
+            Snprintf(eos(buf), sizeof buf - strlen(buf), _(" and %s"),
+                     abuf + strlen(PREFIX));
+        } else {
+            ov_interest_i18n(buf, &i, mptr->feat.ntemple, "temple");
+            ov_interest_i18n(buf, &i, mptr->feat.naltar, "altar");
+        }
+        if (mptr->feat.naltar > 0 || mptr->feat.ntemple > 0) {
+            unsigned atmp = Msa2amask(mptr->feat.msalign);
+
+            if (Amask2align(atmp) == u.ualign.type)
+                Snprintf(eos(buf), sizeof buf - strlen(buf), _(" to %s"),
+                         align_gname(u.ualign.type));
+        }
+        ov_interest_i18n(buf, &i, mptr->feat.nthrone, "throne");
+        ov_interest_i18n(buf, &i, mptr->feat.nfount, "fountain");
+        ov_interest_i18n(buf, &i, mptr->feat.nsink, "sink");
+        ov_interest_i18n(buf, &i, mptr->feat.ngrave, "grave");
+        ov_interest_i18n(buf, &i, mptr->feat.ntree, "tree");
+        i = strlen(PREFIX);
+        buf[i] = highc(buf[i]);
+        Strcat(buf, ".");
+#ifdef NHI18N
+        i18n_contract(buf);
+#endif
+        add_menu_str(win, buf);
+    } else if (OF_INTEREST(mptr->feat)) {
         buf[0] = 0;
 
         i = 0; /* interest counter */
@@ -3638,56 +3751,61 @@ print_mapseen(
     /* we assume that these are mutually exclusive */
     *buf = '\0';
     if (mptr->flags.oracle) {
-        Sprintf(buf, "%sOracle of Delphi.", PREFIX);
+        Sprintf(buf, "%s%s", PREFIX, _("Oracle of Delphi."));
     } else if (In_sokoban(&mptr->lev)) {
-        Sprintf(buf, "%s%s.", PREFIX,
-                mptr->flags.sokosolved ? "Solved" : "Unsolved");
+        Sprintf(buf, "%s%s", PREFIX,
+                mptr->flags.sokosolved ? _("Solved.") : _("Unsolved."));
     } else if (mptr->flags.bigroom) {
-        Sprintf(buf, "%sA very big room.", PREFIX);
+        Sprintf(buf, "%s%s", PREFIX, _("A very big room."));
     } else if (mptr->flags.roguelevel) {
-        Sprintf(buf, "%sA primitive area.", PREFIX);
+        Sprintf(buf, "%s%s", PREFIX, _("A primitive area."));
     } else if (on_level(&mptr->lev, &qstart_level)) {
-        Sprintf(buf, "%sHome%s.", PREFIX,
-                mptr->flags.notreachable ? " (no way back...)" : "");
+        Sprintf(buf, "%s%s", PREFIX,
+                mptr->flags.notreachable ? _("Home (no way back...).")
+                                         : _("Home."));
         if (u.uevent.qcompleted)
-            Sprintf(buf, "%sCompleted quest for %s.", PREFIX, ldrname());
+            Snprintf(buf, sizeof buf, _("%sCompleted quest for %s."),
+                     PREFIX, ldrname());
         else if (mptr->flags.questing)
-            Sprintf(buf, "%sGiven quest by %s.", PREFIX, ldrname());
+            Snprintf(buf, sizeof buf, _("%sGiven quest by %s."), PREFIX,
+                     ldrname());
     } else if (mptr->flags.ludios) {
         /* presence of the ludios branch in #overview output indicates that
            the player has made it onto the level; presence of this annotation
            indicates that the fort's entrance has been seen (or mapped) */
-        Sprintf(buf, "%sFort Ludios.", PREFIX);
+        Sprintf(buf, "%s%s", PREFIX, _("Fort Ludios."));
     } else if (mptr->flags.castle) {
-        Snprintf(buf, sizeof buf, "%sThe castle%s.", PREFIX,
+        Snprintf(buf, sizeof buf, _("%sThe castle%s."), PREFIX,
                 tunesuffix(mptr, tmpbuf, sizeof tmpbuf));
     } else if (mptr->flags.valley) {
-        Sprintf(buf, "%sValley of the Dead.", PREFIX);
+        Sprintf(buf, "%s%s", PREFIX, _("Valley of the Dead."));
     } else if (mptr->flags.vibrating_square) {
-        Sprintf(buf, "%sGateway to Moloch's Sanctum.", PREFIX);
+        Sprintf(buf, "%s%s", PREFIX, _("Gateway to Moloch's Sanctum."));
     } else if (mptr->flags.msanctum) {
-        Sprintf(buf, "%sMoloch's Sanctum.", PREFIX);
+        Sprintf(buf, "%s%s", PREFIX, _("Moloch's Sanctum."));
     }
     if (*buf) {
         add_menu_str(win, buf);
     }
     /* quest entrance is not mutually-exclusive with bigroom or rogue level */
     if (mptr->flags.quest_summons) {
-        Sprintf(buf, "%sSummoned by %s.", PREFIX, ldrname());
+        Snprintf(buf, sizeof buf, _("%sSummoned by %s."), PREFIX,
+                 ldrname());
         add_menu_str(win, buf);
     }
 
     /* print out branches */
     if (mptr->br) {
-        Sprintf(buf, "%s%s to %s", PREFIX, br_string2(mptr->br),
-                svd.dungeons[mptr->br->end2.dnum].dname);
+        Snprintf(buf, sizeof buf, _("%s%s to %s"), PREFIX,
+                 _(br_string2(mptr->br)),
+                 _(svd.dungeons[mptr->br->end2.dnum].dname));
 
         /* Since mapseen objects are printed out in increasing order
          * of dlevel, clarify which level this branch is going to
          * if the branch goes upwards.  Unless it's the end game.
          */
         if (mptr->br->end1_up && !In_endgame(&(mptr->br->end2)))
-            Sprintf(eos(buf), ", level %d", depth(&(mptr->br->end2)));
+            Sprintf(eos(buf), _(", level %d"), depth(&(mptr->br->end2)));
         Strcat(buf, ".");
         add_menu_str(win, buf);
     }
@@ -3701,7 +3819,7 @@ print_mapseen(
             if (bp->bonesknown || wizard || final > 0)
                 ++kncnt;
         if (kncnt) {
-            Sprintf(buf, "%s%s", PREFIX, "Final resting place for");
+            Sprintf(buf, "%s%s", PREFIX, _("Final resting place for"));
             add_menu_str(win, buf);
             if (died_here) {
                 /* disclosure occurs before bones creation, so listing dead

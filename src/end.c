@@ -14,6 +14,7 @@
 #ifndef SFCTOOL
 #ifndef NO_SIGNAL
 staticfn void done_intr(int);
+staticfn const char *end_i18n(const char *);
 # if defined(UNIX) || defined(VMS) || defined(__EMX__)
 staticfn void done_hangup(int);
 # endif
@@ -60,7 +61,43 @@ static NEARDATA const char *ends[] = {
     "escaped", "ascended"
 };
 
+#if 0
+/* ends[] translated by end_i18n() (msgctxt "ends", "feminine ends") */
+NC_("ends", "died") NC_("ends", "choked") NC_("ends", "were poisoned")
+NC_("ends", "starved") NC_("ends", "drowned") NC_("ends", "burned")
+NC_("ends", "dissolved in the lava") NC_("ends", "were crushed")
+NC_("ends", "turned to stone") NC_("ends", "turned into slime")
+NC_("ends", "were genocided") NC_("ends", "panicked")
+NC_("ends", "were tricked") NC_("ends", "quit") NC_("ends", "escaped")
+NC_("ends", "ascended") NC_("ends", "passed away")
+NC_("feminine ends", "died") NC_("feminine ends", "choked")
+NC_("feminine ends", "were poisoned") NC_("feminine ends", "starved")
+NC_("feminine ends", "drowned") NC_("feminine ends", "burned")
+NC_("feminine ends", "dissolved in the lava")
+NC_("feminine ends", "were crushed") NC_("feminine ends", "turned to stone")
+NC_("feminine ends", "turned into slime")
+NC_("feminine ends", "were genocided") NC_("feminine ends", "panicked")
+NC_("feminine ends", "were tricked") NC_("feminine ends", "quit")
+NC_("feminine ends", "escaped") NC_("feminine ends", "ascended")
+NC_("feminine ends", "passed away")
+#endif
+
 static boolean Schroedingers_cat = FALSE;
+
+/* translated "<verb>" of "when you <verb>", agreeing with the hero */
+staticfn const char *
+end_i18n(const char *how)
+{
+#ifdef NHI18N
+    const char *res = flags.female ? i18n_lookup("feminine ends", how) : 0;
+
+    if (!res)
+        res = i18n_lookup("ends", how);
+    if (res)
+        return res;
+#endif
+    return how;
+}
 
 /* called as signal() handler, so sent at least one arg */
 /*ARGSUSED*/
@@ -112,7 +149,7 @@ done2(void)
 
         if (abandon_tutorial)
             schedule_goto(&u.ucamefrom, UTOTYPE_ATSTAIRS,
-                          "Resuming regular play.", (char *) 0);
+                          N_("Resuming regular play."), (char *) 0);
         return ECMD_OK;
     }
 
@@ -411,32 +448,32 @@ panic VA_DECL(const char *, str)
     }
 
     raw_print(program_state.gameover
-                  ? "Postgame wrapup disrupted."
+                  ? _("Postgame wrapup disrupted.")
                   : !program_state.something_worth_saving
-                        ? "Program initialization has failed."
-                        : "Suddenly, the dungeon collapses.");
+                        ? _("Program initialization has failed.")
+                        : _("Suddenly, the dungeon collapses."));
 #ifndef MICRO
 #ifdef NOTIFY_NETHACK_BUGS
     if (!wizard)
-        raw_printf("Report the following error to \"%s\" or at \"%s\".",
+        raw_printf(_("Report the following error to \"%s\" or at \"%s\"."),
                    DEVTEAM_EMAIL, DEVTEAM_URL);
     else if (program_state.something_worth_saving)
-        raw_print("\nError save file being written.\n");
+        raw_print(_("\nError save file being written.\n"));
 #else /* !NOTIFY_NETHACK_BUGS */
     if (!wizard) {
-        const char *maybe_rebuild = !program_state.something_worth_saving
-                                     ? "."
-                                     : "\nand it may be possible to rebuild.";
+        const char *maybe_rebuild =
+            !program_state.something_worth_saving
+                ? "." : _("\nand it may be possible to rebuild.");
 
 // XXX this may need an update if defined(CRASHREPORT) TBD
         if (sysopt.support)
-            raw_printf("To report this error, %s%s", sysopt.support,
+            raw_printf(_("To report this error, %s%s"), sysopt.support,
                        maybe_rebuild);
         else if (sysopt.fmtd_wizard_list) /* formatted SYSCF WIZARDS */
-            raw_printf("To report this error, contact %s%s",
+            raw_printf(_("To report this error, contact %s%s"),
                        sysopt.fmtd_wizard_list, maybe_rebuild);
         else
-            raw_printf("Report error to \"%s\"%s", WIZARD_NAME,
+            raw_printf(_("Report error to \"%s\"%s"), WIZARD_NAME,
                        maybe_rebuild);
     }
 #endif /* ?NOTIFY_NETHACK_BUGS */
@@ -453,8 +490,21 @@ panic VA_DECL(const char *, str)
     }
 #endif /* !MICRO */
 
-    (void) vsnprintf(buf, sizeof buf, str, VA_ARGS);
-    raw_print(buf);
+    {
+        va_list targs;
+        char tbuf[BUFSZ];
+
+        /* the paniclog and the core dump keep the English text; the
+           player sees the translation */
+        va_copy(targs, VA_ARGS);
+        (void) vsnprintf(buf, sizeof buf, str, VA_ARGS);
+        if (i18n_active() && _(str) != str)
+            (void) vsnprintf(tbuf, sizeof tbuf, _(str), targs);
+        else
+            Strcpy(tbuf, buf);
+        va_end(targs);
+        raw_print(tbuf);
+    }
     paniclog("panic", buf);
 
 #ifdef WIN32
@@ -627,7 +677,7 @@ disclose(int how, boolean taken)
             Sprintf(qbuf, "Do you want to see what you had when you %s?",
                     (how == QUIT) ? "quit" : "died");
         else
-            Strcpy(qbuf, "Do you want your possessions identified?");
+            Strcpy(qbuf, N_("Do you want your possessions identified?"));
 
         ask = should_query_disclose_option('i', &defquery);
         c = ask ? yn_function(qbuf, ynqchars, defquery, TRUE) : defquery;
@@ -669,14 +719,17 @@ disclose(int how, boolean taken)
         if (should_query_disclose_option('c', &defquery)) {
             int acnt = count_achievements();
 
-            Sprintf(qbuf, "Do you want to see your conduct%s?",
-                    /* this was distinguishing between one achievement and
-                       multiple achievements, but "conduct and achievement"
-                       looked strange if multiple conducts got shown (which
-                       is usual for an early game death); we could switch
-                       to plural vs singular for conducts but the less
-                       specific "conduct and achievements" is sufficient */
-                    (acnt > 0) ? " and achievements" : "");
+            /* this was distinguishing between one achievement and
+               multiple achievements, but "conduct and achievement"
+               looked strange if multiple conducts got shown (which
+               is usual for an early game death); we could switch
+               to plural vs singular for conducts but the less
+               specific "conduct and achievements" is sufficient */
+            copynchars(qbuf, (acnt > 0)
+                               ? _("Do you want to see your conduct and "
+                                   "achievements?")
+                               : _("Do you want to see your conduct?"),
+                       (int) sizeof qbuf - 1);
             c = yn_function(qbuf, ynqchars, defquery, TRUE);
         } else {
             c = defquery;
@@ -724,7 +777,7 @@ savelife(int how)
     if ((Sick & TIMEOUT) == 1L) {
         make_sick(0L, (char *) 0, FALSE, SICK_ALL);
     }
-    gn.nomovemsg = "You survived that attempt on your life.";
+    gn.nomovemsg = N_("You survived that attempt on your life.");
     svc.context.move = 0;
 
     gm.multi = -1; /* can't move again during the current turn */
@@ -926,8 +979,9 @@ artifact_score(
                 /* not observe_object; dead characters don't observe */
                 otmp->known = otmp->dknown = otmp->bknown = otmp->rknown = 1;
                 /* assumes artifacts don't have quan > 1 */
-                Sprintf(pbuf, "%s%s (worth %ld %s and %ld points)",
-                        the_unique_obj(otmp) ? "The " : "",
+                Snprintf(pbuf, sizeof pbuf,
+                         _("%s%s (worth %ld %s and %ld points)"),
+                        the_unique_obj(otmp) ? _("The ") : "",
                         otmp->oartifact ? artiname(otmp->oartifact)
                                         : OBJ_NAME(objects[otmp->otyp]),
                         value, currency(value), points);
@@ -1082,7 +1136,7 @@ done(int how)
         pline("But wait...");
         /* assumes that only one type of item confers LifeSaved property */
         makeknown(AMULET_OF_LIFE_SAVING);
-        Your("medallion %s!", !Blind ? "begins to glow" : "feels warm");
+        Your(!Blind ? "medallion begins to glow!" : "medallion feels warm!");
         if (how == CHOKING)
             You("vomit ...");
         You_feel("much better!");
@@ -1110,7 +1164,8 @@ done(int how)
         && !(program_state.done_hup && gd.done_seq++ == gh.hero_seq)
 #endif
         && !paranoid_query(ParanoidDie, "Die?")) {
-        pline("OK, so you don't %s.", (how == CHOKING) ? "choke" : "die");
+        pline((how == CHOKING) ? "OK, so you don't choke."
+                               : "OK, so you don't die.");
         iflags.last_msg = PLNMSG_OK_DONT_DIE;
         savelife(how);
         survive = TRUE;
@@ -1352,10 +1407,9 @@ really_done(int how)
         /* give this feedback even if bones aren't going to be created,
            so that its presence or absence doesn't tip off the player to
            new bones or their lack; it might be a lie if makemon fails */
-        Your("%s as %s...",
-             (u.ugrave_arise != PM_GREEN_SLIME)
-                 ? "body rises from the dead"
-                 : "revenant persists",
+        Your((u.ugrave_arise != PM_GREEN_SLIME)
+             ? "body rises from the dead as %s..."
+             : "revenant persists as %s...",
              an(pmname(&mons[u.ugrave_arise], Ugender)));
         display_nhwindow(WIN_MESSAGE, FALSE);
     }
@@ -1415,12 +1469,12 @@ really_done(int how)
         /* don't bother counting to see whether it should be plural */
     }
 
-    Sprintf(pbuf, "%s %s the %s...", Goodbye(), svp.plname,
+    Sprintf(pbuf, _("%s %s the %s..."), Goodbye(), svp.plname,
             (how != ASCENDED)
-                ? (const char *) ((flags.female && gu.urole.name.f)
-                    ? gu.urole.name.f
-                    : gu.urole.name.m)
-                : (const char *) (flags.female ? "Demigoddess" : "Demigod"));
+                ? ((flags.female && gu.urole.name.f)
+                    ? _(gu.urole.name.f)
+                    : gendered_word(gu.urole.name.m, flags.female))
+                : (flags.female ? _("Demigoddess") : _("Demigod")));
     dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
     dump_forward_putstr(endwin, 0, "", done_stopprint);
 
@@ -1450,10 +1504,10 @@ really_done(int how)
 
         gv.viz_array[0][0] |= IN_SIGHT; /* need visibility for naming */
         mtmp = gm.mydogs;
-        Strcpy(pbuf, "You");
+        Strcpy(pbuf, _("You"));
         if (mtmp || Schroedingers_cat) {
             while (mtmp) {
-                Sprintf(eos(pbuf), " and %s", mon_nam(mtmp));
+                Sprintf(eos(pbuf), _(" and %s"), mon_nam(mtmp));
                 if (mtmp->mtame)
                     u.urexp = nowrap_add(u.urexp, mtmp->mhp);
                 mtmp = mtmp->nmon;
@@ -1465,17 +1519,30 @@ really_done(int how)
 
                 mhp = d(m_lev, 8);
                 u.urexp = nowrap_add(u.urexp, mhp);
-                Strcat(eos(pbuf), " and Schroedinger's cat");
+                Strcat(eos(pbuf), _(" and Schroedinger's cat"));
             }
             dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
             pbuf[0] = '\0';
         } else {
             Strcat(pbuf, " ");
         }
-        Sprintf(eos(pbuf), "%s with %ld point%s,",
-                (how == ASCENDED) ? "went to your reward"
-                                  : "escaped from the dungeon",
-                u.urexp, plur(u.urexp));
+        if (i18n_active())
+            Sprintf(eos(pbuf), (how == ASCENDED)
+                                   ? ((u.urexp <= 1L)
+                                      ? _("went to your reward with %ld "
+                                          "point,")
+                                      : _("went to your reward with %ld "
+                                          "points,"))
+                                   : ((u.urexp <= 1L)
+                                      ? _("escaped from the dungeon with %ld "
+                                          "point,")
+                                      : _("escaped from the dungeon with %ld "
+                                          "points,")), u.urexp);
+        else
+            Sprintf(eos(pbuf), "%s with %ld point%s,",
+                    (how == ASCENDED) ? "went to your reward"
+                                      : "escaped from the dungeon",
+                    u.urexp, plur(u.urexp));
         dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
 
         if (!done_stopprint)
@@ -1506,13 +1573,17 @@ really_done(int how)
                     if (has_oname(otmp))
                         free_oname(otmp);
                     otmp->quan = count;
-                    Sprintf(pbuf, "%8ld %s (worth %ld %s),", count,
-                            xname(otmp), count * (long) objects[typ].oc_cost,
-                            currency(2L));
+                    Snprintf(pbuf, sizeof pbuf, _("%8ld %s (worth %ld %s),"),
+                             count, xname(otmp),
+                             count * (long) objects[typ].oc_cost,
+                             currency(2L));
                     obfree(otmp, (struct obj *) 0);
                 } else {
-                    Sprintf(pbuf, "%8ld worthless piece%s of colored glass,",
-                            count, plur(count));
+                    Snprintf(pbuf, sizeof pbuf,
+                             (count == 1L)
+                             ? _("%8ld worthless piece of colored glass,")
+                             : _("%8ld worthless pieces of colored glass,"),
+                             count);
                 }
                 dump_forward_putstr(endwin, 0, pbuf, 0);
             }
@@ -1523,30 +1594,62 @@ really_done(int how)
         if (u.uz.dnum == 0 && u.uz.dlevel <= 0) {
             /* level teleported out of the dungeon; `how' is DIED,
                due to falling or to "arriving at heaven prematurely" */
-            Sprintf(pbuf, "You %s beyond the confines of the dungeon",
-                    (u.uz.dlevel < 0) ? "passed away" : ends[how]);
+            Snprintf(pbuf, sizeof pbuf,
+                     _("You %s beyond the confines of the dungeon"),
+                     end_i18n((u.uz.dlevel < 0) ? "passed away" : ends[how]));
         } else {
             /* more conventional demise */
             const char *where = svd.dungeons[u.uz.dnum].dname;
+            char wbuf[BUFSZ];
 
             if (Is_astralevel(&u.uz))
-                where = "The Astral Plane";
-            Sprintf(pbuf, "You %s in %s", ends[how], where);
+                where = N_("The Astral Plane");
+            Strcpy(wbuf, _(where));
+            /* "dans les Donjons du Destin" */
+            if (i18n_active() && (!strncmp(wbuf, "Le ", 3)
+                                  || !strncmp(wbuf, "La ", 3)
+                                  || !strncmp(wbuf, "Les ", 4)))
+                *wbuf = lowc(*wbuf);
+            Snprintf(pbuf, sizeof pbuf, _("You %s in %s"),
+                     end_i18n(ends[how]), wbuf);
             if (!In_endgame(&u.uz) && !single_level_branch(&u.uz))
-                Sprintf(eos(pbuf), " on dungeon level %d",
+                Sprintf(eos(pbuf), _(" on dungeon level %d"),
                         In_quest(&u.uz) ? dunlev(&u.uz) : depth(&u.uz));
         }
 
-        Sprintf(eos(pbuf), " with %ld point%s,", u.urexp, plur(u.urexp));
+        if (i18n_active())
+            Sprintf(eos(pbuf), (u.urexp <= 1L) ? _(" with %ld point,")
+                                               : _(" with %ld points,"),
+                    u.urexp);
+        else
+            Sprintf(eos(pbuf), " with %ld point%s,", u.urexp,
+                    plur(u.urexp));
         dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
     }
 
-    Sprintf(pbuf, "and %ld piece%s of gold, after %ld move%s.", umoney,
-            plur(umoney), svm.moves, plur(svm.moves));
-    dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
-    Sprintf(pbuf,
-            "You were level %d with a maximum of %d hit point%s when you %s.",
-            u.ulevel, u.uhpmax, plur(u.uhpmax), ends[how]);
+    if (i18n_active()) {
+        /* singular forms for 0 and 1 (French rule) */
+        Snprintf(pbuf, sizeof pbuf,
+                 (umoney <= 1L)
+                 ? ((svm.moves <= 1L)
+                    ? _("and %ld piece of gold, after %ld move.")
+                    : _("and %ld piece of gold, after %ld moves."))
+                 : ((svm.moves <= 1L)
+                    ? _("and %ld pieces of gold, after %ld move.")
+                    : _("and %ld pieces of gold, after %ld moves.")),
+                 umoney, svm.moves);
+        dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
+        Snprintf(pbuf, sizeof pbuf,
+                 _("You were level %d with a maximum of %d hit points when "
+                   "you %s."), u.ulevel, u.uhpmax, end_i18n(ends[how]));
+    } else {
+        Sprintf(pbuf, "and %ld piece%s of gold, after %ld move%s.", umoney,
+                plur(umoney), svm.moves, plur(svm.moves));
+        dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
+        Sprintf(pbuf, "You were level %d with a maximum of %d hit point%s "
+                      "when you %s.",
+                u.ulevel, u.uhpmax, plur(u.uhpmax), ends[how]);
+    }
     dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
     dump_forward_putstr(endwin, 0, "", done_stopprint);
     if (!done_stopprint)

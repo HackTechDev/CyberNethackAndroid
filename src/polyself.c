@@ -31,7 +31,24 @@ staticfn void newman(void);
 staticfn void polysense(void);
 
 static const char no_longer_petrify_resistant[] =
-    "No longer petrify-resistant, you";
+    N_("No longer petrify-resistant, you");
+
+#if 0
+/* forms given by objnam_fmt() */
+C_("feminine", "Your %s still constricts your %s!")
+C_("feminine", "Your %s begins constricting your %s!")
+C_("feminine", "Your %s falls off!") C_("plural", "Your %s falls off!")
+C_("feminine plural", "Your %s falls off!")
+C_("feminine", "Your %s fails!") NC_("gender", "hypha")
+/* forms for a female hero */
+NC_("heroine", "You are frozen by the gaze of %s!")
+NC_("heroine", "You are no longer stuck in the web.")
+NC_("heroine", "You are no longer stuck in the bear trap.")
+NC_("heroine", "You can't hide while you're trapped.")
+NC_("heroine", "You can't hide while you're swallowed.")
+NC_("heroine", "You can't hide while you're engulfed.")
+NC_("heroine", "You can't hide while you're being held.")
+#endif
 
 /* update the gy.youmonst.data structure pointer and intrinsics */
 void
@@ -177,9 +194,20 @@ check_strangling(boolean on)
             && can_be_strangled(&gy.youmonst)) {
             Strangled = 6L;
             disp.botl = TRUE;
-            Your("%s %s your %s!", simpleonames(uamul),
-                 was_strangled ? "still constricts" : "begins constricting",
-                 body_part(NECK)); /* "throat" */
+            if (i18n_active()) {
+                const char *nm = simpleonames(uamul);
+
+                if (was_strangled)
+                    pline(objnam_fmt("Your %s still constricts your %s!", nm,
+                                     uamul), nm, body_part(NECK));
+                else
+                    pline(objnam_fmt("Your %s begins constricting your %s!",
+                                     nm, uamul), nm, body_part(NECK));
+            } else
+                Your("%s %s your %s!", simpleonames(uamul),
+                     was_strangled ? "still constricts"
+                                   : "begins constricting",
+                     body_part(NECK)); /* "throat" */
             makeknown(AMULET_OF_STRANGULATION);
         }
 
@@ -606,7 +634,11 @@ polyself(int psflags)
                     ++tryct;
                 }
                 pm_name = pmname(&mons[mntmp], flags.female ? FEMALE : MALE);
-                if (the_unique_pm(&mons[mntmp]))
+                if (i18n_active())
+                    pm_name = the_unique_pm(&mons[mntmp])
+                              ? i18n_the_ctx("monster", pm_name)
+                              : i18n_an_ctx("monster", pm_name);
+                else if (the_unique_pm(&mons[mntmp]))
                     pm_name = the(pm_name);
                 else if (!type_is_pname(&mons[mntmp]))
                     pm_name = an(pm_name);
@@ -641,7 +673,8 @@ polyself(int psflags)
                     /* similar to noarmor(invent.c),
                        shorten to "<color> scale mail" */
                     Strcpy(buf, simpleonames(uarm));
-                    strsubst(buf, " dragon ", " ");
+                    if (!i18n_active())
+                        strsubst(buf, " dragon ", " ");
                     /* tricky phrasing; dragon scale mail is singular, dragon
                        scales are plural (note: we don't use "set of scales",
                        which usually overrides the distinction, here) */
@@ -742,7 +775,8 @@ polymon(int mntmp)
 
     if (svm.mvitals[mntmp].mvflags & G_GENOD) { /* allow G_EXTINCT */
         You_feel("rather %s-ish.",
-                 pmname(&mons[mntmp], flags.female ? FEMALE : MALE));
+                 C_("monster",
+                    pmname(&mons[mntmp], flags.female ? FEMALE : MALE)));
         exercise(A_WIS, TRUE);
         return 0;
     }
@@ -802,7 +836,23 @@ polymon(int mntmp)
                        ? "" : flags.female ? "female " : "male ");
     }
     Strcat(buf, pmname(&mons[mntmp], flags.female ? FEMALE : MALE));
-    You("%s %s!", (u.umonnum != mntmp) ? "turn into" : "feel like", an(buf));
+    if (i18n_active()) {
+        /* whole sentences, so that each can be translated */
+        const char *nm = C_("monster", pmname(&mons[mntmp],
+                                              flags.female ? FEMALE : MALE));
+        int sex = (!dochange || is_male(&mons[mntmp])
+                   || is_female(&mons[mntmp])) ? 0 : flags.female ? 1 : 2;
+
+        if (u.umonnum != mntmp)
+            You(!sex ? "turn into %s!" : (sex == 1)
+                ? "turn into a female %s!" : "turn into a male %s!", nm);
+        else
+            You(!sex ? "feel like a new %s!" : (sex == 1)
+                ? "feel like a new female %s!" : "feel like a new male %s!",
+                nm);
+    } else
+        You("%s %s!", (u.umonnum != mntmp) ? "turn into" : "feel like",
+            an(buf));
 
     if (Stoned && poly_when_stoned(&mons[mntmp])) {
         /* poly_when_stoned already checked stone golem genocide */
@@ -954,7 +1004,7 @@ polymon(int mntmp)
 
     if (u.usteed) {
         if (touch_petrifies(u.usteed->data) && !Stone_resistance && rnl(3)) {
-            pline("%s touch %s.", no_longer_petrify_resistant,
+            pline("%s touch %s.", _(no_longer_petrify_resistant),
                   mon_nam(u.usteed));
             Sprintf(buf, "riding %s",
                     an(pmname(u.usteed->data, Mgender(u.usteed))));
@@ -984,7 +1034,10 @@ polymon(int mntmp)
         reset_utrap(TRUE);
     } else if (likes_lava(gy.youmonst.data) && u.utrap
                && u.utraptype == TT_LAVA) {
-        pline_The("%s now feels soothing.", hliquid("lava"));
+        if (i18n_active())
+            You("now find %s soothing.", i18n_the(hliquid("lava")));
+        else
+            pline_The("%s now feels soothing.", hliquid("lava"));
         reset_utrap(TRUE);
     }
     if (amorphous(gy.youmonst.data) || is_whirly(gy.youmonst.data)
@@ -1002,8 +1055,8 @@ polymon(int mntmp)
             || unsolid(gy.youmonst.data)
             || (gy.youmonst.data->msize <= MZ_SMALL
                 && u.utraptype == TT_BEARTRAP))) {
-        You("are no longer stuck in the %s.",
-            u.utraptype == TT_WEB ? "web" : "bear trap");
+        You(u.utraptype == TT_WEB ? "are no longer stuck in the web."
+                                  : "are no longer stuck in the bear trap.");
         /* probably should burn webs too if PM_FIRE_ELEMENTAL */
         reset_utrap(TRUE);
     }
@@ -1178,15 +1231,17 @@ break_armor(void)
             && (otmp->otyp != MUMMY_WRAPPING || !WrappingAllowed(uptr))) {
             if (otmp->otyp == MUMMY_WRAPPING) {
                 /* doesn't have a clasp to break open */
-                Your("%s tears apart!", cloak_simple_name(otmp));
+                Your("%s tears apart!", C_("noun", cloak_simple_name(otmp)));
                 (void) Cloak_off();
                 useup(otmp);
             } else if (otmp->otyp == ALCHEMY_SMOCK) {
-                pline_The("knot on your %s is pulled apart!", cloak_simple_name(otmp));
+                pline_The("knot on your %s is pulled apart!",
+                          C_("noun", cloak_simple_name(otmp)));
                 (void) Cloak_off();
                 dropp(otmp);
             } else {
-                pline_The("clasp on your %s breaks open!", cloak_simple_name(otmp));
+                pline_The("clasp on your %s breaks open!",
+                          C_("noun", cloak_simple_name(otmp)));
                 (void) Cloak_off();
                 dropp(otmp);
             }
@@ -1211,9 +1266,11 @@ break_armor(void)
             /* mummy wrapping adapts to small and very big sizes */
             && (otmp->otyp != MUMMY_WRAPPING || !WrappingAllowed(uptr))) {
             if (is_whirly(uptr))
-                Your("%s falls, unsupported!", cloak_simple_name(otmp));
+                Your("%s falls, unsupported!",
+                     C_("noun", cloak_simple_name(otmp)));
             else
-                You("shrink out of your %s!", cloak_simple_name(otmp));
+                You("shrink out of your %s!",
+                    C_("noun", cloak_simple_name(otmp)));
             (void) Cloak_off();
             dropp(otmp);
         }
@@ -1233,13 +1290,23 @@ break_armor(void)
 
                 /* Future possibilities: This could damage/destroy helmet */
                 Sprintf(hornbuf, "horn%s", plur(num_horns(uptr)));
-                Your("%s %s through %s.", hornbuf, vtense(hornbuf, "pierce"),
-                     yname(otmp));
+                if (i18n_active())
+                    Your((num_horns(uptr) == 1) ? "horn pierces through %s."
+                                                : "horns pierce through %s.",
+                         yname(otmp));
+                else
+                    Your("%s %s through %s.", hornbuf,
+                         vtense(hornbuf, "pierce"), yname(otmp));
             } else {
                 if (donning(otmp))
                     cancel_don();
-                Your("%s falls to the %s!", helm_simple_name(otmp),
-                     surface(u.ux, u.uy));
+                if (i18n_active())
+                    Your("%s falls to %s!",
+                         C_("noun", helm_simple_name(otmp)),
+                         i18n_the(surface(u.ux, u.uy)));
+                else
+                    Your("%s falls to the %s!", helm_simple_name(otmp),
+                         surface(u.ux, u.uy));
                 (void) Helmet_off();
                 dropp(otmp);
             }
@@ -1250,7 +1317,7 @@ break_armor(void)
             if (donning(otmp))
                 cancel_don();
             /* Drop weapon along with gloves */
-            You("drop your gloves%s!", uwep ? " and weapon" : "");
+            You(uwep ? "drop your gloves and weapon!" : "drop your gloves!");
             drop_weapon(0);
             (void) Gloves_off();
             /* Glib manipulation (ends immediately) handled by Gloves_off */
@@ -1278,8 +1345,8 @@ break_armor(void)
             if (is_whirly(uptr))
                 Your("boots fall away!");
             else
-                Your("boots %s off your feet!",
-                     verysmall(uptr) ? "slide" : "are pushed");
+                Your(verysmall(uptr) ? "boots slide off your feet!"
+                                     : "boots are pushed off your feet!");
             (void) Boots_off();
             dropp(otmp);
         }
@@ -1292,9 +1359,13 @@ break_armor(void)
         int l;
         const char *eyewear = simpleonames(otmp); /* blindfold|towel|lenses */
 
-        if (!strncmp(eyewear, "pair of ", l = 8)) /* lenses */
-            eyewear += l;
-        Your("%s %s off!", eyewear, vtense(eyewear, "fall"));
+        if (i18n_active()) {
+            pline(objnam_fmt("Your %s falls off!", eyewear, otmp), eyewear);
+        } else {
+            if (!strncmp(eyewear, "pair of ", l = 8)) /* lenses */
+                eyewear += l;
+            Your("%s %s off!", eyewear, vtense(eyewear, "fall"));
+        }
         (void) Blindf_off((struct obj *) 0); /* Null: skip usual off mesg */
         dropp(otmp);
     }
@@ -1328,8 +1399,13 @@ drop_weapon(int alone)
                 if (uwep->quan != 1L || u.twoweap)
                     which = makeplural(which);
 
-                You("find you must %s %s %s!", what,
-                    the_your[!!strncmp(which, "corpse", 6)], which);
+                if (i18n_active())
+                    You(!strcmp(what, "drop") ? "find you must drop %s!"
+                                              : "find you must release %s!",
+                        u.twoweap ? _("your weapons") : yname(uwep));
+                else
+                    You("find you must %s %s %s!", what,
+                        the_your[!!strncmp(which, "corpse", 6)], which);
             }
             /* if either uwep or wielded uswapwep is flagged as 'in_use'
                then don't drop it or explicitly update inventory; leave
@@ -1379,7 +1455,12 @@ rehumanize(void)
                be wearing an amulet of life-saving */
             return; /* don't rehumanize after all */
         } else if (uamul && uamul->otyp == AMULET_OF_UNCHANGING) {
-            Your("%s %s!", simpleonames(uamul), otense(uamul, "fail"));
+            if (i18n_active()) {
+                const char *nm = simpleonames(uamul);
+
+                pline(objnam_fmt("Your %s fails!", nm, uamul), nm);
+            } else
+                Your("%s %s!", simpleonames(uamul), otense(uamul, "fail"));
             observe_object(uamul);
             makeknown(AMULET_OF_UNCHANGING);
         }
@@ -1410,8 +1491,10 @@ rehumanize(void)
     encumber_msg();
     update_inventory();
     if (was_flying && !Flying && u.usteed)
-        You("and %s return gently to the %s.",
-            mon_nam(u.usteed), surface(u.ux, u.uy));
+        You(i18n_active() ? "and %s return gently to %s."
+                          : "and %s return gently to the %s.",
+            mon_nam(u.usteed), i18n_active() ? i18n_the(surface(u.ux, u.uy))
+                                             : surface(u.ux, u.uy));
     retouch_equipment(2);
     if (!uarmg)
         selftouch(no_longer_petrify_resistant);
@@ -1482,8 +1565,12 @@ doremove(void)
 {
     if (!Punished) {
         if (u.utrap && u.utraptype == TT_BURIEDBALL) {
-            pline_The("ball and chain are buried firmly in the %s.",
-                      surface(u.ux, u.uy));
+            if (i18n_active())
+                pline("The ball and chain are buried firmly in %s.",
+                      i18n_the(surface(u.ux, u.uy)));
+            else
+                pline_The("ball and chain are buried firmly in the %s.",
+                          surface(u.ux, u.uy));
             return ECMD_OK;
         }
         You("are not chained to anything!");
@@ -1505,8 +1592,8 @@ dospinweb(void)
        webmaker and a flyer, but with the advent of amulet of flying that
        became a possibility; at present hero can spin a web while flying] */
     if (Levitation || reject_terrain) {
-        You("must be on %s ground to spin a web.",
-            reject_terrain ? "solid" : "the");
+        You(reject_terrain ? "must be on solid ground to spin a web."
+                           : "must be on the ground to spin a web.");
         return ECMD_OK;
     }
     if (u.uswallow) {
@@ -1524,21 +1611,21 @@ dospinweb(void)
             if (i == NATTK)
                 impossible("Swallower has no engulfing attack?");
             else {
-                char sweep[30];
-
-                sweep[0] = '\0';
+                /* whole sentences, so that each can be translated */
                 switch (u.ustuck->data->mattk[i].adtyp) {
                 case AD_FIRE:
-                    Strcpy(sweep, "ignites and ");
+                    pline_The("web ignites and is swept away!");
                     break;
                 case AD_ELEC:
-                    Strcpy(sweep, "fries and ");
+                    pline_The("web fries and is swept away!");
                     break;
                 case AD_COLD:
-                    Strcpy(sweep, "freezes, shatters and ");
+                    pline_The("web freezes, shatters and is swept away!");
+                    break;
+                default:
+                    pline_The("web is swept away!");
                     break;
                 }
-                pline_The("web %sis swept away!", sweep);
             }
             return ECMD_OK;
         } /* default: a nasty jelly-like creature */
@@ -1575,8 +1662,8 @@ dospinweb(void)
             return ECMD_TIME;
         case HOLE:
         case TRAPDOOR:
-            You("web over the %s.",
-                (ttmp->ttyp == TRAPDOOR) ? "trap door" : "hole");
+            You((ttmp->ttyp == TRAPDOOR) ? "web over the trap door."
+                                         : "web over the hole.");
             deltrap(ttmp);
             newsym(x, y);
             return ECMD_TIME;
@@ -1605,8 +1692,9 @@ dospinweb(void)
         }
     } else if (On_stairs(x, y)) {
         /* cop out: don't let them hide the stairs */
-        Your("web fails to impede access to the %s.",
-             (levl[x][y].typ == STAIRS) ? "stairs" : "ladder");
+        Your((levl[x][y].typ == STAIRS)
+             ? "web fails to impede access to the stairs."
+             : "web fails to impede access to the ladder.");
         return ECMD_TIME;
     }
     ttmp = maketrap(x, y, WEB);
@@ -1689,9 +1777,10 @@ dogaze(void)
                 You("avoid gazing at %s.", y_monnam(mtmp));
             } else {
                 if (flags.confirm && mtmp->mpeaceful && !Confusion) {
-                    Sprintf(qbuf, "Really %s %s?",
-                            (adtyp == AD_CONF) ? "confuse" : "attack",
-                            mon_nam(mtmp));
+                    Snprintf(qbuf, sizeof qbuf,
+                             (adtyp == AD_CONF) ? _("Really confuse %s?")
+                                                : _("Really attack %s?"),
+                             mon_nam(mtmp));
                     if (y_n(qbuf) != 'y')
                         continue;
                 }
@@ -1736,8 +1825,12 @@ dogaze(void)
 
                 if (mtmp->data == &mons[PM_FLOATING_EYE] && !mtmp->mcan) {
                     if (!Free_action) {
-                        You("are frozen by %s gaze!",
-                            s_suffix(mon_nam(mtmp)));
+                        if (i18n_active())
+                            You("are frozen by the gaze of %s!",
+                                mon_nam(mtmp));
+                        else
+                            You("are frozen by %s gaze!",
+                                s_suffix(mon_nam(mtmp)));
                         nomul((u.ulevel > 6 || rn2(4))
                                   ? -d((int) mtmp->m_lev + 1,
                                        (int) mtmp->data->mattk[0].damd)
@@ -1745,6 +1838,9 @@ dogaze(void)
                         gm.multi_reason = "frozen by a monster's gaze";
                         gn.nomovemsg = 0;
                         return ECMD_TIME;
+                    } else if (i18n_active()) {
+                        You("stiffen momentarily under the gaze of %s.",
+                            mon_nam(mtmp));
                     } else
                         You("stiffen momentarily under %s gaze.",
                             s_suffix(mon_nam(mtmp)));
@@ -1782,13 +1878,16 @@ dohide(void)
     /* can't hide while being held (or holding) or while trapped
        (except for floor hiders [trapper or mimic] in pits) */
     if (u.ustuck || (u.utrap && (u.utraptype != TT_PIT || on_ceiling))) {
-        You_cant("hide while you're %s.",
-                 !u.ustuck ? "trapped"
-                   : u.uswallow ? (digests(u.ustuck->data) ? "swallowed"
-                                                           : "engulfed")
-                     : !sticks(gy.youmonst.data) ? "being held"
-                       : (humanoid(u.ustuck->data) ? "holding someone"
-                                                   : "holding that creature"));
+        /* whole sentences, so that each can be translated */
+        You_cant(!u.ustuck ? "hide while you're trapped."
+                 : u.uswallow ? (digests(u.ustuck->data)
+                                 ? "hide while you're swallowed."
+                                 : "hide while you're engulfed.")
+                   : !sticks(gy.youmonst.data)
+                     ? "hide while you're being held."
+                     : humanoid(u.ustuck->data)
+                       ? "hide while you're holding someone."
+                       : "hide while you're holding that creature.");
         if (u.uundetected || (ismimic && U_AP_TYPE != M_AP_NOTHING)) {
             u.uundetected = 0;
             gy.youmonst.m_ap_type = M_AP_NOTHING;
@@ -1802,7 +1901,7 @@ dohide(void)
         if (IS_FOUNTAIN(levl[u.ux][u.uy].typ))
             pline_The("fountain is not deep enough to hide in.");
         else
-            There("is no %s to hide in here.", hliquid("water"));
+            There("is no %s to hide in here.", _(hliquid("water")));
         u.uundetected = 0;
         return ECMD_OK;
     }
@@ -1832,8 +1931,12 @@ dohide(void)
                 corpse_name = an(corpse_name);
             /* no need to check poly_when_stoned(); no hide-underers can
                turn into stone golems instead of becoming petrified */
-            pline("Hiding under %s%s is a fatal mistake...",
-                  corpse_name, plur(ct));
+            if (i18n_active())
+                pline("Hiding under %s is a fatal mistake...",
+                      (ct == 1) ? corpse_name : makeplural(cxname(otop)));
+            else
+                pline("Hiding under %s%s is a fatal mistake...",
+                      corpse_name, plur(ct));
             Sprintf(kbuf, "hiding under %s%s", corpse_name, plur(ct));
             instapetrify(kbuf);
             /* only reach here if life-saved */
@@ -1881,8 +1984,12 @@ dopoly(void)
     if (is_vampire(gy.youmonst.data) || is_vampshifter(&gy.youmonst)) {
         polyself(POLY_MONSTER);
         if (savedat != gy.youmonst.data) {
-            You("transform into %s.",
-                an(pmname(gy.youmonst.data, Ugender)));
+            if (i18n_active())
+                You("transform into %s.",
+                    C_("monster", pmname(gy.youmonst.data, Ugender)));
+            else
+                You("transform into %s.",
+                    an(pmname(gy.youmonst.data, Ugender)));
             newsym(u.ux, u.uy);
         }
     }
@@ -1925,10 +2032,16 @@ domindblast(void)
                unless it will survive the psychic blast, otherwise hero
                would avoid the penalty for killing it while peaceful */
             wakeup(mtmp, (dmg > mtmp->mhp) ? TRUE : FALSE);
-            You("lock in on %s %s.", s_suffix(mon_nam(mtmp)),
-                u_sen ? "telepathy"
-                : telepathic(mtmp->data) ? "latent telepathy"
-                  : "mind");
+            if (i18n_active())
+                You(u_sen ? "lock in on the telepathy of %s."
+                    : telepathic(mtmp->data)
+                      ? "lock in on the latent telepathy of %s."
+                      : "lock in on the mind of %s.", mon_nam(mtmp));
+            else
+                You("lock in on %s %s.", s_suffix(mon_nam(mtmp)),
+                    u_sen ? "telepathy"
+                    : telepathic(mtmp->data) ? "latent telepathy"
+                      : "mind");
             mtmp->mhp -= dmg;
             if (DEADMONSTER(mtmp))
                 killed(mtmp);
@@ -1969,7 +2082,7 @@ skinback(boolean silently)
 }
 
 const char *
-mbodypart(struct monst *mon, int part)
+mbodypart_english(struct monst *mon, int part)
 {
     static NEARDATA const char
         *humanoid_parts[] = { "arm",       "eye",  "face",         "finger",
@@ -2138,6 +2251,250 @@ mbodypart(struct monst *mon, int part)
         return humanoid_parts[part];
     return animal_parts[part];
 }
+
+#ifdef NHI18N
+#if 0
+/* for xgettext: the body parts of mbodypart_english(), with the plural
+   used by makeplural() */
+NCP_("bodypart", "arm", "arms"), NCP_("bodypart", "eye", "eyes"),
+NCP_("bodypart", "face", "faces"), NCP_("bodypart", "finger", "fingers"),
+NCP_("bodypart", "fingertip", "fingertips"),
+NCP_("bodypart", "foot", "foots"), NCP_("bodypart", "hand", "hands"),
+NCP_("bodypart", "handed", "handed"), NCP_("bodypart", "head", "heads"),
+NCP_("bodypart", "leg", "legs"),
+NCP_("bodypart", "light headed", "light headed"),
+NCP_("bodypart", "neck", "necks"), NCP_("bodypart", "spine", "spines"),
+NCP_("bodypart", "toe", "toes"), NCP_("bodypart", "hair", "hair"),
+NCP_("bodypart", "blood", "blood"), NCP_("bodypart", "lung", "lungs"),
+NCP_("bodypart", "nose", "noses"), NCP_("bodypart", "stomach", "stomachs"),
+NCP_("bodypart", "pseudopod", "pseudopods"),
+NCP_("bodypart", "dark spot", "dark spots"),
+NCP_("bodypart", "front", "fronts"),
+NCP_("bodypart", "pseudopod extension", "pseudopod extensions"),
+NCP_("bodypart", "pseudopod extremity", "pseudopod extremitys"),
+NCP_("bodypart", "pseudopod root", "pseudopod roots"),
+NCP_("bodypart", "grasp", "grasps"), NCP_("bodypart", "grasped", "grasped"),
+NCP_("bodypart", "cerebral area", "cerebral areas"),
+NCP_("bodypart", "lower pseudopod", "lower pseudopods"),
+NCP_("bodypart", "viscous", "viscous"),
+NCP_("bodypart", "middle", "middles"),
+NCP_("bodypart", "surface", "surfaces"),
+NCP_("bodypart", "ripples", "ripples"), NCP_("bodypart", "juices", "juices"),
+NCP_("bodypart", "sensor", "sensors"),
+NCP_("bodypart", "forelimb", "forelimbs"),
+NCP_("bodypart", "foreclaw", "foreclaws"),
+NCP_("bodypart", "claw tip", "claw tips"),
+NCP_("bodypart", "rear claw", "rear claws"),
+NCP_("bodypart", "clawed", "clawed"),
+NCP_("bodypart", "rear limb", "rear limbs"),
+NCP_("bodypart", "rear claw tip", "rear claw tips"),
+NCP_("bodypart", "fur", "fur"), NCP_("bodypart", "wing", "wings"),
+NCP_("bodypart", "wing tip", "wing tips"),
+NCP_("bodypart", "winged", "winged"),
+NCP_("bodypart", "feathers", "feathers"), NCP_("bodypart", "bill", "bills"),
+NCP_("bodypart", "foreleg", "forelegs"),
+NCP_("bodypart", "forehoof", "forehoofs"),
+NCP_("bodypart", "hoof tip", "hoof tips"),
+NCP_("bodypart", "rear hoof", "rear hoofs"),
+NCP_("bodypart", "hooved", "hooved"),
+NCP_("bodypart", "rear leg", "rear legs"),
+NCP_("bodypart", "backbone", "backbones"),
+NCP_("bodypart", "rear hoof tip", "rear hoof tips"),
+NCP_("bodypart", "mane", "mane"),
+NCP_("bodypart", "appendage", "appendages"),
+NCP_("bodypart", "optic nerve", "optic nerves"),
+NCP_("bodypart", "body", "bodys"), NCP_("bodypart", "tentacle", "tentacles"),
+NCP_("bodypart", "tentacle tip", "tentacle tips"),
+NCP_("bodypart", "lower appendage", "lower appendages"),
+NCP_("bodypart", "tentacled", "tentacled"),
+NCP_("bodypart", "lower tentacle", "lower tentacles"),
+NCP_("bodypart", "rotational", "rotational"),
+NCP_("bodypart", "equator", "equators"),
+NCP_("bodypart", "lower tentacle tip", "lower tentacle tips"),
+NCP_("bodypart", "cilia", "cilias"),
+NCP_("bodypart", "life force", "life force"),
+NCP_("bodypart", "retina", "retinas"),
+NCP_("bodypart", "olfactory nerve", "olfactory nerves"),
+NCP_("bodypart", "interior", "interiors"),
+NCP_("bodypart", "mycelium", "myceliums"),
+NCP_("bodypart", "visual area", "visual areas"),
+NCP_("bodypart", "hypha", "hyphas"), NCP_("bodypart", "root", "roots"),
+NCP_("bodypart", "strand", "strands"),
+NCP_("bodypart", "stranded", "stranded"),
+NCP_("bodypart", "cap area", "cap areas"),
+NCP_("bodypart", "rhizome", "rhizomes"),
+NCP_("bodypart", "sporulated", "sporulated"),
+NCP_("bodypart", "stalk", "stalks"),
+NCP_("bodypart", "rhizome tip", "rhizome tips"),
+NCP_("bodypart", "spores", "spores"), NCP_("bodypart", "gill", "gills"),
+NCP_("bodypart", "region", "regions"),
+NCP_("bodypart", "minor current", "minor currents"),
+NCP_("bodypart", "lower current", "lower currents"),
+NCP_("bodypart", "swirl", "swirls"), NCP_("bodypart", "swirled", "swirled"),
+NCP_("bodypart", "central core", "central cores"),
+NCP_("bodypart", "addled", "addled"), NCP_("bodypart", "center", "centers"),
+NCP_("bodypart", "currents", "currents"), NCP_("bodypart", "edge", "edges"),
+NCP_("bodypart", "leading edge", "leading edges"),
+NCP_("bodypart", "vestigial limb", "vestigial limbs"),
+NCP_("bodypart", "large scale", "large scales"),
+NCP_("bodypart", "large scale tip", "large scale tips"),
+NCP_("bodypart", "rear region", "rear regions"),
+NCP_("bodypart", "scale gap", "scale gaps"),
+NCP_("bodypart", "scale gapped", "scale gapped"),
+NCP_("bodypart", "length", "lengths"),
+NCP_("bodypart", "rear scale", "rear scales"),
+NCP_("bodypart", "scales", "scales"),
+NCP_("bodypart", "forked tongue", "forked tongues"),
+NCP_("bodypart", "anterior segment", "anterior segments"),
+NCP_("bodypart", "light sensitive cell", "light sensitive cells"),
+NCP_("bodypart", "clitellum", "clitellums"),
+NCP_("bodypart", "setae", "setaes"),
+NCP_("bodypart", "posterior segment", "posterior segments"),
+NCP_("bodypart", "segment", "segments"),
+NCP_("bodypart", "segmented", "segmented"),
+NCP_("bodypart", "posterior", "posteriors"),
+NCP_("bodypart", "over stretched", "over stretched"),
+NCP_("bodypart", "posterior setae", "posterior setaes"),
+NCP_("bodypart", "skin", "skins"),
+NCP_("bodypart", "prostomium", "prostomiums"),
+NCP_("bodypart", "pedipalp", "pedipalps"),
+NCP_("bodypart", "tarsus", "tarsus"), NCP_("bodypart", "claw", "claws"),
+NCP_("bodypart", "palped", "palped"),
+NCP_("bodypart", "cephalothorax", "cephalothoraxs"),
+NCP_("bodypart", "spun out", "spun out"),
+NCP_("bodypart", "abdomen", "abdomens"),
+NCP_("bodypart", "hemolymph", "hemolymph"),
+NCP_("bodypart", "book lung", "book lungs"),
+NCP_("bodypart", "labrum", "labrums"),
+NCP_("bodypart", "digestive tract", "digestive tracts"),
+NCP_("bodypart", "fin", "fins"),
+NCP_("bodypart", "premaxillary", "premaxillarys"),
+NCP_("bodypart", "pelvic axillary", "pelvic axillarys"),
+NCP_("bodypart", "pelvic fin", "pelvic fins"),
+NCP_("bodypart", "anal fin", "anal fins"),
+NCP_("bodypart", "pectoral fin", "pectoral fins"),
+NCP_("bodypart", "finned", "finned"),
+NCP_("bodypart", "peduncle", "peduncles"),
+NCP_("bodypart", "played out", "played out"),
+NCP_("bodypart", "gills", "gills"),
+NCP_("bodypart", "dorsal fin", "dorsal fins"),
+NCP_("bodypart", "caudal fin", "caudal fins"),
+NCP_("bodypart", "nostril", "nostrils"), NCP_("bodypart", "paw", "paws"),
+NCP_("bodypart", "pawed", "pawed"),
+NCP_("bodypart", "rear paw", "rear paws"),
+NCP_("bodypart", "trunk", "trunks"), NCP_("bodypart", "cornea", "corneas"),
+NCP_("bodypart", "rayed", "rayed"), NCP_("bodypart", "ray", "rays"),
+NCP_("bodypart", "beam", "beams"),
+/* and their grammatical gender */
+NC_("gender", "arm"), NC_("gender", "eye"), NC_("gender", "face"),
+NC_("gender", "finger"), NC_("gender", "fingertip"), NC_("gender", "foot"),
+NC_("gender", "hand"), NC_("gender", "handed"), NC_("gender", "head"),
+NC_("gender", "leg"), NC_("gender", "light headed"), NC_("gender", "neck"),
+NC_("gender", "spine"), NC_("gender", "toe"), NC_("gender", "hair"),
+NC_("gender", "blood"), NC_("gender", "lung"), NC_("gender", "nose"),
+NC_("gender", "stomach"), NC_("gender", "pseudopod"),
+NC_("gender", "dark spot"), NC_("gender", "front"),
+NC_("gender", "pseudopod extension"), NC_("gender", "pseudopod extremity"),
+NC_("gender", "pseudopod root"), NC_("gender", "grasp"),
+NC_("gender", "grasped"), NC_("gender", "cerebral area"),
+NC_("gender", "lower pseudopod"), NC_("gender", "viscous"),
+NC_("gender", "middle"), NC_("gender", "surface"), NC_("gender", "ripples"),
+NC_("gender", "juices"), NC_("gender", "sensor"), NC_("gender", "forelimb"),
+NC_("gender", "foreclaw"), NC_("gender", "claw tip"),
+NC_("gender", "rear claw"), NC_("gender", "clawed"),
+NC_("gender", "rear limb"), NC_("gender", "rear claw tip"),
+NC_("gender", "fur"), NC_("gender", "wing"), NC_("gender", "wing tip"),
+NC_("gender", "winged"), NC_("gender", "feathers"), NC_("gender", "bill"),
+NC_("gender", "foreleg"), NC_("gender", "forehoof"),
+NC_("gender", "hoof tip"), NC_("gender", "rear hoof"),
+NC_("gender", "hooved"), NC_("gender", "rear leg"),
+NC_("gender", "backbone"), NC_("gender", "rear hoof tip"),
+NC_("gender", "mane"), NC_("gender", "appendage"),
+NC_("gender", "optic nerve"), NC_("gender", "body"),
+NC_("gender", "tentacle"), NC_("gender", "tentacle tip"),
+NC_("gender", "lower appendage"), NC_("gender", "tentacled"),
+NC_("gender", "lower tentacle"), NC_("gender", "rotational"),
+NC_("gender", "equator"), NC_("gender", "lower tentacle tip"),
+NC_("gender", "cilia"), NC_("gender", "life force"), NC_("gender", "retina"),
+NC_("gender", "olfactory nerve"), NC_("gender", "interior"),
+NC_("gender", "mycelium"), NC_("gender", "visual area"),
+NC_("gender", "hypha"), NC_("gender", "root"), NC_("gender", "strand"),
+NC_("gender", "stranded"), NC_("gender", "cap area"),
+NC_("gender", "rhizome"), NC_("gender", "sporulated"),
+NC_("gender", "stalk"), NC_("gender", "rhizome tip"),
+NC_("gender", "spores"), NC_("gender", "gill"), NC_("gender", "region"),
+NC_("gender", "minor current"), NC_("gender", "lower current"),
+NC_("gender", "swirl"), NC_("gender", "swirled"),
+NC_("gender", "central core"), NC_("gender", "addled"),
+NC_("gender", "center"), NC_("gender", "currents"), NC_("gender", "edge"),
+NC_("gender", "leading edge"), NC_("gender", "vestigial limb"),
+NC_("gender", "large scale"), NC_("gender", "large scale tip"),
+NC_("gender", "rear region"), NC_("gender", "scale gap"),
+NC_("gender", "scale gapped"), NC_("gender", "length"),
+NC_("gender", "rear scale"), NC_("gender", "scales"),
+NC_("gender", "forked tongue"), NC_("gender", "anterior segment"),
+NC_("gender", "light sensitive cell"), NC_("gender", "clitellum"),
+NC_("gender", "setae"), NC_("gender", "posterior segment"),
+NC_("gender", "segment"), NC_("gender", "segmented"),
+NC_("gender", "posterior"), NC_("gender", "over stretched"),
+NC_("gender", "posterior setae"), NC_("gender", "skin"),
+NC_("gender", "prostomium"), NC_("gender", "pedipalp"),
+NC_("gender", "tarsus"), NC_("gender", "claw"), NC_("gender", "palped"),
+NC_("gender", "cephalothorax"), NC_("gender", "spun out"),
+NC_("gender", "abdomen"), NC_("gender", "hemolymph"),
+NC_("gender", "book lung"), NC_("gender", "labrum"),
+NC_("gender", "digestive tract"), NC_("gender", "fin"),
+NC_("gender", "premaxillary"), NC_("gender", "pelvic axillary"),
+NC_("gender", "pelvic fin"), NC_("gender", "anal fin"),
+NC_("gender", "pectoral fin"), NC_("gender", "finned"),
+NC_("gender", "peduncle"), NC_("gender", "played out"),
+NC_("gender", "gills"), NC_("gender", "dorsal fin"),
+NC_("gender", "caudal fin"), NC_("gender", "nostril"), NC_("gender", "paw"),
+NC_("gender", "pawed"), NC_("gender", "rear paw"), NC_("gender", "trunk"),
+NC_("gender", "cornea"), NC_("gender", "rayed"), NC_("gender", "ray"),
+NC_("gender", "beam"),
+#endif
+
+/* the English body parts translated by mbodypart(), for makeplural() */
+static const char *bodyparts_seen[64];
+#endif
+
+/* name of a body part of mon, translated when messages are */
+const char *
+mbodypart(struct monst *mon, int part)
+{
+    const char *en = mbodypart_english(mon, part);
+#ifdef NHI18N
+    int i;
+
+    if (!i18n_active())
+        return en;
+    for (i = 0; i < SIZE(bodyparts_seen) && bodyparts_seen[i]; ++i)
+        if (bodyparts_seen[i] == en)
+            break;
+    if (i < SIZE(bodyparts_seen) && !bodyparts_seen[i])
+        bodyparts_seen[i] = en;
+    return nh_npgettext("bodypart", en, FALSE);
+#else
+    return en;
+#endif
+}
+
+#ifdef NHI18N
+/* plural of translated body part str, given by mbodypart(), or Null */
+const char *
+bodypart_plural_i18n(const char *str)
+{
+    int i;
+
+    for (i = 0; i < SIZE(bodyparts_seen) && bodyparts_seen[i]; ++i)
+        if (i18n_lookup("bodypart", bodyparts_seen[i])
+            && !strcmp(str, nh_npgettext("bodypart", bodyparts_seen[i],
+                                         FALSE)))
+            return nh_npgettext("bodypart", bodyparts_seen[i], TRUE);
+    return (const char *) 0;
+}
+#endif
 
 const char *
 body_part(int part)

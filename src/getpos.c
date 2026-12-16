@@ -127,6 +127,29 @@ static const char *const gloc_descr[NUM_GLOCS][4] = {
       "valid locations" }
 };
 
+#if 0
+/* texts of getpos() and getpos_menu(), translated where displayed */
+N_("any monsters") N_("any items") N_("any doors")
+N_("any unexplored areas") N_("anything interesting")
+N_("any valid locations")
+NC_("getpos", "monster") NC_("getpos", "item") NC_("getpos", "door")
+NC_("getpos", "unexplored area") NC_("getpos", "interesting thing")
+NC_("getpos", "valid location")
+NC_("gender", "monster") NC_("gender", "item") NC_("gender", "door")
+NC_("gender", "unexplored area") NC_("gender", "interesting thing")
+NC_("gender", "valid location")
+N_(" in view") N_(" in this area") N_(" for travel destination")
+N_(" in area")
+NC_("getpos help", "next/previous monster") NC_("getpos help", "monsters")
+NC_("getpos help", "next/previous object") NC_("getpos help", "objects")
+NC_("getpos help", "next/previous door or doorway")
+NC_("getpos help", "doors or doorways")
+NC_("getpos help", "unexplored location")
+NC_("getpos help", "locations next to unexplored locations")
+NC_("getpos help", "anything interesting")
+NC_("getpos help", "valid location") NC_("getpos help", "valid locations")
+#endif
+
 static const char *const gloc_filtertxt[NUM_GFILTER] = {
     "",
     " in view",
@@ -140,23 +163,24 @@ getpos_help_keyxhelp(
     int gloc)
 {
     char sbuf[BUFSZ], fbuf[QBUFSZ];
-    const char *move_cursor_to = "move the cursor to ",
+    const char *move_cursor_to = N_("move the cursor to "),
                *filtertxt = gloc_filtertxt[iflags.getloc_filter];
 
     if (gloc == GLOC_EXPLORE) {
         /* default of "move to unexplored location" is inaccurate
            because the position will be one spot short of that */
-        move_cursor_to = "move the cursor next to an ";
+        move_cursor_to = N_("move the cursor next to an ");
         if (iflags.getloc_usemenu)
             /* default is too wide for basic 80-column tty so shorten it
                to avoid wrapping */
             filtertxt = strsubst(strcpy(fbuf, filtertxt),
                                  "this area", "area");
     }
-    Sprintf(sbuf, "Use '%s'/'%s' to %s%s%s.",
+    Sprintf(sbuf, _("Use '%s'/'%s' to %s%s%s."),
             k1, k2,
-            iflags.getloc_usemenu ? "get a menu of " : move_cursor_to,
-            gloc_descr[gloc][2 + iflags.getloc_usemenu], filtertxt);
+            iflags.getloc_usemenu ? _("get a menu of ") : _(move_cursor_to),
+            C_("getpos help", gloc_descr[gloc][2 + iflags.getloc_usemenu]),
+            *filtertxt ? _(filtertxt) : "");
     putstr(tmpwin, 0, sbuf);
 }
 
@@ -166,33 +190,34 @@ DISABLE_WARNING_FORMAT_NONLITERAL
 staticfn void
 getpos_help(boolean force, const char *goal)
 {
-    static const char *const fastmovemode[2] = { "8 units at a time",
-                                                 "skipping same glyphs" };
+    static const char *const fastmovemode[2] = { N_("8 units at a time"),
+                                                 N_("skipping same glyphs") };
     char sbuf[BUFSZ];
     boolean doing_what_is;
     winid tmpwin = create_nhwindow(NHW_MENU);
 
     Sprintf(sbuf,
-            "Use '%s', '%s', '%s', '%s' to move the cursor to %s.", /* hjkl */
+            _("Use '%s', '%s', '%s', '%s' to move the "
+              "cursor to %s."), /* hjkl */
             visctrl(cmd_from_func(do_move_west)),
             visctrl(cmd_from_func(do_move_south)),
             visctrl(cmd_from_func(do_move_north)),
-            visctrl(cmd_from_func(do_move_east)), goal);
+            visctrl(cmd_from_func(do_move_east)), _(goal));
     putstr(tmpwin, 0, sbuf);
     Sprintf(sbuf,
-            "Use '%s', '%s', '%s', '%s' to fast-move the cursor, %s.",
+            _("Use '%s', '%s', '%s', '%s' to fast-move the cursor, %s."),
             visctrl(cmd_from_func(do_run_west)),
             visctrl(cmd_from_func(do_run_south)),
             visctrl(cmd_from_func(do_run_north)),
             visctrl(cmd_from_func(do_run_east)),
-            fastmovemode[iflags.getloc_moveskip]);
+            _(fastmovemode[iflags.getloc_moveskip]));
     putstr(tmpwin, 0, sbuf);
-    Sprintf(sbuf, "(or prefix normal move with '%s' or '%s' to fast-move)",
+    Sprintf(sbuf, _("(or prefix normal move with '%s' or '%s' to fast-move)"),
             visctrl(cmd_from_func(do_run)),
             visctrl(cmd_from_func(do_rush)));
     putstr(tmpwin, 0, sbuf);
-    putstr(tmpwin, 0, "Or enter a background symbol (ex. '<').");
-    Sprintf(sbuf, "Use '%s' to move the cursor on yourself.",
+    putstr(tmpwin, 0, _("Or enter a background symbol (ex. '<')."));
+    Sprintf(sbuf, _("Use '%s' to move the cursor on yourself."),
             visctrl(gc.Cmd.spkeys[NHKF_GETPOS_SELF]));
     putstr(tmpwin, 0, sbuf);
     if (!iflags.terrainmode || (iflags.terrainmode & TER_MON) != 0) {
@@ -225,16 +250,18 @@ getpos_help(boolean force, const char *goal)
                           visctrl(gc.Cmd.spkeys[NHKF_GETPOS_INTERESTING_PREV]),
                              GLOC_INTERESTING);
     }
-    Sprintf(sbuf, "Use '%s' to change fast-move mode to %s.",
+    Sprintf(sbuf, _("Use '%s' to change fast-move mode to %s."),
             visctrl(gc.Cmd.spkeys[NHKF_GETPOS_MOVESKIP]),
-            fastmovemode[!iflags.getloc_moveskip]);
+            _(fastmovemode[!iflags.getloc_moveskip]));
     putstr(tmpwin, 0, sbuf);
     if (!iflags.terrainmode || (iflags.terrainmode & TER_DETECT) == 0) {
-        Sprintf(sbuf, "Use '%s' to toggle menu listing for possible targets.",
+        Sprintf(sbuf,
+                _("Use '%s' to toggle menu listing for possible targets."),
                 visctrl(gc.Cmd.spkeys[NHKF_GETPOS_MENU]));
         putstr(tmpwin, 0, sbuf);
         Sprintf(sbuf,
-                "Use '%s' to change the mode of limiting possible targets.",
+                _("Use '%s' to change the mode of limiting "
+                  "possible targets."),
                 visctrl(gc.Cmd.spkeys[NHKF_GETPOS_LIMITVIEW]));
         putstr(tmpwin, 0, sbuf);
     }
@@ -242,24 +269,26 @@ getpos_help(boolean force, const char *goal)
         char kbuf[BUFSZ];
 
         if (getpos_getvalid) {
-            Sprintf(sbuf, "Use '%s' or '%s' to move to valid locations.",
+            Sprintf(sbuf, _("Use '%s' or '%s' to move to valid locations."),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_VALID_NEXT]),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_VALID_PREV]));
             putstr(tmpwin, 0, sbuf);
         }
         if (getpos_hilitefunc) {
-            Sprintf(sbuf, "Use '%s' to toggle marking of valid locations.",
+            Sprintf(sbuf, _("Use '%s' to toggle marking of valid locations."),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_SHOWVALID]));
             putstr(tmpwin, 0, sbuf);
         }
-        Sprintf(sbuf, "Use '%s' to toggle automatic description.",
+        Sprintf(sbuf, _("Use '%s' to toggle automatic description."),
                 visctrl(gc.Cmd.spkeys[NHKF_GETPOS_AUTODESC]));
         putstr(tmpwin, 0, sbuf);
         if (iflags.cmdassist) { /* assisting the '/' command, I suppose... */
             Sprintf(sbuf,
                     (iflags.getpos_coords == GPCOORDS_NONE)
-        ? "(Set 'whatis_coord' option to include coordinates with '%s' text.)"
-        : "(Reset 'whatis_coord' option to omit coordinates from '%s' text.)",
+        ? _("(Set 'whatis_coord' option to include coordinates with '%s' "
+            "text.)")
+        : _("(Reset 'whatis_coord' option to omit coordinates from '%s' "
+            "text.)"),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_AUTODESC]));
         }
  skip_non_mons:
@@ -277,30 +306,33 @@ getpos_help(boolean force, const char *goal)
             Sprintf(kbuf, "'%s'", visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK]));
         }
         Snprintf(sbuf, sizeof(sbuf),
-                 "Type a %s when you are at the right place.", kbuf);
+                 _("Type a %s when you are at the right place."), kbuf);
         putstr(tmpwin, 0, sbuf);
         if (doing_what_is) {
             Sprintf(sbuf,
-      "  '%s' describe current spot, show 'more info', move to another spot.",
+      _("  '%s' describe current spot, show 'more info', move to another "
+        "spot."),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK_V]));
             putstr(tmpwin, 0, sbuf);
             Sprintf(sbuf,
-                    "  '%s' describe current spot,%s move to another spot;",
+                    _("  '%s' describe current spot,%s move to "
+                      "another spot;"),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK]),
-                    flags.help && !force ? " prompt if 'more info'," : "");
+                    flags.help && !force ? _(" prompt if 'more info',") : "");
             putstr(tmpwin, 0, sbuf);
             Sprintf(sbuf,
-                    "  '%s' describe current spot, move to another spot;",
+                    _("  '%s' describe current spot, move to another spot;"),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK_Q]));
             putstr(tmpwin, 0, sbuf);
             Sprintf(sbuf,
-                    "  '%s' describe current spot, stop looking at things;",
+                    _("  '%s' describe current spot, stop "
+                      "looking at things;"),
                     visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK_O]));
             putstr(tmpwin, 0, sbuf);
         }
     }
     if (!force)
-        putstr(tmpwin, 0, "Type Space or Escape when you're done.");
+        putstr(tmpwin, 0, _("Type Space or Escape when you're done."));
     putstr(tmpwin, 0, "");
     display_nhwindow(tmpwin, TRUE);
     destroy_nhwindow(tmpwin);
@@ -560,29 +592,30 @@ dxdy_to_dist_descr(coordxy dx, coordxy dy, boolean fulldir)
     int dst;
 
     if (!dx && !dy) {
-        Sprintf(buf, "here");
+        Sprintf(buf, "%s", _("here"));
     } else if ((dst = xytodir(dx, dy)) != -1) {
         /* explicit direction; 'one step' is implicit */
-        Sprintf(buf, "%s", directionname(dst));
+        Snprintf(buf, sizeof buf, "%s", _(directionname(dst)));
     } else {
         static const char *const dirnames[4][2] = {
-            { "n", "north" },
-            { "s", "south" },
-            { "w", "west" },
-            { "e", "east" } };
+            { NC_("compass", "n"), NC_("compass", "north") },
+            { NC_("compass", "s"), NC_("compass", "south") },
+            { NC_("compass", "w"), NC_("compass", "west") },
+            { NC_("compass", "e"), NC_("compass", "east") } };
         buf[0] = '\0';
         /* 9999: protect buf[] against overflow caused by invalid values */
         if (dy) {
             if (abs(dy) > 9999)
                 dy = sgn(dy) * 9999;
-            Sprintf(eos(buf), "%d%s%s", abs(dy), dirnames[(dy > 0)][fulldir],
+            Sprintf(eos(buf), "%d%s%s", abs(dy),
+                    C_("compass", dirnames[(dy > 0)][fulldir]),
                     dx ? "," : "");
         }
         if (dx) {
             if (abs(dx) > 9999)
                 dx = sgn(dx) * 9999;
-            Sprintf(eos(buf), "%d%s", abs(dx),
-                    dirnames[2 + (dx > 0)][fulldir]);
+            Snprintf(eos(buf), sizeof buf - strlen(buf), "%d%s", abs(dx),
+                     C_("compass", dirnames[2 + (dx > 0)][fulldir]));
         }
     }
     return buf;
@@ -653,7 +686,7 @@ auto_describe(coordxy cx, coordxy cy)
                     "%s%s%s%s%s", firstmatch, *tmpbuf ? " " : "", tmpbuf,
                     (iflags.autodescribe
                      && getpos_getvalid && !(*getpos_getvalid)(cx, cy))
-                      ? " (invalid target)" : "",
+                      ? _(" (invalid target)") : "",
                     (iflags.getloc_travelmode && !is_valid_travelpt(cx, cy))
                       ? " (no travel path)" : "");
         curs(WIN_MAP, cx, cy);
@@ -677,9 +710,9 @@ getpos_menu(coord *ccp, int gloc)
 
     if (gcount < 2) { /* gcount always includes the hero */
         free((genericptr_t) garr);
-        You("cannot %s %s.",
-            (iflags.getloc_filter == GFILTER_VIEW) ? "see" : "detect",
-            gloc_descr[gloc][0]);
+        You((iflags.getloc_filter == GFILTER_VIEW) ? "cannot see %s."
+                                                   : "cannot detect %s.",
+            _(gloc_descr[gloc][0]));
         return FALSE;
     }
 
@@ -708,10 +741,17 @@ getpos_menu(coord *ccp, int gloc)
         }
     }
 
-    Sprintf(tmpbuf, "Pick %s%s%s",
-            an(gloc_descr[gloc][1]),
-            gloc_filtertxt[iflags.getloc_filter],
-            iflags.getloc_travelmode ? " for travel destination" : "");
+    if (i18n_active())
+        Snprintf(tmpbuf, sizeof tmpbuf, _("Pick %s%s%s"),
+                 i18n_an_ctx("getpos", gloc_descr[gloc][1]),
+                 _(gloc_filtertxt[iflags.getloc_filter]),
+                 iflags.getloc_travelmode ? _(" for travel destination")
+                                          : "");
+    else
+        Sprintf(tmpbuf, "Pick %s%s%s",
+                an(gloc_descr[gloc][1]),
+                gloc_filtertxt[iflags.getloc_filter],
+                iflags.getloc_travelmode ? " for travel destination" : "");
     end_menu(tmpwin, tmpbuf);
     pick_cnt = select_menu(tmpwin, PICK_ONE, &picks);
     destroy_nhwindow(tmpwin);
@@ -839,7 +879,7 @@ getpos(coord *ccp, boolean force, const char *goal)
         show_goal_msg = TRUE; /* tip has overwritten prompt in mesg window */
 
     if (!goal)
-        goal = "desired location";
+        goal = N_("desired location");
     if (flags.verbose) {
         pline("(For instructions type a '%s')",
               visctrl(gc.Cmd.spkeys[NHKF_GETPOS_HELP]));
@@ -858,7 +898,7 @@ getpos(coord *ccp, boolean force, const char *goal)
     lock_mouse_buttons(TRUE);
     for (;;) {
         if (show_goal_msg) {
-            pline("Move cursor to %s:", goal);
+            pline("Move cursor to %s:", _(goal));
             curs(WIN_MAP, cx, cy);
             flush_screen(0);
             show_goal_msg = FALSE;
@@ -961,18 +1001,25 @@ getpos(coord *ccp, boolean force, const char *goal)
             goto nxtc;
         } else if (c == gc.Cmd.spkeys[NHKF_GETPOS_AUTODESC]) {
             iflags.autodescribe = !iflags.autodescribe;
-            pline("Automatic description %sis %s.",
-                  flags.verbose ? "of features under cursor " : "",
-                  iflags.autodescribe ? "on" : "off");
+            /* whole sentences, so that each can be translated */
+            if (flags.verbose)
+                pline(iflags.autodescribe
+                      ? "Automatic description of features under cursor "
+                        "is on."
+                      : "Automatic description of features under cursor "
+                        "is off.");
+            else
+                pline(iflags.autodescribe ? "Automatic description is on."
+                                          : "Automatic description is off.");
             if (!iflags.autodescribe)
                 show_goal_msg = TRUE;
             msg_given = TRUE;
             goto nxtc;
         } else if (c == gc.Cmd.spkeys[NHKF_GETPOS_LIMITVIEW]) {
             static const char *const view_filters[NUM_GFILTER] = {
-                "Not limiting targets",
-                "Limiting targets to those in sight",
-                "Limiting targets to those in same area"
+                N_("Not limiting targets"),
+                N_("Limiting targets to those in sight"),
+                N_("Limiting targets to those in same area")
             };
 
             iflags.getloc_filter = (iflags.getloc_filter + 1) % NUM_GFILTER;
@@ -988,10 +1035,10 @@ getpos(coord *ccp, boolean force, const char *goal)
             goto nxtc;
         } else if (c == gc.Cmd.spkeys[NHKF_GETPOS_MENU]) {
             iflags.getloc_usemenu = !iflags.getloc_usemenu;
-            pline("%s a menu to show possible targets%s.",
-                  iflags.getloc_usemenu ? "Using" : "Not using",
-                  iflags.getloc_usemenu
-                      ? " for 'm|M', 'o|O', 'd|D', and 'x|X'" : "");
+            pline(iflags.getloc_usemenu
+                  ? "Using a menu to show possible targets for 'm|M', "
+                    "'o|O', 'd|D', and 'x|X'."
+                  : "Not using a menu to show possible targets.");
             msg_given = TRUE;
             goto nxtc;
         } else if (c == gc.Cmd.spkeys[NHKF_GETPOS_SELF]) {
@@ -1004,8 +1051,11 @@ getpos(coord *ccp, boolean force, const char *goal)
             goto nxtc;
         } else if (c == gc.Cmd.spkeys[NHKF_GETPOS_MOVESKIP]) {
             iflags.getloc_moveskip = !iflags.getloc_moveskip;
-            pline("%skipping over similar terrain when fastmoving the cursor.",
-                  iflags.getloc_moveskip ? "S" : "Not s");
+            pline(iflags.getloc_moveskip
+                  ? "Skipping over similar terrain when fastmoving the "
+                    "cursor."
+                  : "Not skipping over similar terrain when fastmoving the "
+                    "cursor.");
             msg_given = TRUE;
             goto nxtc;
         } else if ((cp = strchr(mMoOdDxX, c)) != 0) { /* 'm|M', 'o|O', &c */
@@ -1118,9 +1168,10 @@ getpos(coord *ccp, boolean force, const char *goal)
                     char note[QBUFSZ];
 
                     if (!force)
-                        Strcpy(note, "aborted");
+                        Strcpy(note, _("aborted"));
                     else /* hjkl */
-                        Sprintf(note, "use '%s', '%s', '%s', '%s' or '%s'",
+                        Snprintf(note, sizeof note,
+                                 _("use '%s', '%s', '%s', '%s' or '%s'"),
                                 visctrl(cmd_from_func(do_move_west)),
                                 visctrl(cmd_from_func(do_move_south)),
                                 visctrl(cmd_from_func(do_move_north)),

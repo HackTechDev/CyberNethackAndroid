@@ -129,7 +129,35 @@ LUA2NHTOP = ../../..
 LUABASELIB = liblua-$(LUA_VERSION).a
 TOPLUALIB = lib/lua/$(LUABASELIB)
 
-ALLDEP = $(PRECHECK) $(GAME) recover Guidebook $(VARDAT) spec_levs check-dlb
+# message catalogs: po/<lang>.po is compiled into dat/<lang>.mo, which is
+# installed in HACKDIR and used with OPTIONS=language:<lang> (nhi18n.c)
+MSGFMT = msgfmt
+MSGCAT = msgcat
+MSGMERGE = msgmerge
+XGETTEXT = xgettext
+# themes (po/themes/<lang>@<theme>.po, see CYBERPUNK.md) only hold the
+# entries they change; their catalog is completed by that of their language
+THEMEMO = $(patsubst po/themes/%.po,dat/%.mo,$(wildcard po/themes/*.po))
+MOFILES = $(patsubst po/%.po,dat/%.mo,$(wildcard po/*.po)) $(THEMEMO)
+# translated data files (dat/help.fr...), installed next to nhdat and used
+# instead of the English ones when the language is in use (nhi18n.c)
+I18NLANGS = $(patsubst po/%.po,%,$(wildcard po/*.po)) \
+	$(patsubst po/themes/%.po,%,$(wildcard po/themes/*.po))
+# translated sources compiled by makedefs (dat/rumors-<lang>.tru and .fal,
+# dat/{engrave,epitaph,oracles}-<lang>.txt, dat/data-<lang>.base: the
+# encyclopedia, keeping the English keys) give dat/<name>.<lang>;
+# hallucinatory monsters (bogusmon) are translated in po/<lang>.po
+RNDI18N = engrave epitaph oracles
+VARDATI18N = $(foreach l,$(I18NLANGS), \
+	$(if $(wildcard dat/rumors-$(l).tru),dat/rumors.$(l)) \
+	$(if $(wildcard dat/data-$(l).base),dat/data.$(l)) \
+	$(foreach f,$(RNDI18N), \
+		$(if $(wildcard dat/$(f)-$(l).txt),dat/$(f).$(l))))
+DATI18N = $(sort $(foreach l,$(I18NLANGS),$(wildcard dat/*.$(l))) \
+	$(VARDATI18N))
+
+ALLDEP = $(PRECHECK) $(GAME) recover Guidebook $(VARDAT) spec_levs check-dlb \
+	$(MOFILES) $(VARDATI18N)
 
 # first target is also the default target for 'make' without any arguments
 all:    $(ALLDEP)
@@ -303,6 +331,12 @@ dofiles:
 	$(MAKE) dofiles-$${target-nodlb}
 	cp src/$(GAME) $(INSTDIR)
 	cp util/recover $(INSTDIR)
+	if test -n '$(MOFILES)'; then \
+		cp $(MOFILES) $(INSTDIR) && \
+		( cd $(INSTDIR) ; chmod $(FILEPERM) $(notdir $(MOFILES)) ) ; fi
+	if test -n '$(DATI18N)'; then \
+		cp $(DATI18N) $(INSTDIR) && \
+		( cd $(INSTDIR) ; chmod $(FILEPERM) $(notdir $(DATI18N)) ) ; fi
 	-if test -n '$(SHELLDIR)'; then rm -f $(SHELLDIR)/$(GAME); fi
 	if test -n '$(SHELLDIR)'; then \
 		sed -e 's;/usr/games/lib/nethackdir;$(HACKDIR);' \
@@ -430,7 +464,8 @@ stripbs:
 # 'make update' can be used to install a revised version after making
 # customizations or such.  Unlike 'make install', it doesn't delete everything
 # from the target directory to have a clean start.
-update: $(PRECHECK) $(GAME) recover $(VARDAT) spec_levs sys/unix/sysconf
+update: $(PRECHECK) $(GAME) recover $(VARDAT) spec_levs sys/unix/sysconf \
+	$(MOFILES) $(VARDATI18N)
 #	(don't yank the old version out from under people who're playing it)
 	-mv $(INSTDIR)/$(GAME) $(INSTDIR)/$(GAME).old
 	-mv $(INSTDIR)/nhdat $(INSTDIR)/nhdat.old
@@ -448,7 +483,8 @@ update: $(PRECHECK) $(GAME) recover $(VARDAT) spec_levs sys/unix/sysconf
 rootcheck:
 	@true; $(ROOTCHECK)
 
-install: rootcheck $(PRECHECK) $(GAME) recover $(VARDAT) spec_levs sys/unix/sysconf
+install: rootcheck $(PRECHECK) $(GAME) recover $(VARDAT) spec_levs sys/unix/sysconf \
+	$(MOFILES) $(VARDATI18N)
 	true; $(PREINSTALL)
 # set up the directories
 # not all mkdirs have -p; those that don't will create a -p directory
@@ -491,6 +527,7 @@ clean-keep-lib:
 	( cd util ; $(MAKE) clean )
 	( cd dat ; $(MAKE) clean )
 	( cd doc ; $(MAKE) clean )
+	rm -f $(MOFILES) $(VARDATI18N)
 
 # 'make spotless' returns the source tree to near-distribution condition.
 # it removes .o files, executables, and compiled data files
@@ -505,6 +542,37 @@ spotless-keep-lib: clean-keep-lib
 	( cd util ; $(MAKE) spotless )
 	( cd dat ; $(MAKE) spotless )
 	( cd doc ; $(MAKE) spotless )
+
+dat/%.mo: po/%.po
+	$(MSGFMT) --check -o $@ $<
+# theme first: its entries win over those of the language
+$(THEMEMO): dat/%.mo: po/themes/%.po $(wildcard po/*.po)
+	$(MSGCAT) --use-first $< po/$(firstword $(subst @, ,$*)).po \
+		| $(MSGFMT) --check -o $@ -
+
+dat/rumors.%: dat/rumors-%.tru dat/rumors-%.fal $(GAME)
+	( cd dat ; MAKEDEFS_LANG=$* ../util/makedefs -r )
+dat/oracles.%: dat/oracles-%.txt $(GAME)
+	( cd dat ; MAKEDEFS_LANG=$* ../util/makedefs -h )
+dat/epitaph.%: dat/epitaph-%.txt $(GAME)
+	( cd dat ; MAKEDEFS_LANG=$* ../util/makedefs -1 )
+dat/engrave.%: dat/engrave-%.txt $(GAME)
+	( cd dat ; MAKEDEFS_LANG=$* ../util/makedefs -2 )
+dat/bogusmon.%: dat/bogusmon-%.txt $(GAME)
+	( cd dat ; MAKEDEFS_LANG=$* ../util/makedefs -3 )
+dat/data.%: dat/data-%.base $(GAME)
+	( cd dat ; MAKEDEFS_LANG=$* ../util/makedefs -d )
+
+# 'make update-po' extracts the translatable strings (marked with _() &c,
+# or given to pline() and the other message functions) into po/nethack.pot
+# and merges them into each po/<lang>.po
+update-po:
+	XGETTEXT=$(XGETTEXT) MSGCAT=$(MSGCAT) sh po/update-pot.sh
+	for po in $(wildcard po/*.po); do \
+		$(MSGMERGE) --update --backup=none --no-wrap --no-fuzzy-matching \
+			$$po po/nethack.pot; \
+	done
+
 spotless-clean-submodule:
 	@( if test -f submodules/lua/lua.h ; then \
 	    git submodule deinit submodules/lua ; fi )

@@ -158,6 +158,9 @@ vpline(const char *line, va_list the_args)
     int msgtyp;
     boolean no_repeat;
     coord a11y_mesgxy;
+    /* the message in English when it gets translated, for MSGTYPE */
+    const char *english = 0;
+    char ebuf[BUFSZ];
 
     a11y_mesgxy = a11y.msg_loc; /* save a11y.msg_loc before reseting it */
     /* always reset a11y.msg_loc whether we end up using it or not */
@@ -172,6 +175,62 @@ vpline(const char *line, va_list the_args)
     if (program_state.wizkit_wishing)
         return;
 
+    /* translate the whole format, including the "You " &c prefix added
+       by You() and similar; for "%s" alone, its argument is translated
+       below; a message about a female hero uses its "heroine" form if
+       there is one (for the agreement of adjectives and participles) */
+    if (i18n_active() && !(line[0] == '%' && line[1] == 's' && !line[2])) {
+        const char *translation = flags.female ? C_("heroine", line)
+                                               : _(line);
+
+        /* a message about a goddess (pray.c) uses its "goddess" form */
+        if ((gp.pline_flags & PLINE_GODDESS) != 0) {
+            const char *g = C_("goddess", line);
+
+            if (g != line)
+                translation = g;
+        }
+
+        if (translation != line) {
+            english = line;
+            if (strchr(english, '%')) {
+                va_list eargs;
+
+                va_copy(eargs, the_args);
+                (void) vsnprintf(ebuf, sizeof ebuf, english, eargs);
+                va_end(eargs);
+                english = ebuf;
+            }
+            line = translation;
+        } else {
+            /* "You %s" &c with a whole sentence given as argument (You1()
+               and similar, or a variable holding the rest of a sentence):
+               translate the complete sentence */
+            const char *pct = strchr(line, '%');
+
+            if (pct && pct[1] == 's' && !strchr(pct + 2, '%')
+                && (pct != line || pct[2])) {
+                va_list cargs;
+                const char *arg;
+                char cand[BUFSZ];
+
+                va_copy(cargs, the_args);
+                arg = va_arg(cargs, const char *);
+                va_end(cargs);
+                if (arg && strlen(line) + strlen(arg) < sizeof cand) {
+                    Snprintf(cand, sizeof cand, "%.*s%s%s",
+                             (int) (pct - line), line, arg, pct + 2);
+                    translation = flags.female ? C_("heroine", cand)
+                                               : _(cand);
+                    if (translation != cand) {
+                        pline("%s", translation);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
     /* when accessiblemsg is set and a11y.msg_loc is nonzero, use the latter
        to insert a location prefix in front of current message */
     if (a11y.accessiblemsg && isok(a11y_mesgxy.x, a11y_mesgxy.y)) {
@@ -180,6 +239,16 @@ vpline(const char *line, va_list the_args)
         dirstr = coord_desc(a11y_mesgxy.x, a11y_mesgxy.y, dirstrbuf,
                             ((iflags.getpos_coords == GPCOORDS_NONE)
                              ? GPCOORDS_COMFULL : iflags.getpos_coords));
+        if (i18n_active() && line[0] == '%' && line[1] == 's' && !line[2]) {
+            /* "%s" alone: translate its argument here, since the format
+               won't be "%s" alone any more once prefixed */
+            char abuf[BUFSZ];
+
+            Snprintf(abuf, sizeof abuf, "%s: %s", dirstr,
+                     _(va_arg(the_args, const char *)));
+            pline("%s", abuf);
+            return;
+        }
         tmp = (char *) alloc(strlen(line) + sizeof ": " + strlen(dirstr));
         Strcpy(tmp, dirstr);
         Strcat(tmp, ": ");
@@ -197,6 +266,12 @@ vpline(const char *line, va_list the_args)
            unlike with the format, it is irrelevant whether the argument
            contains any percent signs */
         line = va_arg(the_args, const char *); /*VA_NEXT(line,const char *);*/
+        if (i18n_active()) {
+            const char *translation = _(line);
+
+            if (translation != line)
+                english = line, line = translation;
+        }
         ln = (int) strlen(line);
     } else {
         /* perform printf() formatting */
@@ -208,6 +283,16 @@ vpline(const char *line, va_list the_args)
     }
     if (ln > (int) sizeof pbuf - 1) /* extremely too long */
         panic("pline attempting to print %d characters!", ln);
+#ifdef NHI18N
+    /* contractions marked with '@' in a translation ("@de %s") */
+    if (i18n_active() && ln < BUFSZ && strchr(line, '@')) {
+        if (line != pbuf)
+            Strcpy(pbuf, line);
+        i18n_contract(pbuf);
+        line = pbuf;
+        ln = (int) strlen(line);
+    }
+#endif
 
     if (ln > BUFSZ - 1) {
         /* too long but modestly so; allow but truncate, preserving final
@@ -246,6 +331,9 @@ vpline(const char *line, va_list the_args)
     no_repeat = (gp.pline_flags & PLINE_NOREPEAT) ? TRUE : FALSE;
     if ((gp.pline_flags & OVERRIDE_MSGTYPE) == 0) {
         msgtyp = msgtype_type(line, no_repeat);
+        /* MSGTYPE patterns may be written for the English message */
+        if (english && msgtyp == (no_repeat ? MSGTYP_NOREP : MSGTYP_NORMAL))
+            msgtyp = msgtype_type(english, no_repeat);
 #ifdef USER_SOUNDS
         if (msgtyp == MSGTYP_NORMAL || msgtyp == MSGTYP_NOSHOW)
             maybe_play_sound(line);
@@ -477,13 +565,36 @@ verbalize(const char *line, ...)
 {
     va_list the_args;
     char *tmp;
+    const char *quote = i18n_active() ? _("\"%s\"") : "\"%s\"",
+               *pct = strstr(quote, "%s");
 
+    /* the quotes are translated too ("« %s »") */
+    if (!pct)
+        quote = "\"%s\"", pct = quote + 1;
     va_start(the_args, line);
     gp.pline_flags |= PLINE_VERBALIZE;
-    tmp = You_buf((int) strlen(line) + sizeof "\"\"");
-    Strcpy(tmp, "\"");
+    if (i18n_active() && !strcmp(line, "%s")) {
+        /* verbalize1(): translate the sentence given as argument, which
+           would otherwise be looked up with its quotes */
+        const char *arg = va_arg(the_args, const char *),
+                   *translation = flags.female ? C_("heroine", arg) : _(arg);
+
+        if (translation == arg)
+            translation = _(arg);
+        tmp = You_buf((int) (strlen(translation) + strlen(quote)));
+        copynchars(tmp, quote, (int) (pct - quote));
+        Strcat(tmp, translation);
+        Strcat(tmp, pct + 2);
+        pline("%s", tmp);
+        gp.pline_flags &= ~PLINE_VERBALIZE;
+        va_end(the_args);
+        return;
+    }
+    line = _(line);
+    tmp = You_buf((int) (strlen(line) + strlen(quote)));
+    copynchars(tmp, quote, (int) (pct - quote));
     Strcat(tmp, line);
-    Strcat(tmp, "\"");
+    Strcat(tmp, pct + 2);
     vpline(tmp, the_args);
     gp.pline_flags &= ~PLINE_VERBALIZE;
     va_end(the_args);
@@ -583,24 +694,34 @@ vraw_printf(const char *line, va_list the_args)
 void
 impossible(const char *s, ...)
 {
-    va_list the_args;
+    va_list the_args, targs;
     char pbuf[BIGBUFSZ]; /* will be chopped down to BUFSZ-1 if longer */
     char pbuf2[BUFSZ];
+    char tbuf[BIGBUFSZ]; /* translation shown to the player */
 
     va_start(the_args, s);
     if (program_state.in_impossible)
         panic("impossible called impossible");
 
     program_state.in_impossible = 1;
+    va_copy(targs, the_args);
     (void) vsnprintf(pbuf, sizeof pbuf, s, the_args);
     va_end(the_args);
     pbuf[BUFSZ - 1] = '\0'; /* sanity */
+    /* the paniclog and bug reports keep the English text; the player
+       sees the translation */
+    if (i18n_active() && _(s) != s)
+        (void) vsnprintf(tbuf, sizeof tbuf, _(s), targs);
+    else
+        Strcpy(tbuf, pbuf);
+    va_end(targs);
+    tbuf[BUFSZ - 1] = '\0'; /* sanity */
     paniclog("impossible", pbuf);
     if (iflags.debug_fuzzer == fuzzer_impossible_panic)
         panic("%s", pbuf);
 
     gp.pline_flags = URGENT_MESSAGE;
-    pline("%s", pbuf);
+    pline("%s", tbuf);
     gp.pline_flags = 0;
 
     if (program_state.in_sanity_check) {
@@ -609,9 +730,11 @@ impossible(const char *s, ...)
         return;
     }
 
-    Strcpy(pbuf2, "Program in disorder!");
     if (program_state.something_worth_saving)
-        Strcat(pbuf2, "  (Saving and reloading may fix this problem.)");
+        Strcpy(pbuf2, N_("Program in disorder!"
+                         "  (Saving and reloading may fix this problem.)"));
+    else
+        Strcpy(pbuf2, N_("Program in disorder!"));
     pline("%s", pbuf2);
     pline("Please report these messages to %s.", DEVTEAM_EMAIL);
     if (sysopt.support) {

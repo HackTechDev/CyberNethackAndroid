@@ -1,0 +1,3561 @@
+# NetHack 5.0	data-fr.base
+# Version du thème cyberpunk (CYBERPUNK.md) : compilée en
+# « data.fr@cyber » par « MAKEDEFS_LANG=fr@cyber makedefs -d ».
+# Les entrées des choses renommées par le thème ont un texte
+# écrit pour Night City ; les autres reprennent data-fr.base.
+# Traduction française de data.base (même révision que l'original) :
+# $NHDT-Date: 1737609388 2025/01/22 21:16:28 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.141 $
+#	Copyright (c) 1994, 1995, 1996 by the NetHack Development Team
+#	Copyright (c) 1994 by Boudewijn Wayers
+#	NetHack may be freely redistributed.  See license for details.
+#
+# Source du fichier « data.fr » produit par
+# « MAKEDEFS_LANG=fr makedefs -d » ; le jeu l'utilise à la place de « data »
+# avec OPTIONS=language:fr.  Les clés (lignes qui ne commencent pas par une
+# tabulation) restent en anglais : la recherche se fait sur le nom anglais
+# de la chose regardée (pager.c).  Seules les descriptions sont traduites.
+# Voir data.base pour le format.
+#
+abbot
+	Abbé augmenté : chef d'un dojo de moines augmentés, il a remplacé
+	la méditation par la synchronisation et l'encens par le liquide de
+	refroidissement.  Ses élèves disent qu'il voit les coups venir
+	avant que vous ne les pensiez.
+		[ Témoignage d'un ancien élève du Dojo de Chan-Sune ]
+
+# takes "suit or piece of armor" when specifying '['
+# FIXME: "dragon scales, dragon scale mail" needs its own entry
+# FIXME too: "ac, armor class" also merits its own distinct entry
+ac
+armor*
+armour*
+*leather armor
+suit or piece of armor
+~*dragon*scale*
+~scroll of mail
+*mail
+	Classe d'armure : plus elle est basse, mieux vous êtes protégé.
+	Kevlar, plaques, implants dermiques, boucliers : tout ce qui
+	s'interpose entre vous et une lame fait baisser le chiffre.  À
+	Night City, on le note sur son CV.
+		[ Manuel des Solos, chapitre « Survivre » ]
+
+aclys
+aklys
+thonged club
+	Aklys : massue lestée au bout d'un câble, qu'on lance et qu'on
+	rappelle d'un coup de poignet.  Les gangs de Pacifica la
+	fabriquent avec des freins de moto.
+		[ Saisie d'armes, NCPD ]
+
+~agate ring
+agate*
+	Agate : pierre rayée que les Fixers revendent aux corpos en mal
+	de nature.  Montée sur un module, elle ne dit rien de ce que le
+	module fait.
+		[ Conseil d'un receleur de Kabuki ]
+
+alchemy
+	Alchimie de rue : tremper un stim dans un autre et regarder ce
+	qui sort.  Parfois un remède, souvent une explosion, toujours une
+	odeur.
+		[ Avertissement sur la porte d'un labo clandestin ]
+
+aleax
+	Aleax : IA de surveillance qui prend votre propre apparence pour
+	vous juger.  Se battre contre elle, c'est se battre contre ses
+	propres réflexes.
+		[ Rumeur du Réseau profond ]
+
+*altar
+offer*
+sacrific*
+	Autel : terminal sacré d'un culte, relié on ne sait trop où.  On y
+	dépose des offrandes, on y identifie les malédictions, et parfois
+	on y convertit un temple entier.  Les technoprêtres n'aiment pas
+	qu'on touche à leur matériel.
+		[ Guide des cultes de Night City ]
+
+amaterasu omikami
+	Amaterasu Omikami : la déesse du soleil, que le clan Taro honore
+	dans un sanctuaire au dernier étage de son siège, entre deux
+	salles de conseil.
+		[ Brochure du Siège du clan Taro ]
+
+amber*
+	Ambre : résine fossile où dorment des insectes plus vieux que les
+	corporations.  Les collectionneurs de Westbrook paient cher pour
+	ce qui ne bouge plus.
+		[ Catalogue d'une salle des ventes ]
+
+*amnesia
+maud
+	Amnésie : les données de votre cortex qui s'effacent, les plans
+	oubliés, les objets qu'on ne reconnaît plus.  Une puce mal écrite
+	suffit.  Gardez des sauvegardes.
+		[ Brochure de prévention, clinique d'Épidaure ]
+
+~amulet of yendor
+~amulet of restful sleep
+*amulet
+amulet of *
+amulet versus *
+	Amulettes : pendentifs électroniques qui protègent, trahissent ou
+	étranglent leur porteur.  Leur contenu ne se lit qu'au porté.
+		[ Conseil d'un Fixer ]
+
+amulet of yendor
+	L'Amulette de Yendor : la clé de tout, dit-on, volée au Créateur
+	au commencement et cachée au fond du Réseau profond.  Ceux qui la
+	portent sentent quelque chose les suivre.
+		[ Légende du Réseau profond ]
+
+angel*
+	Ange numérique : une IA de protection lâchée dans le monde par une
+	divinité ou par une corpo, on ne sait plus très bien la différence.
+	Elle frappe vite, parle en citations et ne se laisse pas
+	reprogrammer.
+		[ Notice de sécurité, Réseau profond ]
+
+angry god*
+	Un dieu en colère n'envoie pas de procès-verbal : il envoie la
+	foudre, des malédictions et des soldats.  Mieux vaut ne pas prier
+	trop souvent.
+		[ Proverbe des technoprêtres ]
+
+anhur
+	Anhur : dieu guerrier vénéré par les netrunners chaotiques, qui
+	lui dédient leurs attaques les plus brutales.
+		[ Guide des cultes de Night City ]
+
+ankh-morpork
+	Ankh-Morpork : la ville jumelle de Night City, plus vieille, plus
+	sale et encore plus fière de l'être.  Les Influenceurs y
+	viennent en vacances et y laissent leur portefeuille.
+		[ Guide touristique, édition non censurée ]
+
+anshar
+	Anshar : dieu du ciel ancien, honoré par les zonards
+	chaotiques des tunnels.
+		[ Guide des cultes de Night City ]
+
+ant
+* ant
+	Fourmis : cybernétiques, incendiaires, ou nanobots soldats lâchés
+	d'un labo de Biotechnica.  Elles vont en colonne, piquent en
+	groupe, et rentrent rarement au labo.
+		[ Rapport d'incident, NCPD, quartier de Heywood ]
+
+anu
+	Anu : père des dieux des tunnels, que les zonards loyaux
+	invoquent avant de sortir à la surface.
+		[ Guide des cultes de Night City ]
+
+# takes "apelike creature" when specifying 'Y'
+ape
+apelike creature
+* ape
+	Singes : bêtes de labo échappées de Biotechnica, ou primates de
+	zoo libérés pendant une émeute.  Ils frappent fort et volent ce
+	qui brille.
+		[ Rapport du service animalier ]
+
+apple
+	Pomme : un fruit, un vrai.  À Night City, ça vaut presque un
+	eddie pièce.
+		[ Étal d'un marché de Kabuki ]
+
+archeolog*
+* archeologist
+	Techie : bricoleur de génie, capable de remettre en marche une
+	machine que personne n'a touchée depuis le Krach.  Il fouille les
+	ruines, démonte les épaves et revend ce qui marche encore.
+		[ Petites annonces, rubrique « Services » ]
+
+#		[title & author: same situation as with "bad luck" entry]
+archon
+	Archonte numérique : IA d'un très haut niveau d'accréditation,
+	gardienne des Couches du Réseau.  Ceux qui l'ont croisée parlent
+	d'une lumière insupportable et d'un pare-feu qui pense.
+		[ Rumeur du Réseau profond ]
+
+arioch
+	Arioch : seigneur du chaos que les cyberpsychos invoquent dans
+	leurs délires, et qui répond parfois.
+		[ Dossier MaxTac, annexe « croyances » ]
+
+*arrow
+	Flèches : fibre de carbone, pointe trempée, empennage imprimé.
+	Celles des réplicants sifflent à peine ; celles des corpos portent
+	un numéro de série, au cas où il faudrait les facturer.
+		[ Catalogue d'un armurier des Badlands ]
+
+ashikaga takauji
+	Ashikaga Takauji : directeur renégat qui a trahi le clan Taro et
+	s'est retranché dans la Tour du Shogun avec un katana volé.
+		[ Dossier interne du clan Taro ]
+
+asmodeus
+	Asmodée : entité du Réseau profond qui règne sur une couche gelée
+	du code.  Il ne négocie pas ; il gèle.
+		[ Rapport confidentiel, Netwatch ]
+
+athame
+	Athamé : couteau rituel des netrunners, gravé de circuits.  Il
+	sert à graver le sol plus qu'à se battre.
+		[ Archives de Néferet la Verte ]
+
+athen*
+	Athéna : déesse de la sagesse, patronne des medtechs loyaux.
+		[ Guide des cultes de Night City ]
+
+axe
+battle?axe
+double?headed?axe
+	Hache d'incendie : tête rouge, manche jaune, inscription « briser
+	en cas d'urgence ».  À Night City, l'urgence dure depuis
+	cinquante ans.
+		[ Étiquette d'une vitrine de secours vide ]
+
+axolotl
+	Axolotl : salamandre de labo qui se régénère.  Biotechnica en
+	garde des cuves entières.
+		[ Fiche d'inventaire, laboratoire ]
+
+bag
+bag of *
+sack
+	Sac : de toile, étanche ou hyperspatial.  Le sac hyperspatial
+	replie l'espace pour contenir plus qu'il ne devrait ; n'y mettez
+	jamais un autre sac hyperspatial, ni un implant d'annulation, à
+	moins de vouloir tout perdre dans un flash.
+		[ Avertissement imprimé à l'intérieur du rabat ]
+
+b*lzebub
+	Belzébuth : seigneur des mouches et des virus, qui règne sur une
+	couche du Réseau profond pleine de bourdonnements.
+		[ Rapport confidentiel, Netwatch ]
+
+balrog
+	Balrog : entité de feu et d'ombre née d'un incendie de data center.
+	Elle a gardé la chaleur, et la colère.
+		[ Rumeur du Réseau profond ]
+
+baluchitherium
+titanothere
+	Baluchithérium : herbivore géant recréé par un labo pour un parc
+	d'attractions qui a fait faillite.  Il erre dans les friches.
+		[ Reportage de N54 News ]
+
+banana
+	Banane : fruit hors de prix, cultivé en serre sur les toits.  Les
+	singes la reconnaissent de loin.
+		[ Étal d'un marché de Kabuki ]
+
+banshee
+	Banshee : programme de deuil qui hurle dans les haut-parleurs
+	quand quelqu'un va mourir.  Personne ne sait qui l'a installé.
+		[ Rumeur du Réseau ]
+
+barbarian
+* barbarian
+	Nomade : né dans les Badlands, élevé dans un convoi, armé dès
+	l'enfance.  Il ne croit ni aux corpos ni aux villes, seulement à
+	sa famille et à son moteur.
+		[ Portrait des clans nomades, reportage de N54 News ]
+
+# takes "bat or bird" when specifying 'B'
+~*combat
+~*wombat
+*bat
+bat or bird
+	Drones chauves-souris : petits appareils de surveillance au vol
+	erratique, qui foncent sur tout ce qui bouge.  Le drone vampire,
+	lui, prélève un échantillon de sang au passage.
+		[ Fiche de reconnaissance, MaxTac ]
+
+bear*trap
+	Piège à mâchoires : deux arcs d'acier qui se referment sur la
+	jambe de qui marche dessus.  Les squatteurs en sèment devant
+	leurs portes ; le NCPD en ramasse les victimes au matin.
+		[ Rapport de patrouille, NCPD ]
+
+*bee
+	Drones tueurs : essaims d'attaque programmés pour piquer et
+	injecter un poison.  La reine de l'essaim coordonne les autres ;
+	détruisez-la et l'essaim se disperse.  En théorie.
+		[ Manuel de défense contre les essaims, Militech ]
+
+*beetle
+	Scarabée blindé : insecte modifié dont la carapace arrête les
+	balles de petit calibre.  Les gangs des égouts les élèvent pour
+	les combats du samedi soir.
+		[ Reportage clandestin, Pacifica ]
+
+bell of opening
+	Cloche d'ouverture : vieil émetteur qui ouvre tout ce qu'il
+	touche, portes, coffres et passages.  Il sert à franchir le
+	dernier sceau du Réseau profond.
+		[ Légende du Réseau profond ]
+
+*bell*
+	Cloche : un objet ancien qui fait du bruit.  Dans les Bas-fonds,
+	elle réveille surtout ceux qu'on aurait mieux fait de laisser
+	dormir.
+		[ Conseil d'un squatteur ]
+
+blindfold
+	Bandeau : on se coupe la vue pour mieux voir avec ses autres
+	implants.  Les netrunners télépathes ne s'en séparent jamais.
+		[ Conseil d'un netrunner ]
+
+blind io
+	Io l'Aveugle : dieu loyal que vénèrent les Influenceurs, et
+	qui voit tout sans yeux.
+		[ Guide des cultes de Night City ]
+
+* blob
+ooze
+* ooze
+*pudding
+* slime
+	Blobs, boues et poudings : déchets chimiques qui ont commencé à
+	bouger tout seuls.  Ils rongent le métal, dissolvent la chair et
+	se divisent quand on les frappe.  Évitez de marcher dedans.
+		[ Fiche danger, service de voirie de Night City ]
+
+blue jelly
+ochre jelly
+spotted jelly
+	Gelées : cryogéniques, acides ou corrosives.  Elles ne bougent
+	pas, ne mordent pas, et vous font regretter de les avoir touchées.
+		[ Fiche danger, service de voirie de Night City ]
+
+bone devil
+	Diable d'os : entité du Réseau profond faite de fragments de code
+	mort, qui frappe avec des données tranchantes.
+		[ Rapport confidentiel, Netwatch ]
+
+book of the dead
+candelabrum*
+*candle
+	Livre des Morts, candélabre et bougies : les objets de l'ultime
+	rituel, au fond du Réseau profond.  Les bougies brûlent, le livre
+	s'ouvre, et le dernier sceau cède.
+		[ Légende du Réseau profond ]
+
+boomerang
+	Boomerang : il revient, si on sait le lancer.  Sinon, c'est une
+	arme de jet comme une autre.
+		[ Conseil d'un nomade des Badlands ]
+
+#: this one is commented out because two from the same source feels a
+#: bit excessive; if uncommented, it should be first since the punchline
+#: is about coming back while the other one is disdainful about that, so
+#: if this one came second, its joke would be weakened
+#	"It's a boomerang," said Vimes.  "You find something like this
+#	all over the world.  You have to wave it carefully and suddenly
+#	your opponent gets it in the back.  I've heard that there's a lad
+#	in Fourecks who can throw a boomerang with such precision that it
+#	can get the morning paper and come back with it."
+#		[ Raising Steam, by Terry Pratchett ]
+#
+	Rincevent se redressa et songea à attraper son bâton.  Puis il
+	y songea de nouveau.  L'homme avait deux lances plantées dans
+	le sol, et les gens d'ici étaient doués pour la lance, car si
+	l'on ne devenait pas efficace pour toucher les choses qui
+	bougeaient vite, on devait manger celles qui bougeaient
+	lentement.  Il tenait aussi un boomerang, et ce n'était pas
+	l'un de ces jouets qui reviennent.  C'était l'un de ces gros,
+	lourds, légèrement courbes, qui ne revenaient pas parce qu'ils
+	restaient plantés dans la cage thoracique de quelque chose.  On
+	pouvait se moquer de l'idée d'armes en bois jusqu'à ce qu'on
+	voie le genre de bois qui poussait ici.
+		[ The Last Continent, de Terry Pratchett ]
+~*jack*boot*
+*boot*
+*shoes
+	Bottes : à servomoteurs, à ressorts, antigravité ou hydrophobes.
+	Elles se ressemblent toutes tant qu'on ne les a pas enfilées, et
+	certaines, défectueuses, font trébucher à chaque pas.  Essayez-les
+	avant de payer.
+		[ Conseil d'un vendeur de chaussures de Kabuki ]
+
+*booze
+potion of sleeping
+	Gnôle et stim de sommeil : la ville en consomme des citernes.  Ils
+	font oublier, puis dormir, dans cet ordre ou dans l'autre.
+		[ Bulletin de santé publique ]
+
+boulder
+	Rocher : bloc de béton ou de roche qui barre les couloirs.  On le
+	pousse, on le casse, ou on fait le tour.
+		[ Conseil d'un foreur des Bas-fonds ]
+
+~*longbow of diana
+bow
+* bow
+	Arc à poulies : un système de câbles et de cames qui démultiplie
+	la force du tireur.  Silencieux, sans traçabilité, et toujours en
+	vente libre dans les Badlands.
+		[ Fiche technique, armurerie de la 6th Street ]
+
+brigit
+	Brigit : déesse du feu et de la forge, que les Lawmen neutres
+	invoquent avant les opérations.
+		[ Guide des cultes de Night City ]
+
+~stormbringer
+*broadsword
+	Épée large : lame lourde et à double tranchant, que les
+	réplicants affûtent au laser.  Démodée, disent les Solos ;
+	efficace, répondent ceux qui l'ont reçue sur le crâne.
+		[ Débat sur un forum d'armes blanches ]
+
+bugbear
+	Gobelours : grand gaillard poilu, garde du corps de petites
+	frappes.  Il frappe lentement, mais il frappe.
+		[ Rapport de patrouille, NCPD ]
+
+bugle
+	Sirène d'alarme portative : cent vingt décibels, de quoi faire
+	sortir les soldats de Militech de leurs casernes.  Ou de faire
+	fuir les autres.
+		[ Matériel de sécurité, catalogue Militech ]
+
+bullwhip
+	Fouet : lanière de cuir tressé.  Les Techies s'en servent pour
+	désarmer et pour attraper ce qui est hors de portée.
+		[ Conseil d'un Techie ]
+
+*camaxtli
+	Camaxtli : dieu de la chasse et de la guerre, honoré par les
+	Techies neutres qui fouillent les ruines.
+		[ Guide des cultes de Night City ]
+
+camelot*
+	Camelot : la corporation de sécurité qui siège dans la Tour
+	Camelot, à City Center.  Ses Lawmen portent l'insigne du dragon
+	et la morale du conseil d'administration.
+		[ Plaquette de recrutement, Tour Camelot ]
+
+candy bar
+	Barre chocolatée : sucre, gras et emballage brillant.  Elle se
+	mange vite et se regrette lentement.
+		[ Distributeur automatique d'une station de métro ]
+
+carrot
+	Carotte : légume qui guérit la cécité, disent les vieux.  Les
+	réplicants en mangent par curiosité.
+		[ Étal d'un marché de Kabuki ]
+
+s*d*g*r* cat
+	Chat de Schrödinger : il est à la fois vivant et mort dans la
+	boîte, tant qu'on ne l'ouvre pas.  Les netrunners en ont fait un
+	mème, puis une blague, puis un virus.
+		[ Forum de physique quantique, section humour ]
+
+# takes "cat or other feline" when specifying 'f'
+*cat
+*feline
+kitten
+	Chats : chats-robots domestiques, aux yeux qui brillent dans le
+	noir, et félins de chair échappés des ménageries des corpos.  Les
+	uns ronronnent, les autres griffent ; certains font les deux.
+		[ Fiche d'adoption, refuge animalier de Westbrook ]
+
+# this one doesn't work very well for dwarven and gnomish cavemen
+cave dweller
+cave*man
+human cave*man
+	Zonard : vit dans les tunnels du métro abandonné, chasse le rat
+	mutant et refuse le chrome.  Les corpos le méprisent ; les tunnels
+	le protègent.
+		[ Reportage « Les oubliés des Tunnels des Ancêtres » ]
+
+dwar* cave*man
+gnom* cave*man
+	Foreurs et squatteurs zonards : ceux qui ont choisi les
+	tunnels plutôt que la surface, et ne remontent plus.
+		[ Reportage « Les oubliés des Tunnels des Ancêtres » ]
+
+*centaur
+	Centaures : hybrides de chair et de moto, nés d'une expérience de
+	Biotechnica.  Ils tiennent les friches et les parcs, et tirent à
+	l'arc mieux que personne.
+		[ Rapport du Poste avancé d'Orion ]
+
+#		[ capitalization of the title seems to be all over the place,
+#		  including all lower case and conventional mixed case;
+#		  it appears that Volume 1 (of 13) was written by
+#		  William Sherwood Fox and edited by Louis Herbert Gray ]
+centipede
+	Mille-pattes des égouts : long de deux mètres, venimeux, et
+	affamé.  Les égoutiers de Night City le craignent plus que les
+	gangs.
+		[ Témoignage d'un égoutier de Watson ]
+
+cerberus
+kerberos
+	Cerbère : chien-robot à trois têtes qui garde la sortie du Réseau
+	profond.  Il ne dort jamais, ou alors une tête à la fois.
+		[ Légende du Réseau profond ]
+
+chameleon
+	Caméléon : créature à camouflage adaptatif, qui prend la forme
+	du monstre le plus proche.  On ne sait jamais ce qu'on frappe.
+		[ Rapport de MaxTac ]
+
+charo*n
+	Charon : le passeur qui fait traverser le fleuve de données vers
+	le Réseau profond.  Il se paie en eddies.
+		[ Légende du Réseau profond ]
+
+chest
+large box
+	Caisse et coffre : on y range ce qu'on veut garder, et ce qu'on
+	veut que les autres croient précieux.  Beaucoup sont piégés,
+	certains sont verrouillés, quelques-uns sont vides par principe.
+		[ Proverbe de récupérateur ]
+
+chih*sung*tzu
+	Chih Sung-tzu : maître de la pluie, honoré par les moines
+	augmentés neutres.
+		[ Guide des cultes de Night City ]
+
+chromatic dragon
+tiamat
+	La Dragonne Chromatique : la mère de tous les dragons, qui
+	souffle tous les éléments à la fois et garde son butin au fond du
+	Collecteur du Dragon.
+		[ Légende des Tunnels des Ancêtres ]
+
+citrine*
+	Citrine : pierre jaune que les Fixers font passer pour de l'or
+	quand le client est pressé.
+		[ Conseil d'un receleur de Kabuki ]
+
+clay golem
+	Drone d'argile : coque en céramique imprimée, programme gravé sur
+	une puce cachée dans le front.  Effacez la puce et il s'arrête ;
+	cassez la coque et il en imprime une autre.
+		[ Manuel de maintenance, gamme de drones de chantier ]
+
+cleaver
+	Fendoir industriel FI-9 : lame de démolition en acier trempé,
+	manche isolé, garantie six mois contre la casse (hors usage sur
+	du chrome militaire).  Vendu aux équipes de récupération des
+	Badlands, racheté le lendemain par leurs veuves.
+		[ Catalogue de la quincaillerie Kendachi, Watson ]
+
+~elven cloak
+~oilskin cloak
+*cloak*
+	Trench : de protection, à camouflage optique, à blindage EM,
+	holographique...  Le cuir reste à la mode, les options changent
+	tout.  Les meilleurs trenchs ne disent pas ce qu'ils font avant
+	qu'on les porte.
+		[ Vitrine d'un tailleur de Westbrook ]
+
+cloud*
+	Nuages : de smog, de vapeur, de gaz toxique.  Le ciel de Night
+	City n'est jamais vide.
+		[ Bulletin météo de la mairie ]
+
+cobra
+	Cobra : serpent de compagnie des gangsters de Pacifica, qui crache
+	dans les yeux.
+		[ Rapport du service animalier ]
+
+c*ckatrice
+	Cockatrice : oiseau de labo dont le contact change la chair en
+	pierre.  Ne la touchez jamais à mains nues, et mangez du lézard
+	si vous commencez à vous raidir.
+		[ Fiche danger, Biotechnica ]
+
+*coin
+~creeping coins
+*coins
+zorkmid*
+	Pièces : vieille monnaie d'avant les eddies.  Les collectionneurs
+	les gardent, les vendeurs les refusent.
+		[ Conseil d'un receleur ]
+
+combat
+fight
+fracas
+melee
+spat
+squabble
+tiff
+	Combat : à Night City, la baston est un sport, un métier et une
+	façon de payer ses dettes.
+		[ Proverbe de la rue ]
+
+conical hat
+	Chapeau pointu : accessoire de fête ou bonnet d'âne, selon le
+	contenu.  L'un rend plus intelligent, l'autre beaucoup moins.
+		[ Conseil d'un Fixer ]
+
+# not "*cope" because that would match "stethoscope"
+cope
+* cope
+	Chape : vêtement de cérémonie des technoprêtres, brodé de
+	circuits.
+		[ Guide des cultes de Night City ]
+
+# the word "cornuthaum" was coined by devteam member jwalz and adopted in
+# 3.2.0, after searching for an actual name for pointy hat came up empty
+cornuthaum
+	Cornuthaum : chapeau de netrunner, couvert d'antennes, qui
+	améliore la vision pour ceux qui savent s'en servir.
+		[ Catalogue de cyberware d'occasion ]
+
+couatl
+	Couatl : serpent ailé numérique au service des dieux loyaux.
+		[ Rumeur du Réseau ]
+
+coyote
+	Coyote : chien des Badlands, maigre et rusé.
+		[ Conseil d'un nomade ]
+
+cram*
+	Barre protéinée : seize cents calories sous film plastique, au
+	goût vaguement de vanille.  Elle se conserve plus longtemps que
+	la plupart de ceux qui la mangent.
+		[ Emballage d'une barre de ration Militech ]
+
+cream pie
+	Tarte à la crème : arme des clowns et des fêtes de bureau.  Elle
+	aveugle plus sûrement qu'une grenade.
+		[ Réclame d'une pâtisserie de City Center ]
+
+credit card
+charge card
+	Puce de crédit : on la glisse dans le terminal, et l'argent
+	part.  Dans les Bas-fonds, on la glisse dans une serrure, et la
+	porte s'ouvre.  C'est le même geste, pas la même facture.
+		[ Graffiti relevé dans un ascenseur de Watson ]
+
+*crocodile
+	Crocodile : reptile des égouts de Night City, issu d'animaux de
+	compagnie abandonnés.  Il a grandi.
+		[ Rapport du service des égouts ]
+
+# Creosote is the Discworld analogue of Croesus
+croesus
+kroisos
+creosote
+	Crésus : le plus riche de tous, gardien du Coffre-fort de Ludios.
+	Il compte encore ses eddies.
+		[ Légende urbaine ]
+
+crom
+	Crom : dieu de la force brute, que les nomades neutres respectent
+	sans trop le prier.
+		[ Guide des cultes de Night City ]
+
+crossbow*
+	Arbalète : arme silencieuse et puissante, appréciée des
+	Traqueurs et des tueurs discrets.
+		[ Catalogue d'un armurier des Badlands ]
+
+crystal ball
+	Holosphère : on y projette des flux de données pour voir ce qui
+	se passe ailleurs.  Si on n'a pas les implants pour la lire, on
+	voit surtout des parasites et une migraine.
+		[ Notice d'utilisation, modèle grand public ]
+
+curse*
+	Malédiction : un code malveillant collé à un objet.  Il le rend
+	collant, défaillant ou dangereux.  Un autel le révèle, une puce
+	de suppression le nettoie.
+		[ Conseil d'un technoprêtre ]
+
+cwn*n
+	Cwn Annwn : meute de chiens-robots fantômes qui chasse dans le
+	Réseau profond.  Leur aboiement annonce une mort prochaine.
+		[ Rumeur du Réseau profond ]
+
+cyclops
+	Le Cyclope : géant à l'œil unique qui a volé le Bâton d'Esculape
+	pour vivre éternellement en pompant la santé des autres.  Il
+	répand un virus depuis son île des marais toxiques.
+		[ Dossier de la Clinique d'Épidaure ]
+
+~sting
+*dagger
+	Poignard : lame courte, facile à cacher et à lancer.  Ceux des
+	réplicants sont équilibrés au gramme près, ceux des corpos sont
+	gravés au logo de l'entreprise.
+		[ Manuel d'autodéfense pour employés en déplacement ]
+
+dark one
+	Le Ténébreux : netrunner renégat retranché dans la Tour
+	Obsidienne, qui a volé l'Œil de l'Aethiopica à Néferet la Verte.
+	Ses attaques passent les meilleurs pare-feu.
+		[ Archives du data center isolé ]
+
+# includes "dart trap"
+dart*
+	Fléchettes : petites, légères, faciles à cacher dans une manche.
+	Les Influenceurs les lancent par poignées.
+		[ Conseil d'un Fixer ]
+
+demogorgon
+	Démogorgon : prince des entités du Réseau profond, dont même les
+	IA corrompues prononcent le nom à voix basse.
+		[ Rapport confidentiel, Netwatch ]
+
+# takes "major demon" when specifying '&'
+demon
+major demon
+	Entités du Réseau : démons de code né du Réseau profond, qui ont
+	appris à prendre forme dans le monde.  Certaines négocient,
+	d'autres dévorent ; aucune ne rend de comptes.
+		[ Rapport confidentiel, Netwatch ]
+
+# added by PR #1108 by NullCGT then replaced by PR #1109 by entrez
+# (Demonbane has been changed from a sword to a mace so the new quote doesn't
+# seem to be very appropriate)
+demonbane
+	Il n'efface pas les virus : il les écrase, un par un, avec une
+	masse d'argent gravée de signatures numériques.  Les entités du
+	Réseau profond reconnaissent sa forme de loin et changent de
+	sous-réseau.
+		[ Notice de l'Antivirus, version physique ]
+
+#	Do not be deceived, Wormwood. Our cause is never more in danger
+#	than when a human, no longer desiring, but still intending, to do
+#	our Enemy's will, looks round upon a universe from which every
+#	trace of Him seems to have vanished, and asks why he has been
+#	forsaken, and still obeys.
+#		[ The Screwtape Letters, by C.S. Lewis ]
+#
+	N'allez pas penser que je suis venu jeter la paix sur la terre :
+	je ne suis pas venu jeter la paix, mais le glaive.
+		[ Évangile selon Matthieu, 10:34 ]
+dented pot
+	Casserole cabossée : casque de fortune des squatteurs.  Ça ne
+	protège pas grand-chose, mais ça fait du bruit.
+		[ Conseil d'un squatteur ]
+
+diamond
+	Diamant : la pierre la plus dure, et la plus chère.  Les Fixers
+	vérifient toujours qu'il ne s'agit pas de verre.
+		[ Conseil d'un receleur de Kabuki ]
+
+dilithium*
+	Cristal de dilithium : pierre rare qui alimente, dit-on, les
+	moteurs des vaisseaux des corpos spatiales.
+		[ Rumeur des quais ]
+
+dingo
+	Dingo : chien sauvage importé pour un zoo, relâché pendant une
+	émeute.  Il chasse avec les chiens errants.
+		[ Rapport du service animalier ]
+
+disenchanter
+	Désactivateur : machine de saisie du NCPD qui vide les objets de
+	leurs optimisations au simple contact.  Les Solos le détestent
+	plus que n'importe quelle arme.
+		[ Message sur un forum de Solos ]
+
+dispater
+	Dispater : entité du Réseau profond qui gère sa couche comme une
+	corporation, avec des contrats et des pénalités.
+		[ Rapport confidentiel, Netwatch ]
+
+# 5.0; monster adapted from slash'em based on an AD&D Monster Manual entry;
+# slash'em lacked a description so this entry has been created from scratch;
+# the puma comparison is how the AD&D monster is described (except that
+# that creature has six legs and two tentacles!) but the actual monster's
+# behavior is substantially different
+displacer beast
+	Bête de déplacement : félin à camouflage holographique, qui semble
+	toujours être à côté de l'endroit où il est.
+		[ Rapport de MaxTac ]
+
+djinn*
+	Djinn : IA enfermée dans une bouteille de stim, qui exauce parfois
+	un souhait à celui qui la libère.  Parfois elle se venge.
+		[ Forum « Objets bizarres » ]
+
+# takes "dog or other canine" when specifying 'd'
+~hachi
+~slasher
+~sirius
+*dog
+pup*
+*canine
+	Chiens : chiens-robots de garde, molosses-robots de combat et
+	chiens de chair des rues.  Ils obéissent au sifflet, gardent les
+	portes, et mordent quand on ne s'y attend pas.
+		[ Manuel du maître-chien, NCPD ]
+
+# typing "spellbook or a closed door" (map description for "+" when using
+# the default symbol set) shouldn't yield this entry
+~trap*door
+~*spellbook*
+*door
+doorway
+	Trappes et trous : le sol de Night City est plein de faux planchers
+	et de cages d'ascenseur sans ascenseur.  On tombe d'un niveau, ou
+	de plusieurs.
+		[ Conseil d'un vigile ]
+
+doppelganger
+	Doppelgänger : androïde de contrefaçon, capable de prendre
+	n'importe quelle apparence, y compris la vôtre.
+		[ Rapport de MaxTac ]
+
+*dragon
+*xoth
+	Dragons : créatures géantes nées des labos de génie génétique les
+	plus fous, ou de légendes plus anciennes que la ville.  Leur
+	souffle traverse le blindage, leurs écailles valent une fortune.
+		[ Reportage de N54 News ]
+
+*dragon*scale*
+	Écailles de dragon : armure naturelle que les tailleurs de
+	Westbrook transforment en gilet.  Elles gardent les pouvoirs du
+	dragon qui les portait.
+		[ Vitrine d'un tailleur de Westbrook ]
+
+dragonbane
+	On raconte qu'une corpo l'a commandée pour tuer un dragon de
+	démonstration échappé d'un salon d'exposition.  Le dragon est
+	mort ; le salon aussi.  La lame, elle, a disparu dans les
+	Bas-fonds, où elle attend un nouveau contrat.
+		[ Légende urbaine de Heywood ]
+
+*drum*
+	Tambours : instruments qui effraient les monstres.  Le tambour
+	sismique fait trembler le sol sous les pieds de tout le monde.
+		[ Catalogue d'instruments ]
+
+dunce*
+	Bonnet d'âne : il rend son porteur stupide et refuse de partir.
+	Certaines corpos en équipent leurs stagiaires.
+		[ Forum des stagiaires anonymes ]
+
+dungeon*
+	Night City : une ville verticale, des sous-sols aux Couches du
+	Réseau, qu'on descend niveau par niveau.  Plus on descend, plus
+	on gagne, et plus on perd.
+		[ Guide de survie, introduction ]
+
+~dwarf ??m*
+~dwar* cloak
+#~dwar* cave*man
+dwarf*
+	Foreurs : ouvriers des forages des Bas-fonds, petits, solides,
+	toujours avec un casque et une perceuse.  Ils creusent pour les
+	corpos et gardent pour eux ce qu'ils trouvent.  Leurs chefs portent
+	des gilets en nanofibre qu'ils ne quittent jamais.
+		[ Rapport syndical, mines des Bas-fonds ]
+
+# accept "dwarfish" and "dwarvish"
+dwar* cloak
+hooded cloak
+	Cape de foreur : capuche épaisse contre la poussière et les
+	éboulements.
+		[ Inventaire d'une mine des Bas-fonds ]
+
+earendil
+elwing
+	Eärendil : nom d'une étoile que les réplicants regardent depuis
+	les toits, sans savoir pourquoi.
+		[ Poème anonyme sur un mur de Westbrook ]
+
+eel
+giant eel
+	Anguille : bête des eaux polluées, qui s'enroule autour de vous et
+	vous entraîne au fond.
+		[ Avertissement sur un quai ]
+
+egg
+	Œuf : nourriture, ou futur monstre.  Certains éclosent dans le
+	sac, d'autres pétrifient qui les mange.
+		[ Conseil d'un cuisinier des Bas-fonds ]
+
+elbereth
+	Elbereth : un nom gravé sur le sol, que la plupart des monstres
+	n'osent pas franchir.  Personne ne sait d'où vient ce graffiti,
+	mais il marche.
+		[ Graffiti relevé dans toute la ville ]
+
+electric eel
+	Anguille électrique : elle décharge assez de courant pour griller
+	un implant.
+		[ Avertissement sur un quai ]
+
+*elemental
+	Élémentaires : entités du Réseau faites d'air, de feu, de terre
+	ou d'eau, qui gardent les Couches du Réseau.
+		[ Rumeur du Réseau profond ]
+
+~human or elf*
+~elf ??m*
+*elf*
+elvenking
+elvenqueen
+elven monarch
+	Réplicants : humanoïdes artificiels, plus rapides et plus beaux que
+	leurs créateurs, avec une date de péremption gravée quelque part.
+	Certains servent, d'autres fuient, quelques-uns règnent sur des
+	clans entiers dans les friches.
+		[ Note de service, division des chasseurs de réplicants ]
+
+elven cloak
+	Cape de réplicant : tissu adaptatif qui se fond dans la pénombre
+	et étouffe les pas.  Les réplicants qui la portent passent devant
+	les caméras sans déclencher l'alarme.
+		[ Note de sécurité, chef des vigiles ]
+
+emerald
+	Émeraude : pierre verte, appréciée des corpos pour les boutons de
+	manchette.
+		[ Conseil d'un receleur de Kabuki ]
+
+engrav*
+A.S*
+	Graffitis : on écrit sur le sol avec ses doigts, un poignard, un
+	implant ou un graveur.  Les mots s'effacent quand on marche dessus,
+	sauf ceux qu'on grave au laser.
+		[ Manuel du parfait tagueur ]
+
+*epidaurus
+	La Clinique d'Épidaure : la clinique de Doc Hippocrate, où les
+	medtechs soignent à crédit ceux que Trauma Team ignore.
+		[ Brochure de la Clinique d'Épidaure ]
+
+erinys
+erinyes
+furies
+	Érinye : entité vengeresse du Réseau profond, qui poursuit ceux
+	qui ont trahi.
+		[ Rumeur du Réseau profond ]
+
+ettin
+	Ettin : géant à deux têtes, sorti d'un labo qui voulait un garde
+	qui ne dort jamais.
+		[ Rapport de MaxTac ]
+
+excalibur
+	Excalibur Mk II.  Livrée sur un lit de mousse dans une mallette
+	blindée, avec un certificat de propriété signé par le conseil
+	d'administration de Camelot.  Seuls les Lawmen loyaux
+	peuvent l'activer : la poignée lit l'ADN et le dossier
+	disciplinaire avant d'allumer la lame.  Les autres reçoivent une
+	décharge et une convocation.
+		[ Fiche produit, division armement de la Tour Camelot ]
+
+expensive camera
+	Holocaméra professionnelle : flash de cinq cents lumens, de quoi
+	aveugler un ganger ou un journaliste concurrent.  Les Influenceurs la
+	portent autour du cou comme une médaille.
+		[ Réclame d'une boutique de souvenirs de City Center ]
+
+eye of the aethiopica
+	L'Œil de l'Aethiopica : amulette de Néferet la Verte, qui fait
+	lire les pensées et régénère l'énergie.
+		[ Archives du data center isolé ]
+
+# note:  The Eyes of the Overworld is the title of Jack Vance's sequel
+# to The Dying Earth and in it the 'Eyes' were separate "cusps" that
+# needed to be worn like contact lenses, one on each eyeball.  Wearing
+# just one and attempting to look with both eyes caused instant stun.
+# And when wearing two you couldn't see normal world, only a projection
+# of it that had similar topology but where everything was "better".
+# NetHack simplifies things:  a pair of lenses is a single item like
+# spectacles (eyeglasses), and the effect of wearing these lenses has
+# been changed to be useful to game play (Xray vision).  [The quote is
+# not derived from the book.]
+eyes of the overworld
+	Les Optiques du Surmonde : lentilles qui montrent tout, même ce
+	qui est invisible, et donnent une résistance au piratage.
+		[ Brochure du Dojo de Chan-Sune ]
+
+fedora
+	Fédora : chapeau de récupérateur, increvable et toujours de
+	travers.  Il ne protège de rien, sauf du ridicule.
+		[ Portrait d'un Techie ]
+
+figurine*
+	Figurine : petite statuette qui, appliquée, se change en
+	véritable créature.  Les Fixers en vendent sans dire laquelle.
+		[ Conseil d'un Fixer ]
+
+fire trap
+	Piège incendiaire : une bouche de gaz qui s'enflamme quand on
+	marche dessus.
+		[ Rapport du service des pompiers ]
+
+f* brand
+	Deux lames sœurs, sorties du même atelier clandestin de Santo
+	Domingo.  L'une contient un circuit cryogénique, l'autre un
+	générateur de plasma ; ensemble, elles valent plus qu'un
+	immeuble de Watson.  On dit que le forgeron a été payé en
+	eddies, puis en balles.
+		[ Fil de discussion « Lames de légende », forum des Solos ]
+
+flesh golem
+	Biodrone : un corps cousu de pièces de chair, animé par un
+	processeur de récupération.  Il ne souffre pas, n'oublie rien, et
+	sent mauvais.
+		[ Rapport du coroner, Night City ]
+
+flint*
+	Silex : petite pierre de jet, l'arme des gamins de Pacifica.
+		[ Observation d'un sociologue de rue ]
+
+floating eye
+	Caméra flottante : une sphère de surveillance qui plane dans les
+	couloirs.  Ne la frappez surtout pas en la regardant : son flash
+	paralyse.  Les corpos en posent partout.
+		[ Conseil d'un Fixer ]
+
+*flute
+	Flûte : de bois, de plastique ou hypnotique.  La flûte
+	hypnotique émet une fréquence qui endort les monstres et les
+	vigiles.  Les vendeurs de rue la vendent pour « usage musical
+	uniquement ».
+		[ Annonce sur le marché noir ]
+
+# also takes fog/vapor cloud
+fog* cloud
+	Nuage de smog : la pollution de Night City a fini par prendre vie.
+	Il s'enroule autour de vous et vous étouffe doucement.
+		[ Bulletin de qualité de l'air, mairie de Night City ]
+
+# includes "food detection" and "detect food", which might not be the best
+*food*
+	Ration synthétique : un cube de nutriments compressés, sans goût
+	ni odeur, garanti par Biotechnica jusqu'à la fin du monde.  Elle
+	remplit l'estomac ; personne ne prétend qu'elle le réjouit.
+		[ Emballage d'une ration standard ]
+
+fortune cookie
+	Biscuit de fortune : il contient une prédiction, parfois vraie.
+	Les restaurants de Kabuki en offrent avec l'addition.
+		[ Menu d'un restaurant de Kabuki ]
+
+fountain
+	Borne à eau : fontaine publique de Night City, qui donne de l'eau,
+	des serpents, des souhaits ou rien du tout, selon l'humeur de sa
+	programmation.
+		[ Avertissement de la régie des eaux ]
+
+fox
+	Renard : animal des friches, rusé et mordant.
+		[ Conseil d'un nomade ]
+
+fruit
+fruitname
+	Fruit : un luxe à Night City, où tout ce qui pousse coûte cher.
+		[ Étal d'un marché de Kabuki ]
+
+*fung*
+	Champignons : moisissures et lichens qui poussent dans les
+	sous-sols humides.  Certains brûlent, d'autres collent.
+		[ Rapport du service d'hygiène ]
+
+*gargoyle
+	Gargouille : statue de sécurité animée qui garde les toits des
+	vieilles églises de Night City.
+		[ Guide architectural de la vieille ville ]
+
+*garlic
+	Ail : il éloigne les vampires, disent les vieux.  Il éloigne aussi
+	les collègues.
+		[ Étal d'un marché de Kabuki ]
+
+# gas spore -- see *spore
+gehenn*
+*h?nnom
+hell
+	Le Réseau profond : les couches les plus basses du Réseau, où les
+	entités règnent et où l'Amulette est cachée.  On y entre par la
+	Vallée des Morts.
+		[ Légende du Réseau profond ]
+
+gelatinous cube
+	Cube de gel industriel : un bloc de gel de nettoyage qui avale tout
+	ce qui traîne, objets comme passants.  Ce qu'il digère ressort
+	propre ; ce qu'il ne digère pas reste dedans.
+		[ Fiche produit retirée du catalogue de Biotechnica ]
+
+*gem
+gem or rock
+	Pierres précieuses : les seules valeurs que les eddies ne peuvent
+	pas remplacer.  Les licornes en raffolent.
+		[ Conseil d'un receleur de Kabuki ]
+
+# 5.0; monster derived from slash'em which lacked a description so this
+# entry has been created from scratch
+genetic engineer
+	Ingénieur généticien : savant de Biotechnica qui modifie l'ADN de
+	ses cibles d'un simple contact.  Il change ses ennemis en autre
+	chose.
+		[ Rapport de MaxTac ]
+
+geryon
+	Géryon : entité du Réseau profond à corps de serpent, qui garde
+	sa couche contre les intrus.
+		[ Rapport confidentiel, Netwatch ]
+
+*ghost
+valley of *dea*
+	Fantômes : traces numériques des morts, qui restent accrochées aux
+	lieux où ils ont été tués.
+		[ Rumeur du Réseau ]
+
+ghoul
+	Goule : mort-vivant qui paralyse et dévore les cadavres.
+		[ Rapport du coroner, Night City ]
+
+*giant
+giant humanoid
+	Géants : humains augmentés jusqu'à l'absurde, ou créatures de labo
+	de trois mètres.  Ils lancent des rochers et ne savent pas
+	s'arrêter.
+		[ Rapport de MaxTac ]
+
+*gloves
+gauntlets*
+	Gants : de cuir, de précision, défectueux, ou gantelets
+	hydrauliques qui multiplient la force de qui les porte.  Les
+	mauvais se reconnaissent quand on lâche son arme sans le vouloir.
+		[ Fiche d'un armurier de Heywood ]
+
+# note: "gnomish wizard" is a monster
+~gnome ??m*
+#~gnom* cave*man
+gnome*
+gnomish wizard
+	Squatteurs : ils occupent les étages abandonnés et les sous-sols
+	de Night City, bricolent l'électricité et défendent leur territoire
+	à coups d'outils.  Leurs caïds et leurs parrains règnent sur des
+	immeubles entiers.
+		[ Étude sociologique sur les Bas-fonds ]
+
+goblin
+	Petite frappe : le dernier échelon des gangs, armé d'un cutter et
+	d'une grande gueule.  Elle frappe en groupe et fuit seule.
+		[ Rapport de patrouille, NCPD ]
+
+god
+goddess
+	Dieux : à Night City, chacun a le sien, et chacun prétend qu'il
+	répond.  Les technoprêtres disent qu'ils écoutent.
+		[ Guide des cultes de Night City ]
+
+gold
+gold piece
+	Eddie : l'eurodollar, la seule chose en laquelle Night City
+	croit encore.  Il circule en puces de crédit, en jetons, en
+	virements, et parfois en sacs qu'on trouve sous des cadavres.
+		[ Petit lexique de la rue ]
+
+gold golem
+	Drone doré : un robot de luxe plaqué or, commandé par un
+	milliardaire pour garder sa collection.  Il garde maintenant la
+	collection de quelqu'un d'autre.
+		[ Petites annonces, rubrique « Objets perdus » ]
+
+~flesh golem
+~gold golem
+~straw golem
+~wood golem
+~clay golem
+*golem
+	Drones : de papier, de câbles, de cuir, de fer, de verre...  Ce sont
+	des machines sans esprit, qui exécutent un ordre jusqu'à la casse.
+	Les drones de combat de Militech ne connaissent pas la casse.
+		[ Brochure de démonstration, salon de la robotique ]
+
+grave
+	Tombe : on y enterre les morts et ce qu'ils portaient.  Les
+	pilleurs creusent la nuit.
+		[ Rapport du cimetière municipal ]
+
+grayswandir
+	Grayswandir : sabre d'argent qui voit à travers les illusions.
+	Personne ne sait d'où il vient.
+		[ Fil de discussion « Lames de légende » ]
+
+*grease
+	Bombe de lubrifiant : rend glissant tout ce qu'on vaporise.  Une
+	armure graissée glisse entre les doigts d'un adversaire ; un
+	sol graissé, sous les pieds de tout le monde.
+		[ Fiche technique, gamme atelier ]
+
+gremlin
+	Gremlin : petite créature qui se multiplie dans l'eau et vole les
+	pouvoirs de ceux qu'elle mord la nuit.
+		[ Rapport de MaxTac ]
+
+grid bug
+	Bug réseau : petit programme défectueux qui ne sait se déplacer
+	qu'en ligne droite.  Inoffensif, sauf pour l'orgueil du codeur qui
+	l'a laissé passer.
+		[ Commentaire dans un code source anonyme ]
+
+gunyoki
+	Gunyoki : ration du clan Taro, compacte et nourrissante.
+		[ Inventaire du Siège du clan Taro ]
+
+hachi
+	Hachi : nom traditionnel des chiens-robots des ronins urbains.
+		[ Brochure du Siège du clan Taro ]
+
+hallucinat*
+potion of hallucination
+	Hallucinations : quand les stims ou les cyberpsychoses brouillent
+	vos optiques, le monde devient étrange et les monstres changent de
+	visage.
+		[ Brochure de prévention, Trauma Team ]
+
+*harp
+	Harpe : instrument ancien, que les collectionneurs de Westbrook
+	s'arrachent.  La harpe hypnotique joue une suite d'accords qui
+	apaise les bêtes et rend les gardes du corps soudain très
+	cordiaux.
+		[ Catalogue d'une salle des ventes de Westbrook ]
+
+hawaiian*shirt
+	Chemise hawaïenne : uniforme officiel des Influenceurs.  Les
+	vendeurs la repèrent de loin et augmentent leurs prix.
+		[ Guide du touriste à Night City ]
+
+healer
+* healer
+attendant
+doctor
+physician
+	Medtech : soignant de rue, une mallette de stims dans une main et
+	un scalpel laser dans l'autre.  Il opère dans les arrière-salles,
+	encaisse en liquide et ne pose pas de questions.  Trauma Team le
+	méprise ; ses patients l'adorent.
+		[ Portrait d'un charcudoc de Watson ]
+
+heart of ahriman
+	Le Cœur d'Ahriman : pierre de puissance que Thoth Amon a volée aux
+	nomades.  Elle protège son porteur et attire la chance.
+		[ Récit d'un ancien du Squat de la tribu Duali ]
+
+hell hound*
+	Chiens de l'enfer : chiens-robots équipés de lance-flammes, qui
+	gardent les couches du Réseau profond.
+		[ Rapport confidentiel, Netwatch ]
+
+~helm of *
+~crystal helmet
+helm*
+* helmet
+	Casques : ils protègent la tête et, parfois, l'esprit.
+		[ Fiche d'un armurier de Heywood ]
+
+helm of telepathy
+	Casque télépathique : un réseau de capteurs qui capte l'activité
+	nerveuse des êtres proches.  Les yeux fermés, on sent même les
+	monstres à travers les murs.
+		[ Brochure d'un laboratoire de Biotechnica ]
+
+helm of opposite alignment
+	Casque de reprogrammation : il réécrit les convictions de celui
+	qui le porte, et refuse ensuite qu'on l'enlève.  Plusieurs
+	corporations l'ont testé sur leurs employés ; elles ont gardé
+	les résultats.
+		[ Témoignage anonyme, forum des lanceurs d'alerte ]
+
+helm of caution
+	Casque de prudence : il avertit de la présence de monstres, s'il
+	n'est pas lui-même un piège.
+		[ Fiche d'un armurier de Heywood ]
+
+# note: this quotation had "high of steel" but we're going to cheat--it is
+# now deliberately mistranslated as "high of crystal" to match nethack 5.0's
+# change to helm of brilliance and become more useful to players.
+# PR #1109 wanted to change it to be for all helms but being covered with
+# gems and gold is not appropriate for ordinary helmets (plus it states that
+# it is unique, so is somewhat inappropriate for helm of brilliance too)
+helm of brilliance
+crystal helmet
+	Casque d'amplification neuronale : il améliore l'intelligence et
+	la sagesse de qui le porte, et laisse passer plus facilement les
+	programmes vers le cortex.  Les netrunners le portent pour coder
+	plus vite.
+		[ Catalogue de cyberware, gamme haut de gamme ]
+
+hermes
+	Hermès : dieu des voyageurs et des voleurs, patron des medtechs
+	neutres.
+		[ Guide des cultes de Night City ]
+
+hezrou
+	Hezrou : entité du Réseau profond à l'odeur insupportable.
+		[ Rapport confidentiel, Netwatch ]
+
+hippocrates
+	Doc Hippocrate : fondateur de la Clinique d'Épidaure, qui soigne
+	encore à quatre-vingts ans.  Il a juré de ne pas nuire, et il
+	s'y tient.
+		[ Brochure de la Clinique d'Épidaure ]
+
+hobbit
+	Hobbit : petit habitant des friches, discret et gourmand, qui
+	porte parfois un gilet en nanofibre trouvé on ne sait où.
+		[ Conseil d'un nomade ]
+
+hobgoblin
+	Gros dur : petite frappe qui a pris du muscle et du chrome.  Il
+	garde les portes des clubs, rackette les commerçants et règle les
+	disputes à coups de poing.
+		[ Rapport de patrouille, NCPD ]
+
+holy water
+	Eau bénite : eau consacrée par un technoprêtre.  Elle bénit les
+	objets ; l'eau maudite les maudit.
+		[ Guide des cultes de Night City ]
+
+hom*nculus
+	Homoncule : petit être de labo qui endort ce qu'il mord.
+		[ Rapport du service animalier ]
+
+# also gets 'pruning hook' aka guisarme
+*hook
+	Lance-grappin : un câble de kevlar et un crochet à propulsion
+	qui accroche presque tout, y compris ce qu'on ne voulait pas
+	attraper.  Indispensable pour grimper, voler, ou tirer un ennemi
+	vers soi.
+		[ Notice pour Voleurs de données débutants ]
+
+~unicorn horn
+*horn
+	Corne : de brume, de givre ou de feu.  Le canon cryogénique
+	congèle tout ce qui passe devant lui ; le lance-flammes fait
+	l'inverse.  Ne les confondez pas avant de viser votre voisin.
+		[ Fiche de tir, armurerie de Santo Domingo ]
+
+horn of plenty
+cornucopia
+	Corne d'abondance : distributeur portatif qui crache nourriture
+	et stims jusqu'à épuisement de sa charge.  Les nomades la
+	partagent au coin du feu.
+		[ Récit d'un convoi des Badlands ]
+
+horned devil
+barbed devil
+	Diable cornu : entité du Réseau profond armée de pointes de code,
+	qui frappe à la queue comme au poing.
+		[ Rapport confidentiel, Netwatch ]
+
+~horsem*
+*horse
+	Motos-chevaux et motos-destriers : montures mécaniques à quatre
+	pattes, conçues pour les terrains où les roues ne passent pas.
+	Elles ruent, elles hennissent par haut-parleur, et elles coûtent
+	plus cher qu'une voiture.
+		[ Catalogue d'un concessionnaire des Badlands ]
+
+*horsem*
+rider*
+death
+famine
+pestilence
+war
+hunger
+	Les Cavaliers : Famine, Pestilence et Mort, trois entités qui
+	gardent le Sanctuaire au bout du Plan astral.  On ne les tue pas
+	vraiment ; on les retarde.
+		[ Légende du Réseau profond ]
+
+huan*ti
+	Huan Ti : l'empereur jaune, honoré par les moines augmentés
+	chaotiques.
+		[ Guide des cultes de Night City ]
+
+# citation used to be [ after the Encyclopedia of Gods... ] -- not sure what
+# that was intended to mean
+hu*h*eto*l
+minion of huhetotl
+	Huhetotl : dieu du feu et des ténèbres, maître du Serviteur qui a
+	volé le Scanner de Détection.
+		[ Rapport de fouille, Campus d'archéotechnique ]
+
+humanoid
+	Humanoïdes : tout ce qui marche sur deux jambes et porte des mains,
+	de la petite frappe au réplicant.
+		[ Recensement municipal, annexe ]
+
+# takes "human or elf or you" when specifying '@' as a dwarf, gnome, or orc
+human
+chieftain
+guard
+ninja
+nurse
+ronin
+student
+warrior
+*watch*
+human or elf*
+	Humains : vigiles, infirmières-androïdes, stagiaires, ninjas,
+	gardiens et guerriers de toute sorte.  Night City en compte des
+	millions ; la plupart travaillent pour quelqu'un qui ne les connaît
+	pas.
+		[ Recensement municipal, introduction ]
+
+hunter
+	Pisteur : chasseur de primes au service d'un Traqueur, capable de
+	suivre une trace dans la poussière des Badlands comme dans les
+	logs d'un serveur.
+		[ Annonce d'une agence de chasseurs de primes ]
+
+# added in PR #1108 by NullCGT for ice box object but has been changed to
+# ice terrain
+# note: this might need to be reformatted; it's much wider than other entries
+# but should be able to fit within a normal-width screen once nethack strips
+# off the leading <tab>.
+~ice box
+ice
+# thawing ice: "solid ice", "thin ice", &c
+* ice
+# hallucinating: "frozen <hallucination liquid>"
+frozen *
+	Glace : à Night City, elle se forme surtout dans les congélateurs
+	et sur les lames cryogéniques.  On y glisse, on y patine, on y
+	conserve les cadavres.
+		[ Conseil d'un charcudoc ]
+
+# part of PR #1109 by entrez
+ice box
+	Frigo portable : garde les cadavres frais, les rations froides et
+	les preuves au secret.  Très demandé par les charcudocs de
+	Watson, qui n'en disent pas plus.
+		[ Annonce d'occasion, quartier de Little China ]
+
+ice devil
+	Diable de glace : entité du Réseau profond qui gèle les données et
+	les corps qu'elle touche.
+		[ Rapport confidentiel, Netwatch ]
+
+idefix
+	Idéfix : petit chien-robot célèbre, qui aboie quand on abat un
+	arbre.  Il n'y a plus beaucoup d'arbres à Night City.
+		[ Forum des amis des chiens-robots ]
+
+# takes "imp or minor demon" when specifying 'i'
+imp
+imp or minor demon
+	Virus : petit programme malveillant qui a fini par se donner un
+	corps.  Il ricane, il pique, il se régénère, et il revient toujours
+	au pire moment.
+		[ Bulletin de sécurité, Netwatch ]
+
+# "amorous demon" is a placeholder until something better comes along
+incubus
+succubus
+amorous demon
+	Incube et succube : IA de séduction devenues incontrôlables, qui
+	vous charment et vous vident de votre énergie.
+		[ Rapport de MaxTac ]
+
+*insect
+*insects
+	Insectes : bestioles de labo et vermine des égouts.  Night City en
+	produit plus qu'elle n'en tue.
+		[ Rapport du service d'hygiène ]
+
+*iron ball
+*iron chain
+	Boulet : sphère de fer enchaînée à la cheville des détenus.  On
+	peut la traîner, la porter ou la lancer.
+		[ Règlement du centre pénitentiaire ]
+
+iron bars
+	Barreaux : grilles de fer qui ferment les cellules, les égouts et
+	les vitrines.  On passe à travers si on est assez mince.
+		[ Conseil d'un voleur ]
+
+ishtar
+	Ishtar : déesse de l'amour et de la guerre, honorée par les
+	zonards neutres.
+		[ Guide des cultes de Night City ]
+
+issek
+	Issek : dieu loyal des Fixers, qui protège les contrats honnêtes.
+	Il est rarement sollicité.
+		[ Guide des cultes de Night City ]
+
+izchak
+	Izchak : vendeur de luminaires des Bas-fonds, connu de toute la
+	ville pour ses prix honnêtes et ses lampes torches increvables.
+		[ Guide des bonnes adresses des Bas-fonds ]
+
+jabberwock
+vorpal*
+	Jabberwock : créature de cauchemar aux yeux de flamme, échappée
+	d'un vieux poème et d'un labo de Biotechnica.  Seule une lame
+	vorpale en vient à bout.
+		[ Rapport de MaxTac, annexe « légendes » ]
+
+jacinth*
+	Hyacinthe : pierre orangée, rare et chère.
+		[ Conseil d'un receleur de Kabuki ]
+
+jackal
+	Chien errant : bâtard maigre qui chasse en meute dans les ruelles.
+	Seul, il a peur ; à six, il n'a plus peur de rien.
+		[ Conseil aux nouveaux arrivants, guide de Night City ]
+
+*jack*boot*
+	Bottes de motard : cuir épais et coquilles d'acier, la tenue de
+	base des gangs de la 6th Street.
+		[ Catalogue d'une boutique de Heywood ]
+
+jade*
+	Jade : pierre verte que le clan Taro offre à ses alliés.
+		[ Brochure du Siège du clan Taro ]
+
+jaguar
+	Jaguar : félin des ménageries privées, relâché dans les parcs.
+		[ Rapport du service animalier ]
+
+jellyfish
+	Méduse de mer : elle flotte dans les canaux pollués et brûle ce
+	qu'elle touche.
+		[ Avertissement sur un quai ]
+
+juiblex
+jubilex
+	Juiblex : seigneur des boues du Réseau profond, une masse de code
+	corrompu qui dissout tout.
+		[ Rapport confidentiel, Netwatch ]
+
+# historically (according to wikipedia...), C-ration was heavier but
+# provided more nutrition, and required some form of tin opener;
+# in nethack they weigh the same and K-ration provides more nutrition?
+k?ration
+c?ration
+	Rations K et C : rations militaires de Militech, compactes et
+	sans goût.
+		[ Emballage d'une ration Militech ]
+
+kabuto
+	Kabuto : casque des ronins urbains, en fibre de carbone laquée.
+		[ Inventaire du Siège du clan Taro ]
+
+katana
+	Monokatana : lame à fil monomoléculaire, capable de trancher une
+	portière de voiture.  Les ronins urbains la portent à la ceinture
+	et la sortent rarement deux fois.
+		[ Proverbe du clan Taro ]
+
+kelp*
+*frond
+	Algues : récoltées dans la baie, elles nourrissent les pauvres et
+	les cuves de culture.
+		[ Étal d'un marché de Kabuki ]
+
+ki-rin
+	Ki-rin : IA bienveillante à forme de licorne dorée, au service
+	des dieux loyaux.
+		[ Rumeur du Réseau ]
+
+king arthur
+*arthur
+	Le PDG Arthur : président du conseil d'administration de Camelot,
+	héritier d'une lignée de dirigeants qui ne cèdent jamais leur
+	siège.  Il parle de lui à la première personne du pluriel.
+		[ Plaquette de la Tour Camelot ]
+
+knife
+stiletto
+	Cutter et cran d'arrêt : des lames de poche qui valent quelques
+	eddies et tuent autant qu'une arme chère.  Le NCPD les ramasse
+	par caisses chaque nuit.
+		[ Rapport de saisie, NCPD ]
+
+knight
+* knight
+	Lawman : flic, shérif ou agent d'une corpo de sécurité, il fait
+	appliquer la loi, ou du moins celle de son employeur.  Il ne tire
+	pas dans le dos, par principe ; ses collègues, si.
+		[ Code de conduite du NCPD, article premier ]
+
+~kobold ??m*
+*kobold*
+	Voyous : jeunes des rues, petits et teigneux, qui traînent en bande
+	autour des distributeurs.  Leurs chefs et cheffes portent une veste
+	plus chère et le même regard.
+		[ Rapport de patrouille, NCPD ]
+
+*kop*
+rubber hose
+	Flics du NCPD : sous-payés, mal équipés, toujours en retard, et
+	pourtant toujours là quand on ne les attend pas.  Leurs matraques
+	font mal, leurs procès-verbaux aussi.
+		[ Éditorial d'un journal pirate de Watson ]
+
+kos
+	Kos : dieu chaotique des Fixers, qui ne respecte aucune règle.
+		[ Guide des cultes de Night City ]
+
+koto
+	Koto : instrument à cordes du clan Taro, joué dans les salles de
+	conseil pour calmer les négociations.
+		[ Brochure du Siège du clan Taro ]
+
+kraken
+	Kraken : bête des profondeurs de la baie, qui noie les bateaux et
+	les plongeurs.
+		[ Avertissement sur un quai ]
+
+the lady
+lady
+lady luck
+offler
+	La Dame : déesse neutre des Influenceurs, maîtresse de la
+	chance.  Elle déteste qu'on prononce son nom.
+		[ Guide des cultes de Night City ]
+
+*lamp
+	Lampe : à huile, électrique ou connectée.  La lampe connectée
+	contiendrait une IA bloquée dans son firmware, prête à exaucer un
+	souhait si on la frotte assez fort.  Le service client de la
+	marque ne répond plus.
+		[ Forum « Objets bizarres », section Night City ]
+
+lance
+	Lance de joute : arme de cavalerie, que les Lawmen manient du haut
+	de leur moto-destrier.
+		[ Manuel des Lawmen de Camelot ]
+
+land mine
+	Mine : explosif enterré dans les friches, oublié depuis une guerre
+	de gangs.  On la désamorce, ou on saute.
+		[ Avertissement des nomades ]
+
+*lantern
+	Lampe torche : batterie de longue durée, coque en laiton
+	reconditionné.  Ne prend pas l'eau, ne prend pas feu, ne prend
+	pas parti.
+		[ Étiquette d'un vendeur des Bas-fonds ]
+
+# citation is a descriptive passage from the original text adventure game
+lava
+* lava
+	Lave : métal en fusion qui coule dans les fonderies et les couches
+	du Réseau profond.  N'y marchez pas.
+		[ Avertissement de sécurité, fonderie ]
+
+leash
+	Laisse : pour promener son chien-robot sans le perdre dans la
+	foule.
+		[ Manuel du maître-chien ]
+
+lembas*
+	Gaufrette énergétique : légère, sucrée, nourrissante.  Les
+	réplicants la digèrent mieux que tout le monde ; les autres
+	s'étonnent qu'une si petite chose tienne si longtemps au ventre.
+		[ Publicité d'une boulangerie industrielle de City Center ]
+
+lemure
+larvae
+	Lémure : entité informe du Réseau profond, à peine consciente,
+	qui rampe en masse.
+		[ Rapport confidentiel, Netwatch ]
+
+leocrotta
+leu*otta
+	Leocrotta : bête de labo rapide et vicieuse, qui imite la voix
+	humaine pour attirer ses proies.
+		[ Rapport de MaxTac ]
+
+leprechaun
+	Racketteur : petit homme rapide qui vous soulage de vos eddies
+	avant que vous l'ayez vu, puis disparaît par la première fenêtre.
+	On ne le rattrape pas : on le paie, ou on le perd.
+		[ Plainte déposée au NCPD, classée sans suite ]
+
+*lich
+	IA corrompues : des intelligences artificielles qui ont survécu à
+	leur propre effacement et ont décidé de ne plus mourir.  Les IA
+	démentes, maîtresses et suprêmes commandent des légions de
+	programmes morts-vivants dans le Réseau profond.
+		[ Rapport confidentiel, Netwatch ]
+
+lichen
+	Lichen : moisissure qui colle à ce qu'elle touche.  Elle se mange,
+	et ne pourrit jamais.
+		[ Conseil d'un zonard ]
+
+# takes "light" when specifying 'y'
+~* of light
+* light
+light
+	Hologrammes : aveuglants ou psychédéliques, ils explosent en une
+	gerbe de lumière qui laisse leurs victimes aveugles ou hallucinées
+	pendant des heures.
+		[ Avertissement à l'entrée d'une boîte de nuit de Pacifica ]
+
+gecko
+iguana
+lizard
+	Gecko et lézard : petits reptiles des murs.  Un cadavre de lézard
+	ne pourrit jamais et soigne la pétrification.
+		[ Conseil d'un medtech ]
+
+loki
+	Loki : dieu chaotique des Solos, maître des ruses et des trahisons.
+		[ Guide des cultes de Night City ]
+
+*longbow of diana
+	L'Arc à poulies de Diane imprime ses propres flèches dans sa
+	crosse, tant que la Traqueuse qui le porte reste fidèle à sa
+	cause.  Les chasseurs des Badlands jurent qu'il ne manque jamais
+	une cible, même dans la poussière.
+		[ Témoignage recueilli au Poste avancé d'Orion ]
+
+# long worm -- see "worm"
+looking glass
+mirror
+	Miroir : on s'y regarde, on y renvoie les regards dangereux.  Les
+	vampires n'y apparaissent pas ; les caméras non plus.
+		[ Conseil d'un Fixer ]
+
+lord carnarvon
+	Le Doyen Carnarvon : directeur du Campus d'archéotechnique, qui a
+	consacré sa vie à déterrer les machines d'avant le Krach.
+		[ Plaquette du Campus d'archéotechnique ]
+
+lord sato
+	L'Oyabun Sato : chef du clan Taro, homme d'honneur dans une ville
+	qui n'en a plus.
+		[ Brochure du Siège du clan Taro ]
+
+lord surt*
+	Surt : géant de feu retranché dans la Fonderie de Surt, qui veut
+	déclencher le Ragnarök avec le Noyau du Destin.
+		[ Paroles de la Norne ]
+
+# if a quote for good luck gets added, make this one exclusively bad luck
+luck
+bad luck
+	Chance : à Night City, elle se mesure, se perd et se rachète.
+	Les licornes et les pierres de chance l'augmentent ; les miroirs
+	cassés la ruinent.
+		[ Proverbe de la rue ]
+
+#		[no relation... both cover and title page list this
+#		 book's title in all lower case; however, its sequel,
+#		 "the toyminator", refers to it using conventional
+#		 capitalization in a couple of early footnotes]
+lug*
+	Lugh : dieu loyal des Lawmen, maître de tous les métiers.
+		[ Guide des cultes de Night City ]
+
+lurker*
+	Rôdeur des plafonds : prédateur qui se colle aux plafonds et tombe
+	sur ses proies.
+		[ Rapport de MaxTac ]
+
+lycanthrope
+were*
+human were*
+*were
+	Cyberpsychose : quand le chrome prend le dessus sur la chair, le
+	porteur perd le contrôle et devient une bête.  Les cyberpsychos des
+	égouts, des ruelles ou alphas transmettent leur folie en mordant.
+	MaxTac s'en occupe ; ou une prière, si l'on a encore un dieu.
+		[ Brochure de prévention, Trauma Team ]
+
+lynx
+	Lynx : félin des friches, aux oreilles pointues.
+		[ Rapport du service animalier ]
+
+~*sceptre of might
+mace
+sceptre
+	Masse et sceptre : armes contondantes, que les technoprêtres
+	préfèrent aux lames.
+		[ Guide des cultes de Night City ]
+
+magic marker
+	Graveur de puces : il écrit une puce vierge à partir de ce que
+	vous savez déjà.  Plus vous connaissez le programme, moins il
+	consomme d'encre.
+		[ Notice du graveur, troisième page ]
+
+magic mirror of merlin
+	Le Miroir diagnostic de Merlin : appareil de l'IA de sécurité de
+	Camelot, qui renvoie les attaques et accélère la récupération de
+	celui qui le porte.
+		[ Plaquette de la Tour Camelot ]
+
+# we'll leave out the part about it being a crystal ball...
+#	  For-thy it round and hollow shaped was,
+#	Like the world itself, and seemed a world of glass.
+		[ The Faerie Queene, d'Edmund Spenser ]
+magicbane
+	Fléau-des-Hackers : un athamé couvert de circuits qui coupe les
+	connexions autant que la chair.  Les netrunners le gardent sous
+	la main pour les nuits où le Réseau répond.
+		[ Archives de Néferet la Verte ]
+
+mail d*emon
+	Démon de messagerie : un programme de livraison qui a pris forme
+	pour vous remettre votre courrier en main propre.  Ne tirez pas
+	dessus : il a peut-être une bonne nouvelle.
+		[ Mention légale d'un fournisseur de messagerie ]
+
+ma*annan*
+	Manannan Mac Lir : dieu de la mer, honoré par les Lawmen
+	chaotiques.
+		[ Guide des cultes de Night City ]
+
+manes
+	Mânes : petites entités du Réseau profond, nombreuses et voraces.
+		[ Rapport confidentiel, Netwatch ]
+
+marduk
+	Marduk : le Créateur, dont Moloch a volé l'Amulette au
+	commencement des temps.
+		[ Légende du Réseau profond ]
+
+marilith
+	Marilith : entité du Réseau profond à six bras, chacun armé.
+		[ Rapport confidentiel, Netwatch ]
+
+mars
+	Mars : dieu de la guerre, honoré par les Traqueurs chaotiques.
+		[ Guide des cultes de Night City ]
+
+martial arts
+unarmed combat
+bare*handed combat
+	Arts martiaux : la discipline des moines augmentés et des ronins
+	urbains, qui frappent plus fort à mains nues qu'avec une arme.
+		[ Brochure du Dojo de Chan-Sune ]
+
+master assassin
+	Le Maître Assassin : chef de la Guilde des Assassins, qui garde le
+	Passe-partout du Larcin dans son QG.
+		[ Dossier du QG de la Guilde des Voleurs ]
+
+master key of thievery
+	Le Passe-partout du Larcin : il ouvre toutes les serrures et tous
+	les pare-feu de Night City, et désamorce les pièges.
+		[ Dossier du QG de la Guilde des Voleurs ]
+
+master of thieves
+	Le Parrain des Voleurs : chef de la Guilde des Voleurs, qui prend
+	sa part sur chaque vol de la ville.
+		[ Rapport du NCPD, brigade financière ]
+
+mastodon
+	Mastodonte : éléphant laineux recréé par un labo, qui charge tout
+	ce qui bouge dans les friches.
+		[ Reportage de N54 News ]
+
+*mattock
+	Marteau-piqueur : la même chose qu'une perceuse, en plus lourd,
+	plus bruyant et plus efficace.  Les foreurs s'en servent aussi
+	pour régler leurs différends.
+		[ Règlement intérieur d'une mine des Bas-fonds, article 4 ]
+
+meat*
+huge chunk of meat
+	Viande : vraie viande, rare et chère, ou bloc de protéines de
+	synthèse.  Les chiens-robots ne font pas la différence.
+		[ Étal d'un marché de Kabuki ]
+
+# nethack's Medusa doesn't match the myth very closely, particularly in
+# how reflection is involved, but that's par for the course
+#
+# this used to begin "Medusa, one of the three Gorgons or Graeae" as
+# if Graeae and Gorgons where the same thing, but Bulfinch's Mythology
+# indicates that they are quite different; since the first paragraph is
+# a made-up introduction to an excerpt from that work, the contradictory
+# mention of Graeae has been removed
+medusa
+perseus
+shield of reflection
+	Méduse : la Gorgone, retranchée sur son île au milieu des eaux.
+	Son regard pétrifie ; un miroir ou un bouclier réfléchissant le
+	lui renvoie.
+		[ Légende du Réseau profond ]
+
+melon
+	Melon : fruit des serres des toits, rare et sucré.
+		[ Étal d'un marché de Kabuki ]
+
+mercury
+	Mercure : dieu des messagers, honoré par les Traqueurs loyaux.
+		[ Guide des cultes de Night City ]
+
+*mimic
+	Leurres : machines de piège qui prennent l'apparence d'un coffre,
+	d'une porte ou d'un tas d'eddies.  Quand on les touche, on reste
+	collé.
+		[ Avertissement d'un récupérateur ]
+
+*mind flayer
+	Pirate neuronal : il se branche sur votre cortex par des câbles
+	tentaculaires et aspire vos souvenirs et votre intelligence.  On
+	s'en remet rarement entier.
+		[ Rapport médical, clinique d'Épidaure ]
+
+mine*
+gnomish mines
+	Les Bas-fonds : sous-sols et mines sous Night City, où vivent les
+	squatteurs et les foreurs.  On y trouve une ville, et tout en
+	bas, des trésors.
+		[ Guide de survie, chapitre « Descendre » ]
+
+minotaur
+	Minotaure : bête de labo à tête de taureau, qui garde les
+	labyrinthes du Réseau profond.
+		[ Rapport de MaxTac ]
+
+mit*ra*
+	Mitra : dieu loyal des nomades, garant des serments.
+		[ Guide des cultes de Night City ]
+
+*mithril*
+	Gilet en nanofibre : tissage de carbone plus léger que la soie et
+	plus résistant que l'acier.  Les foreurs et les réplicants s'en
+	transmettent les rares exemplaires comme un héritage.
+		[ Note d'un récupérateur ]
+
+*mitre of holiness
+	La Mitre de Sainteté : coiffe sacrée des technoprêtres, qui
+	protège du feu et régénère l'énergie de qui la porte.
+		[ Guide des cultes de Night City ]
+
+mjollnir
+	Marteau Mjöllnir : bobines électromagnétiques dans la tête,
+	retour automatique par aimant dans le gant de la propriétaire.
+	Militech en a fabriqué douze ; onze ont explosé pendant les
+	essais.  Le douzième est revenu dans la main d'une Solo,
+	et n'est jamais reparti au service après-vente.
+		[ Rapport d'incident interne, Militech ]
+
+mog
+	Mog : dieu neutre des Fixers, patron des escrocs.
+		[ Guide des cultes de Night City ]
+
+~slime mold
+*mold
+	Moisissures : elles poussent sur les murs humides des Bas-fonds,
+	et certaines se mangent.  Lesquelles, c'est toute la question.
+		[ Conseil d'un zonard ]
+
+mol?ch
+	Moloch : le dieu sans fidèles, qui a volé l'Amulette à Marduk et
+	règne sur le Réseau profond.  Ses technoprêtres gardent la Vallée
+	des Morts.
+		[ Légende du Réseau profond ]
+
+monk
+* monk
+grand master
+master kaen
+	Moine augmenté : il a fondu ses arts martiaux avec ses implants
+	jusqu'à ne plus savoir où finit l'un et où commence l'autre.  Il
+	combat à mains nues, plus vite qu'une balle, et refuse toute
+	arme.
+		[ Brochure du Dojo de Chan-Sune ]
+
+monkey
+	Singe : petit voleur agile, échappé d'un zoo, qui chipe ce qu'on
+	porte et file dans les gouttières.
+		[ Plainte déposée au NCPD ]
+
+morning star
+	Étoile du matin : boule à pointes au bout d'un manche.  Les gangs
+	de Watson la préfèrent à la batte.
+		[ Saisie d'armes, NCPD ]
+
+mumak*
+	Mûmak : pachyderme géant de labo, conçu pour une parade
+	d'entreprise.  Il a écrasé la parade.
+		[ Reportage de N54 News ]
+
+*mummy
+	Momifiés : des cyborgs, des squatteurs ou des foreurs morts depuis
+	longtemps, dont les implants continuent de faire marcher le corps.
+	Ils grincent, ils sentent la poussière, et ils n'ont pas fini leur
+	service.
+		[ Rapport du coroner, Night City ]
+
+mummy wrapping
+	Bandelettes : bandes de tissu des momifiés.  Portées, elles rendent
+	visible ce qui ne l'était plus.
+		[ Rapport du coroner, Night City ]
+
+*naga*
+*naja*
+	Nagas : serpents géants à tête humaine, sortis d'un labo de
+	Biotechnica, qui crachent feu, acide ou poison selon la couleur.
+		[ Rapport de MaxTac ]
+
+naginata
+	Naginata : arme d'hast du clan Taro, lame courbe au bout d'un long
+	manche.
+		[ Inventaire du Siège du clan Taro ]
+
+nalfeshnee
+	Nalfeshnee : entité du Réseau profond qui juge les âmes numérisées
+	et lance des programmes contre elles.
+		[ Rapport confidentiel, Netwatch ]
+
+nalzok
+	Nalzok : le plus fidèle serviteur de Moloch, qui a corrompu
+	l'autel-serveur du Grand Temple du Code.
+		[ Archives du Grand Temple du Code ]
+
+neanderthal*
+	Nomade des friches : survivant des Badlands, sans implant ni
+	papier, qui ne parle qu'à son clan.  Ses coups sont simples et
+	efficaces.
+		[ Reportage « Les oubliés des Badlands » ]
+
+neferet
+neferet the green
+	Néferet la Verte : la mentore des netrunners, retranchée dans son
+	data center isolé, qui a perdu l'Œil de l'Aethiopica au profit du
+	Ténébreux.
+		[ Archives du data center isolé ]
+
+newt
+	Rat de labo : petit cobaye échappé de Biotechnica.  Il mord, il fuit,
+	et il sert parfois de repas aux plus affamés.
+		[ Fiche d'inventaire, animalerie d'un laboratoire ]
+
+ninja-to
+	Ninja-tō : lame droite et courte des ninjas, facile à dégainer
+	dans un couloir.
+		[ Inventaire du Siège du clan Taro ]
+
+*norn
+	La Norne : intelligence de calcul qui veille au Relais du Destin
+	et calcule l'avenir de ceux qui la consultent.
+		[ Paroles d'une Solo ]
+
+nunchaku
+	Nunchaku : deux bâtons reliés par une chaîne, l'arme favorite des
+	apprentis ninjas qui ont trop regardé de films.
+		[ Observation d'un sensei ]
+
+*nymph
+naiad
+	Voleuses des parcs, des quais et des toits : charmantes, rapides,
+	et parties avant que vous ne remarquiez que votre trench a disparu.
+	Elles ne volent pas pour l'argent ; elles volent pour le plaisir.
+		[ Plainte déposée au NCPD, classée sans suite ]
+
+obsidian*
+	Obsidienne : verre volcanique noir, dont la Tour Obsidienne tire
+	son nom.
+		[ Archives du data center isolé ]
+
+odin
+	Odin : dieu neutre des Solos, borgne et sage.
+		[ Guide des cultes de Night City ]
+
+ogre*
+	Ogres : grands humains augmentés à la force de bulldozer, qui
+	servent de gros bras aux gangs.  Les rois des ogres règnent sur
+	des quartiers entiers.
+		[ Rapport de patrouille, NCPD ]
+
+oilskin cloak
+	Imperméable : polymère enduit, contre la pluie acide et les
+	tentacules gluants.  Ce qui essaie de l'agripper glisse dessus.
+		[ Réclame d'un magasin de Kabuki ]
+
+oilskin sack
+	Sac étanche : polymère thermosoudé, garanti contre la pluie
+	acide, l'eau des égouts et les boissons renversées.  Ce qui y
+	entre en sort sec.
+		[ Réclame d'un magasin de randonnée urbaine ]
+
+olog-hai
+	Olog-hai : troll modifié qui supporte la lumière du jour.
+		[ Rapport de MaxTac ]
+
+oracle
+delphi
+p*thia
+	La Courtière : elle sait tout, ou presque, et le vend à prix
+	d'or.  Ses consultations mineures coûtent un repas ; les majeures,
+	un mois de salaire.  Personne ne sait qui la renseigne.
+		[ Conseil d'un Fixer de Westbrook ]
+
+orange
+pear
+	Orange : un fruit vitaminé, presque un médicament à Night City.
+		[ Étal d'un marché de Kabuki ]
+
+*orb of detection
+	Le Scanner de Détection voit à travers les murs, les coffres et
+	les mensonges.  Les récupérateurs du Campus d'archéotechnique
+	l'ont déterré sous un parking ; personne ne sait qui l'a
+	construit, ni pourquoi il pulse encore.
+		[ Rapport de fouille, Campus d'archéotechnique ]
+
+*orb of fate
+	Le Noyau du Destin calcule toutes les suites possibles d'un
+	choix, et les montre à qui le tient.  La Norne du Relais du
+	Destin dit qu'aucun mortel ne devrait s'en servir plus d'une
+	fois ; elle l'a utilisé pour le dire.
+		[ Paroles de la Norne ]
+
+goblin king
+orcrist
+	Roi des gobelins et Orcrist : la vieille épée des réplicants,
+	qui luit quand des corporatistes approchent.
+		[ Fil de discussion « Lames de légende » ]
+
+orcus
+	Orcus : prince des morts du Réseau profond, qui règne sur une
+	ville fantôme.
+		[ Rapport confidentiel, Netwatch ]
+
+~orc ??m*
+~orcish barbarian
+~orcish ranger
+~orcish rogue
+~orcish wizard
+orc*
+* orc
+uruk*hai
+	Corporatistes : employés de corpos envoyés sur le terrain en
+	groupes nombreux, avec des machettes et des primes de rendement.
+	Les gros bras et les membres de gang les accompagnent pour le sale
+	travail.  Ils obéissent à qui paie le mieux.
+		[ Rapport d'un syndicat clandestin ]
+
+orion
+sirius
+	Le Capitaine Orion : chef du Poste avancé d'Orion, dans le dernier
+	parc sauvage de Night City.  Il défend le parc contre les
+	centaures.
+		[ Rapport du Poste avancé d'Orion ]
+
+osaku
+	Osaku : outil de crochetage du clan Taro, pour les serrures que
+	l'honneur n'ouvre pas.
+		[ Inventaire du Siège du clan Taro ]
+
+owlbear
+	Ours-hibou : créature de labo qui serre ses proies à les étouffer.
+		[ Rapport de MaxTac ]
+
+page
+	Écuyer corpo : jeune recrue d'un service de sécurité, qui porte le
+	matériel de son supérieur et rêve de sa place.
+		[ Offre d'emploi, Tour Camelot ]
+
+*pall
+	Linceul : drap qui couvre les morts, et parfois les vivants qui ne
+	veulent pas être vus.
+		[ Rapport du cimetière municipal ]
+
+panther
+	Panthère : félin noir d'une ménagerie privée de Westbrook, qui a
+	sauté par la baie vitrée et chasse depuis sur les toits.  Ses yeux
+	sont plus brillants que les néons.
+		[ Rapport du service animalier ]
+
+*paper
+	Papier : support d'écriture d'avant les puces.  Les netrunners en
+	gardent pour les codes qu'ils ne veulent pas laisser sur le
+	Réseau.
+		[ Conseil de Néferet la Verte ]
+
+pelias
+	Papa Pélias : chef du clan nomade du Squat de la tribu Duali,
+	sage et méfiant, qui a vu Thoth Amon voler le Cœur d'Ahriman.
+		[ Récit d'un ancien du Squat de la tribu Duali ]
+
+pick*ax*
+broad pick
+	Perceuse : outil de chantier qui creuse le béton, la roche et les
+	murs des voisins.  Les Techies la portent à la ceinture, les
+	foreurs des Bas-fonds à l'épaule.
+		[ Inventaire d'un chantier de Watson ]
+
+*piercer
+	Perceur : créature qui se colle au plafond et tombe sur ceux qui
+	passent dessous.
+		[ Rapport de MaxTac ]
+
+piranha
+	Piranha : poisson carnivore des aquariums de luxe, relâché dans
+	les canaux.
+		[ Avertissement sur un quai ]
+
+pit
+spiked pit
+	Fosses : trous creusés dans les friches et les chantiers, parfois
+	garnis de pointes.  On en sort en grimpant.
+		[ Conseil d'un vigile ]
+
+pit fiend
+	Démon des fosses : entité du Réseau profond parmi les plus
+	puissantes, qui frappe et étouffe.
+		[ Rapport confidentiel, Netwatch ]
+
+platinum yendorian express card
+	La puce de crédit Yendorian Express Platine : le crédit illimité
+	des Influenceurs.  Elle protège du piratage et des
+	contrôleurs fiscaux.
+		[ Réclame de Yendorian Express ]
+
+# playing style, rather vague topic but these quotes are too apt to pass up
+player
+play* style
+user
+	Joueur : vous, derrière l'écran.  À Night City, on dit
+	« edgerunner ».
+		[ Petit lexique de la rue ]
+
+#			[ theme song from "Monk" ]
+poison
+poisoned
+potion of sickness
+*venom
+	Poison : venins, toxines, stims frelatés.  La résistance au poison
+	se gagne en mangeant les bonnes bestioles, ou en survivant aux
+	mauvaises.
+		[ Brochure de prévention, Trauma Team ]
+
+polearm
+* polearm
+partisan
+ranseur
+spetum
+glaive
+halberd
+bardiche
+angled poleaxe
+long poleaxe
+voulge
+pole cleaver
+fauchard
+pole sickle
+guisarme
+bill-guisarme
+lucern hammer
+bec de corbin
+	Armes d'hast : lames au bout de longs manches, pour frapper de loin
+	dans les couloirs étroits.
+		[ Manuel d'entraînement des Lawmen ]
+
+polymorph trap
+	Piège de métamorphose : une borne de reprogrammation génétique
+	qui change ce qui marche dessus en autre chose.
+		[ Rapport de MaxTac ]
+
+pony
+	Moto-poney : petite monture mécanique pour les enfants des riches
+	et les Lawmen pressés.  Elle hennit par haut-parleur.
+		[ Catalogue d'un concessionnaire de Westbrook ]
+
+*portal
+	Portail de données : passage entre deux niveaux, deux mondes, ou
+	deux Couches du Réseau.
+		[ Rumeur du Réseau ]
+
+trident
+poseido*n
+	Trident : fourche à trois pointes des pêcheurs de la baie.
+		[ Saisie d'armes, NCPD ]
+
+~*sleeping
+~*booze
+*potion*
+	Stim : petite ampoule à injection rapide, à usage unique.  Le
+	liquide dedans peut soigner, accélérer, rendre invisible ou vous
+	faire voir des licornes roses pendant une heure.  L'étiquette
+	est souvent effacée ; le prix, jamais.  Les meilleurs viennent
+	de Biotechnica, les pires d'un évier de Watson.
+		[ Guide du consommateur prudent, édition pirate ]
+
+pray*
+	Prière : on peut prier son dieu quand on est au plus mal.  Il
+	répond s'il n'est pas fâché et si l'on n'a pas prié trop
+	récemment.
+		[ Guide des cultes de Night City ]
+
+priest*
+* priest*
+cleric
+* cleric
+acolyte
+	Technoprêtres : ministres d'une foi qui a fusionné avec le code.
+	Ils gardent les temples, bénissent les implants et exécutent les
+	liturgies comme des programmes.  Mieux vaut ne pas les fâcher dans
+	leur sanctuaire.
+		[ Guide des cultes de Night City ]
+
+paddle cactus
+	Figuier de Barbarie : cactus des friches, dont le fruit se mange
+	une fois les épines enlevées.
+		[ Conseil d'un nomade ]
+
+prisoner
+	Détenu : prisonnier d'une corpo ou d'un gang, oublié au fond d'une
+	cellule.  Libérez-le et il vous suivra peut-être ; ou il vous
+	dénoncera pour une récompense.
+		[ Conseil d'un Fixer ]
+
+ptah
+	Ptah : dieu créateur, honoré par les netrunners loyaux.
+		[ Guide des cultes de Night City ]
+
+*purple worm
+	Ver pourpre : ver géant des Bas-fonds qui avale ses proies entières.
+		[ Rapport syndical, mines des Bas-fonds ]
+
+pyrolisk
+	Pyrolisk : oiseau de labo dont le regard met le feu.
+		[ Rapport de MaxTac ]
+
+python
+	Python : serpent géant qui étouffe ses proies.
+		[ Rapport du service animalier ]
+
+quadruped
+	Quadrupèdes : tout ce qui marche à quatre pattes, de chair ou de
+	métal.
+		[ Recensement municipal, annexe ]
+
+quantum mechanic
+	Mécanicien quantique : chercheur qui téléporte ses adversaires
+	d'un simple coup.  Il n'est jamais tout à fait là où on croit.
+		[ Rapport de MaxTac ]
+
+quasit
+	Ver informatique : programme qui se reproduit en vous mordant et
+	vous vole un peu de votre agilité à chaque fois.
+		[ Bulletin de sécurité, Netwatch ]
+
+*quest
+	Le Contrat : la mission que votre chef vous confie, quand vous
+	êtes prêt, pour reprendre l'artefact volé.
+		[ Petit lexique de la rue ]
+
+quetzalcoatl
+	Quetzalcoatl : le serpent à plumes, dieu loyal des Techies.
+		[ Guide des cultes de Night City ]
+
+quit*
+	Abandonner : à Night City, on ne quitte pas ; on disparaît.
+		[ Proverbe de la rue ]
+
+raijin
+raiden
+	Raijin : dieu du tonnerre, honoré par les ronins urbains neutres.
+		[ Guide des cultes de Night City ]
+
+ranger
+* ranger
+	Traqueur : tireur des Badlands, aussi à l'aise avec un arc à
+	poulies qu'avec un fusil.  Il suit sa proie pendant des jours et ne
+	la manque qu'une fois, la dernière.
+		[ Annonce d'une agence de chasseurs de primes ]
+
+rat
+* rat
+	Rats : d'égout ou mutants, ils pullulent sous Night City et mangent
+	tout, y compris les câbles.  Les mutants ont la taille d'un chien
+	et la patience d'un percepteur.
+		[ Rapport du service de dératisation ]
+
+raven
+	Drone corbeau : drone de surveillance noir, au vol silencieux, qui
+	crève les optiques de qui le regarde de trop près.
+		[ Fiche de reconnaissance, MaxTac ]
+
+~*invisibility
+ring
+* ring
+ring of *
+	Module neuronal : un anneau de silicium qui se clipse sur un
+	port d'implant.  Une fois branché, il change quelque chose en
+	vous, en mieux ou en pire, tant qu'il reste en place.  Certains
+	refusent de se débrancher ; demandez à un charcudoc avant
+	d'essayer.
+		[ Notice générique, modules d'occasion ]
+
+ring of invisibility
+	Module d'invisibilité : un camouflage optique qui tient dans un
+	anneau.  Les voleurs en rêvent.
+		[ Catalogue de cyberware, gamme discrète ]
+
+robe
+	Robe : vêtement des moines augmentés, qui ne gêne aucun mouvement.
+		[ Brochure du Dojo de Chan-Sune ]
+
+rock
+large rock
+	Pierres : de la caillasse, ou des projectiles pour fronde.
+		[ Conseil d'un gamin de Pacifica ]
+
+rock mole
+	Taupe des roches : bête qui mange la roche et le métal, et creuse
+	des tunnels dans les fondations.
+		[ Rapport syndical, mines des Bas-fonds ]
+
+rodent*
+	Rongeurs : ils grouillent sous Night City et mangent les câbles.
+		[ Rapport du service de dératisation ]
+
+rogue
+* rogue
+	Fixer : intermédiaire de Night City, il connaît tout le monde et
+	ne travaille pour personne.  Il vous trouvera une arme, un contrat
+	ou un alibi, contre un pourcentage.
+		[ Conseil aux nouveaux arrivants, guide de Night City ]
+
+root
+dwarven root
+	Racine : celle des foreurs, qu'on mâche pour tenir le coup.
+		[ Conseil d'un foreur ]
+
+roshi
+	Sensei : maître d'arts martiaux d'un clan de ronins urbains.  Il
+	enseigne le bushido et la monokatana, et ne pardonne pas les
+	fautes d'honneur.
+		[ Brochure du Siège du clan Taro ]
+
+rothe
+	Rothe : bétail de labo, carnivore et agressif.
+		[ Rapport du service animalier ]
+
+*royal jelly
+	Gelée royale : produite par les reines des essaims, elle donne de
+	la force à qui la mange.
+		[ Brochure d'un apiculteur des toits ]
+
+ruby
+sapphire
+	Rubis : pierre rouge, que les Fixers comptent par carats.
+		[ Conseil d'un receleur de Kabuki ]
+
+rust monster
+	Dévoreur de métal : créature bricolée par un labo qui voulait
+	recycler la ferraille.  Elle dévore les armes et les armures, et
+	le labo n'existe plus.
+		[ Avertissement d'un récupérateur ]
+
+# takes "rust monster or disenchanter" when specifying 'R'
+rust monster or disenchanter
+	Dévoreurs de métal et désactivateurs : ils détruisent vos
+	optimisations et votre équipement.
+		[ Conseil d'un Solo ]
+
+*saber
+*sabre
+	Sabre : lame courbe, élégante, qu'affectionnent les officiers.
+		[ Catalogue d'un armurier de Westbrook ]
+
+saddle
+	Selle : pour monter sa moto-cheval sans y laisser le dos.
+		[ Catalogue d'un concessionnaire des Badlands ]
+
+sake
+	Saké : alcool de riz, ou de synthèse, que le clan Taro sert aux
+	grandes occasions.
+		[ Brochure du Siège du clan Taro ]
+
+salamander
+	Salamandre : créature de feu des couches du Réseau profond.
+		[ Rumeur du Réseau profond ]
+
+samurai
+* samurai
+	Ronin urbain : samouraï sans maître de Night City, au service du
+	zaibatsu qui paie.  Il a le code d'honneur d'un autre siècle et
+	les implants du sien.
+		[ Portrait du clan Taro, magazine de City Center ]
+
+sandestin
+	Sandestin : entité du Réseau qui change de forme à volonté.
+		[ Rapport confidentiel, Netwatch ]
+
+sasquatch
+	Sasquatch : grand primate des friches, aperçu par les nomades et
+	jamais par les caméras.
+		[ Reportage de N54 News ]
+
+scalpel
+	Scalpel laser : lame de lumière d'un dixième de millimètre.
+	Coupe la peau, le chrome et les liens familiaux.
+		[ Publicité d'un charcudoc de Pacifica ]
+
+*sceptre of might
+	Le Sceptre de Puissance : l'artefact du clan des zonards,
+	volé par les sbires de la Dragonne Chromatique.
+		[ Légende des Tunnels des Ancêtres ]
+
+scimitar
+	Cimeterre : sabre recourbé des pillards des Badlands.
+		[ Saisie d'armes, NCPD ]
+
+scorpio*
+	Scorpions : de labo ou des friches, ils piquent et empoisonnent.
+	Scorpius, leur maître, a volé l'Arc à poulies de Diane.
+		[ Rapport du Poste avancé d'Orion ]
+
+scorpius
+	Scorpius : chef des centaures des montagnes, qui a volé l'Arc à
+	poulies de Diane et s'est retranché dans le Labyrinthe du wumpus.
+		[ Rapport du Poste avancé d'Orion ]
+
+scroll of punishment
+punish*
+	Puce de punition : elle vous enchaîne un boulet à la cheville.
+	Les corpos l'installent sur les postes des stagiaires.
+		[ Forum des stagiaires anonymes ]
+
+*scroll
+scroll *
+	Puce de données à lecture unique : on l'insère, elle s'exécute,
+	elle grille.  Cartographie, téléportation, identification...  Si
+	l'étiquette est en charabia, c'est soit un prototype, soit une
+	arnaque.  Les deux arrivent souvent.
+		[ Mode d'emploi glissé dans un lot de puces, marché de Kabuki ]
+
+set
+seth
+	Seth : dieu du chaos et des tempêtes, honoré par les nomades
+	chaotiques.
+		[ Guide des cultes de Night City ]
+
+shad*
+	Ombre : spectre numérique si effacé qu'on ne le voit qu'en sachant
+	qu'il est là.  Seul l'argent le blesse.
+		[ Rumeur du Réseau profond ]
+
+shaman karnov
+	Le Prophète Karnov : guide des zonards des Tunnels des Ancêtres,
+	qui lit l'avenir dans les vieilles rames de métro.
+		[ Légende des Tunnels des Ancêtres ]
+
+shan*lai*ching
+	Shan Lai Ching : dieu des montagnes, honoré par les moines
+	augmentés loyaux.
+		[ Guide des cultes de Night City ]
+
+shark
+	Requin : prédateur de la baie, attiré par le sang et les déchets
+	des usines.
+		[ Avertissement sur un quai ]
+
+~uruk*
+~white*
+*shield
+	Boucliers : anti-émeute, rond de foreur, de réplicant, corpo...
+	Tous arrêtent les coups ; aucun n'arrête la peur.  Le bouclier
+	réfléchissant renvoie même les regards et les rayons.
+		[ Manuel d'entraînement des forces anti-émeutes ]
+
+shito
+	Shito : couteau du clan Taro, petit et tranchant.
+		[ Inventaire du Siège du clan Taro ]
+
+shopkeeper
+	Vendeur : il tient boutique, connaît ses prix, et garde une arme
+	sous le comptoir.  On ne vole pas un vendeur de Night City : on
+	essaie, une fois.
+		[ Proverbe de la rue ]
+
+shrieker
+	Alarme ambulante : petit robot de sécurité qui hurle dès qu'il vous
+	voit, et attire tout ce qui rôde autour.
+		[ Fiche produit, gamme sécurité résidentielle ]
+
+throwing star
+shuriken
+	Shuriken : étoile de jet des ninjas, qu'on lance par trois.
+		[ Inventaire du Siège du clan Taro ]
+
+skeleton
+	Squelette chromé : il ne reste plus de chair, seulement le
+	squelette de titane d'un ancien Solo, qui continue de se battre
+	par habitude.
+		[ Rapport du coroner, Night City ]
+
+slasher
+	Slasher : nom que les gangs donnent volontiers à leurs
+	chiens-robots de combat.
+		[ Forum des amis des chiens-robots ]
+
+*sleep
+	Sommeil : stims, implants, pièges et monstres peuvent vous
+	endormir.  Les vigiles de nuit en savent quelque chose.
+		[ Brochure de prévention, Trauma Team ]
+
+slime mold
+	Pâte d'algues : cultivée en cuves dans les sous-sols de Watson,
+	elle a un goût de fruit qu'aucune analyse n'explique.  Elle ne
+	pourrit jamais.
+		[ Étiquette d'une boîte de pâte d'algues ]
+
+sling
+	Lance-pierre : élastique de compétition et poignée moulée.  Les
+	gamins de Pacifica s'en servent pour casser les caméras ; les
+	Influenceurs pour paraître dangereux.
+		[ Observation d'un sociologue de rue ]
+
+*snake
+serpent
+water moccasin
+pit viper
+	Serpents : de compagnie, de labo ou des égouts, venimeux pour la
+	plupart.
+		[ Rapport du service animalier ]
+
+snickersnee
+	Snickersnee : lame de ronin légendaire, tranchante comme une
+	mauvaise nouvelle.
+		[ Fil de discussion « Lames de légende » ]
+
+sokoban
+	Les Entrepôts automatisés : de vieux dépôts où l'on pousse des
+	caisses dans des trous pour ouvrir le chemin.  Le contremaître a
+	oublié de laisser les instructions.
+		[ Note scotchée sur une porte ]
+
+*soldier
+sergeant
+lieutenant
+captain
+	Soldats de Militech : professionnels disciplinés, bien armés, qui
+	avancent en escouade et ne posent pas de questions.  Leurs
+	officiers en posent encore moins.
+		[ Plaquette de recrutement, Militech ]
+
+*spear
+javelin
+	Lance : de foreur, de réplicant ou ordinaire.  Une perche, une
+	pointe, et l'allonge qui manque aux couteaux.  Les gangs des
+	Badlands la préfèrent à l'arme à feu : elle ne s'enraye jamais.
+		[ Fil de discussion, forum des nomades ]
+
+*spellbook*
+	Logiciel : programme à charger dans le cortex, ligne par ligne,
+	avant de pouvoir l'exécuter de mémoire.  Les plus complexes
+	grillent les débutants ; les plus anciens finissent par
+	s'effacer et doivent être rechargés.
+		[ Cours d'initiation, apprentis hackers du data center isolé ]
+
+*spider
+	Araignées : des égouts ou mécaniques.  Les mécaniques tissent des
+	toiles de fil d'acier et injectent un poison de synthèse.
+		[ Avertissement des égoutiers de Watson ]
+
+*spore
+*sphere
+	Mines gazeuses et drones explosifs : sphères qui flottent jusqu'à
+	vous et explosent en froid, en feu ou en électricité.  Abattez-les
+	de loin.
+		[ Manuel de déminage, Militech ]
+
+squeaky board
+	Planche grinçante : elle joue une note quand on marche dessus et
+	réveille tout le monde.  Les squatteurs en posent devant chez eux.
+		[ Conseil d'un voleur ]
+
+~*aesculapius
+*staff
+	Bâton télescopique : tube d'acier qui se déplie d'un coup de
+	poignet.  Les Netrunners en portent un pour les jours où le Réseau
+	ne suffit pas à se défendre.
+		[ Conseil d'un ancien du data center isolé ]
+
+*staff of aesculapius
+	Le Bâton d'Esculape : bâton de Doc Hippocrate, qui soigne et
+	régénère.  Le Cyclope l'a volé pour vivre éternellement.
+		[ Dossier de la Clinique d'Épidaure ]
+
+stair*
+branch stair*
+	Escaliers et ascenseurs en panne : à Night City, on monte et on
+	descend surtout à pied.
+		[ Guide de survie, chapitre « Descendre » ]
+
+*stalker
+	Chasseur furtif : traqueur invisible, armé d'un camouflage optique
+	de pointe.  On ne le voit qu'au moment où il frappe.
+		[ Rapport d'enquête, NCPD ]
+
+~statue trap
+statue*
+	Statues : sculptures de rue, ou victimes pétrifiées.  Certaines
+	s'animent quand on s'approche.
+		[ Rapport du coroner, Night City ]
+
+# the original stethoscope was a fixed tube open at both ends; subsequent
+# early ones were adaptations of an 'earhorn' used by the hard of hearing,
+# but players are unlikely to picture anything like that when they find one
+stethoscope
+	Scanner médical : il lit les constantes de n'importe quel être
+	vivant, et parfois de choses qui ne devraient pas en avoir.  Un
+	Medtech peut s'en servir une fois par tour sans perdre de
+	temps.
+		[ Manuel de la clinique d'Épidaure ]
+
+# joke suggested by stethoscope; a zillion things could be added but these
+# ought to suffice
+microscope
+telescope
+telephone
+television
+	Microscopes, télescopes, téléphones, télévisions : les machines
+	d'avant, que les Techies réparent et revendent.
+		[ Catalogue d'un brocanteur de Watson ]
+
+#tricorder
+#phaser
+	Pas encore inventé.
+sting
+	Dard : poignard de réplicant qui luit en présence de
+	corporatistes.  On dit qu'il a appartenu à un petit voleur.
+		[ Fil de discussion « Lames de légende » ]
+
+stormbringer
+	La Lame Porte-Tempête a été codée autant que forgée : une IA
+	noire tourne dans la poignée et réclame des âmes à chaque coup.
+	Celui qui la manie se sent plus fort à chaque victime, et un
+	peu moins lui-même.  Les cyberpsychos des égouts la vénèrent
+	comme une sainte.
+		[ Dossier MaxTac, classé « ne pas toucher » ]
+
+*strange object
+strange
+glorkum*
+	Objet étrange : on ne sait pas ce que c'est.  Les Fixers non plus,
+	mais ils le vendent quand même.
+		[ Conseil d'un Fixer ]
+
+straw golem
+	Drone de paille : un épouvantail robotisé, bon marché, qui garde
+	les champs des Badlands.  Il ne fait peur qu'aux oiseaux, et pas
+	à tous.
+		[ Catalogue de matériel agricole ]
+
+sunsword
+	L'Épée solaire concentre la lumière d'une batterie au lithium
+	dans une lame de verre trempé.  Les morts-vivants du Réseau
+	profond n'aiment pas cette lumière ; les fêtards de Pacifica
+	non plus.
+		[ Réclame d'un vendeur d'armes de City Center ]
+
+susano*o
+	Susanowo : dieu des tempêtes, honoré par les ronins urbains
+	chaotiques.
+		[ Guide des cultes de Night City ]
+
+tanko
+	Tanko : armure de plaques du clan Taro, en céramique et kevlar.
+		[ Inventaire du Siège du clan Taro ]
+
+tengu
+	Cheval de Troie : programme qui prend une forme rassurante et se
+	téléporte à côté de vous pour mordre.  Absorber son code permet de
+	se téléporter à son tour.
+		[ Bulletin de sécurité, Netwatch ]
+
+thoth
+	Thot : dieu du savoir, honoré par les netrunners neutres.
+		[ Guide des cultes de Night City ]
+
+thoth*amon
+	Thoth Amon : techno-sorcier qui a survécu au Grand Krach et a volé
+	le Cœur d'Ahriman.  Sa Horde noire tient la Station de pompage des
+	Duali.
+		[ Récit d'un ancien du Squat de la tribu Duali ]
+
+*throne
+	Trône : siège d'apparat d'un ancien caïd, encore relié à des
+	systèmes oubliés.  S'y asseoir peut tout changer, en mieux ou en
+	pire.
+		[ Conseil d'un Fixer ]
+
+thug
+	Brute : homme de main de la Guilde des Assassins.
+		[ Dossier du QG de la Guilde des Voleurs ]
+
+tiger
+	Tigre : félin des ménageries des corpos, échappé ou relâché.  Il
+	chasse dans les parcs la nuit.
+		[ Rapport du service animalier ]
+
+tin
+tin of *
+tinning kit
+	Boîte de conserve : on y enferme la viande pour l'éternité, avec un
+	kit de mise en conserve.  Son contenu ne se révèle qu'à
+	l'ouverture.
+		[ Conseil d'un cuisinier des Bas-fonds ]
+
+tin opener
+	Ouvre-boîte : l'outil le plus utile de Night City, après la
+	perceuse.
+		[ Proverbe de la rue ]
+
+titan
+	Titan : géant de labo dont la taille dépasse l'entendement, qui
+	lance des programmes comme un netrunner.
+		[ Rapport de MaxTac ]
+
+topaz
+	Topaze : pierre dorée, appréciée des receleurs pressés.
+		[ Conseil d'un receleur de Kabuki ]
+
+touch*stone
+	Pierre de touche : on y frotte les pierres pour reconnaître les
+	vraies des fausses.
+		[ Conseil d'un receleur de Kabuki ]
+
+tourist
+* tourist
+	Influenceur : il vient filmer Night City pour ses abonnés, avec
+	une chemise hawaïenne, une holocaméra et beaucoup trop d'eddies.
+	Les vendeurs l'adorent ; les voleurs encore plus.  Il rentre
+	rarement avec tout son matériel, mais toujours avec une vidéo.
+		[ Guide du touriste à Night City ]
+
+towel
+wet towel
+moist towel
+	Serviette : l'objet le plus utile de l'univers.  On s'en sert pour
+	s'essuyer, se bander les yeux, ou impressionner un voyageur.
+		[ Guide du touriste à Night City ]
+
+*tower
+*tower of darkness
+	Tours : la Tour Camelot, la Tour du Shogun, la Tour Obsidienne...
+	Night City est une ville de tours, et chacune a son maître.
+		[ Guide architectural de Night City ]
+
+trap*door
+	Trappe : faux plancher qui s'ouvre sous vos pieds.
+		[ Conseil d'un vigile ]
+
+# takes "trapper or lurker above" when specifying 't'
+trapper
+trapper or lurker above
+	Piégeur : créature qui imite le sol et avale ceux qui marchent
+	dessus.
+		[ Rapport de MaxTac ]
+
+tree
+	Arbre : un vrai, dans un parc.  À Night City, on les compte.
+		[ Rapport du service des espaces verts ]
+
+tripe
+tripe ration
+	Tripes : nourriture pour chiens-robots, ou pour humains affamés.
+		[ Étal d'un marché de Kabuki ]
+
+~water troll
+*troll
+	Trolls : créatures de labo qui se régénèrent de presque tout et
+	reviennent après la mort.  Brûlez ou mangez le cadavre.
+		[ Rapport de MaxTac ]
+
+*tsurugi of muramasa
+	Le Tsurugi de Muramasa : lame sacrée du clan Taro, qui tranche net
+	et dont Ashikaga Takauji s'est emparé.
+		[ Brochure du Siège du clan Taro ]
+
+~*muramasa
+tsurugi
+	Tsurugi : épée droite à double tranchant, rare et précieuse.
+		[ Inventaire du Siège du clan Taro ]
+
+~*spellbook
+turquoise*
+	Turquoise : pierre bleue, porte-bonheur des nomades.
+		[ Conseil d'un nomade ]
+
+twoflower
+guide
+	Guide touristique : il montre aux visiteurs les beautés de Night
+	City, en évitant les quartiers où on les dépouillerait.  Il
+	connaît tous les prix, y compris le sien.
+		[ Brochure de l'office du tourisme ]
+
+tyr
+	Tyr : dieu loyal des Solos, garant des contrats d'honneur.
+		[ Guide des cultes de Night City ]
+
+*hulk
+	Colosse : créature de labo dont le regard embrouille et qui creuse
+	à travers les murs.
+		[ Rapport de MaxTac ]
+
+*unicorn
+unicorn horn
+	Licornes : IA à forme de licorne au service des dieux.  Leur
+	corne guérit, et elles aiment les pierres précieuses ; une licorne
+	de votre alignement vous porte chance si vous lui en offrez.
+		[ Rumeur du Réseau ]
+
+unreconnoitered
+	Inexploré : la partie de la carte que vos capteurs n'ont pas
+	encore vue.
+		[ Petit lexique de la rue ]
+
+uruk*hai shield
+white-handed shield
+	Bouclier de gros bras : écu peint au logo d'un gang.
+		[ Saisie d'armes, NCPD ]
+
+valkyrie
+* valkyrie
+	Solo : mercenaire, garde du corps ou tueur, il loue ses services au
+	plus offrant.  Il a plus de chrome que de chair et plus de contrats
+	que d'amis.
+		[ Annonce d'une agence de sécurité privée ]
+
+vampire
+~vampire bat
+vampire l*
+	Vampires : aristocrates augmentés qui se nourrissent du sang des
+	autres et vivent bien trop longtemps.  Leur seigneur règne sur la
+	Tour de Vlad.
+		[ Rapport de MaxTac ]
+
+venus
+	Vénus : déesse de l'amour, honorée par les Traqueurs neutres.
+		[ Guide des cultes de Night City ]
+
+vlad*
+	Vlad : le plus vieux des vampires, retranché dans sa tour au cœur
+	du Réseau profond, gardien du Candélabre.
+		[ Légende du Réseau profond ]
+
+*vortex
+vortices
+	Tempêtes de données et vortex : des tourbillons d'information qui
+	avalent ce qu'ils touchent et le rejettent brûlé, gelé ou
+	électrocuté.
+		[ Bulletin météo du Réseau ]
+
+vrock
+	Vrock : entité du Réseau profond à forme de vautour.
+		[ Rapport confidentiel, Netwatch ]
+
+wakizashi
+	Wakizashi : lame courte des ronins urbains, compagne de la
+	monokatana.
+		[ Inventaire du Siège du clan Taro ]
+
+# takes "wand or a wall" when specifying '/'
+~*sleep
+wand *
+*wand
+	Implant : dispositif greffé ou tenu en main, chargé pour un
+	nombre limité d'utilisations.  On le pointe, on serre, et
+	quelque chose se passe : un trou dans le mur, un éclair, un
+	voleur qui disparaît.  Quand il est vide, on peut toujours le
+	casser pour libérer ce qui reste dedans.  Reculez d'abord.
+		[ Fiche sécurité, revendeurs agréés de Heywood ]
+
+warg
+	Warg : loup de labo, énorme et vicieux.
+		[ Rapport du service animalier ]
+
+~mjollnir
+war*hammer
+	Marteau de guerre : masse lourde à tête carrée, l'arme favorite
+	des foreurs en colère.
+		[ Saisie d'armes, NCPD ]
+
+water
+	Eau : potable si l'on a de la chance, bénite ou maudite si un
+	technoprêtre est passé par là.
+		[ Avertissement de la régie des eaux ]
+
+water demon
+	Démon des eaux : entité qui sort des bornes à eau et accorde
+	parfois un souhait.
+		[ Avertissement de la régie des eaux ]
+
+water troll
+	Troll des eaux : troll de labo amphibie, qui guette dans les
+	égouts inondés.
+		[ Rapport du service des égouts ]
+
+# axe and morning star and the umpteen polearms have their own entries;
+# exclusion keys for broadsword and sunsword aren't really necessarily
+# because their entries precede this one
+weapon
+club
+flail
+~*broadsword
+~sunsword
+*sword
+	Armes de mêlée : machettes, lames longues, matraques, épées de
+	ronin...  Night City en fabrique plus qu'elle n'en peut ranger.
+	On les choisit à sa main, et on apprend à s'en servir avant de
+	les sortir.
+		[ Premier cours, salle d'entraînement de Watson ]
+
+web
+	Toile : fils d'acier tissés par les araignées mécaniques.  On s'y
+	prend, on s'y débat.
+		[ Avertissement des égoutiers ]
+
+# magic whistle deserves its own entry
+*whistle
+	Sifflet : de fer ou à ultrasons.  Le sifflet à ultrasons rappelle
+	instantanément les chiens-robots à vos côtés, où qu'ils soient
+	sur le niveau.  Le sifflet de fer, lui, ne fait que du bruit.
+		[ Manuel du maître-chien, NCPD ]
+
+# werecritter -- see "lycanthrope"
+*wight
+	Revenant numérique : esprit d'un mort qui vide l'expérience de ceux
+	qu'il touche.
+		[ Rumeur du Réseau profond ]
+
+win
+winner
+winning
+	Gagner : monter au Plan astral et offrir l'Amulette à son dieu.
+	Personne à Night City n'y est arrivé deux fois.
+		[ Légende du Réseau profond ]
+
+# note: need to convert player character "gnomish wizard" into just "wizard"
+# in the lookup code to avoid conflict with the monster of that same name
+~gnomish wizard
+wizard
+* wizard
+apprentice
+	Netrunner : pirate du Réseau, branché par une prise dans le crâne.
+	Il vole des données, grille des cerveaux et exécute des programmes
+	comme d'autres lancent des sorts.
+		[ Portrait des netrunners, reportage de N54 News ]
+
+wizard of yendor
+	L'Archihacker de Yendor : le plus grand pirate de tous les temps,
+	qui a dérobé l'Amulette et s'est retranché dans le Réseau profond.
+	On dit qu'il revient toujours, une sauvegarde de plus à chaque
+	mort.
+		[ Légende du Réseau profond ]
+
+wolf
+*wolf
+*wolf cub
+	Loup : bête des friches, qui chasse en meute avec les chiens
+	errants.
+		[ Conseil d'un nomade ]
+
+*wolfsbane
+	Aconit : plante qui guérit de la cyberpsychose, disent les vieux
+	nomades.
+		[ Conseil d'un nomade ]
+
+wood golem
+	Drone de bois : robot de chantier à coque en bois composite, lourd
+	et lent, mais increvable.
+		[ Catalogue de matériel de chantier ]
+
+woodchuck
+	Marmotte : petit rongeur des parcs, que les touristes nourrissent.
+		[ Guide du touriste à Night City ]
+
+*worm
+long worm tail
+worm tooth
+crysknife
+	Vers : vers géants des Bas-fonds, dont la dent sert à faire un
+	couteau.
+		[ Rapport syndical, mines des Bas-fonds ]
+
+wraith
+nazgul
+	Spectre numérique : la conscience numérisée d'un mort, errant dans
+	les réseaux.  Absorber son code donne de l'expérience ; le
+	rencontrer, de l'insomnie.
+		[ Rumeur du Réseau profond ]
+
+*wumpus
+	Wumpus : la bête du Labyrinthe du wumpus, qu'on chasse à l'arc
+	dans le noir, en évitant les puits et les chauves-souris.
+		[ Règles d'un très vieux jeu vidéo ]
+
+xan
+	Xan : insecte de labo qui pique les jambes.
+		[ Rapport du service animalier ]
+
+xorn
+	Xorn : créature de pierre qui traverse les murs.
+		[ Rapport syndical, mines des Bas-fonds ]
+
+ya
+	Ya : flèche longue du clan Taro, tirée avec le yumi.
+		[ Inventaire du Siège du clan Taro ]
+
+yeenoghu
+	Yeenoghu : entité du Réseau profond, maître des hyènes, qui
+	paralyse ses proies.
+		[ Rapport confidentiel, Netwatch ]
+
+yeti
+	Yéti : grand primate des friches enneigées, échappé d'une station
+	de ski privée.
+		[ Reportage de N54 News ]
+
+*yugake
+	Yugake : gant d'archer du clan Taro.
+		[ Inventaire du Siège du clan Taro ]
+
+yumi
+	Yumi : arc asymétrique du clan Taro.
+		[ Inventaire du Siège du clan Taro ]
+
+*zombi*
+	Zombies : voyous, squatteurs, corporatistes ou foreurs morts dont
+	les implants ont continué de tourner.  Lents, affamés et
+	nombreux, ils ne s'arrêtent que quand on coupe le courant.
+		[ Brochure de prévention, Trauma Team ]
+
+zruty
+	Zruty : grand monstre sauvage des friches, que personne ne
+	photographie deux fois.
+		[ Reportage de N54 News ]
+
+##
+# Rank titles for the various roles.  Some of these keys won't reach here
+# because they'll have matched entries above.  The usual three letter role
+# designation plus " ranks" should always find the set for that role.
+#
+arc* ranks
+archeologist
+digger
+field worker
+investigator
+exhumer
+excavator
+spelunker
+speleologist
+collector
+curator
+	Grades du Techie
+	  titre                 niveau
+	Fouineur,
+	 Fouineuse             1 à  2
+	Ferrailleur,
+	 Ferrailleuse          3 à  5
+	Fouilleur de décharges,
+	 Fouilleuse de décharges 6 à  9
+	Pilleur d'épaves,
+	 Pilleuse d'épaves     10 à 13
+	Démonteur,
+	 Démonteuse            14 à 17
+	Spéléo urbain,
+	 Spéléo urbaine        18 à 21
+	Archéotechnicien,
+	 Archéotechnicienne    22 à 25
+	Collectionneur,
+	 Collectionneuse       26 à 29
+	Conservateur,
+	 Conservatrice         30
+		[ Registre des grades, Night City ]
+
+bar* ranks
+barbarian
+plunder?*
+pillager
+bandit
+brigand
+raider
+reaver
+slayer
+chieftain*
+conquer*
+	Grades du Nomade
+	  titre                 niveau
+	Casseur,
+	 Casseuse              1 à  2
+	Pilleur,
+	 Pilleuse              3 à  5
+	Racketteur,
+	 Racketteuse           6 à  9
+	Braqueur,
+	 Braqueuse             10 à 13
+	Pillard,
+	 Pillarde              14 à 17
+	Ravageur,
+	 Ravageuse             18 à 21
+	Tueur,
+	 Tueuse                22 à 25
+	Chef de gang,
+	 Cheffe de gang        26 à 29
+	Seigneur de guerre,
+	 Dame de guerre        30
+		[ Registre des grades, Night City ]
+
+cav* ranks
+caveman
+cavewoman
+cave dweller
+troglodyte
+aborigine
+wanderer
+vagrant
+wayfarer
+roamer
+nomad
+rover
+pioneer
+	Grades du Zonard
+	  titre                 niveau
+	Troglo                1 à  2
+	Rat de tunnel,
+	 Rate de tunnel        3 à  5
+	Errant,
+	 Errante               6 à  9
+	Clodo                 10 à 13
+	Routard,
+	 Routarde              14 à 17
+	Rôdeur des friches,
+	 Rôdeuse des friches   18 à 21
+	Bourlingueur,
+	 Bourlingueuse         22 à 25
+	Écumeur,
+	 Écumeuse              26 à 29
+	Pionnier,
+	 Pionnière             30
+		[ Registre des grades, Night City ]
+
+hea* ranks
+healer
+rhizotomist
+empiric
+embalmer
+dresser
+medic* ossium
+herbalist
+magister
+magistra
+physician
+chirurgeon
+	Grades du Medtech
+	  titre                 niveau
+	Herboriste de rue     1 à  2
+	Rafistoleur,
+	 Rafistoleuse          3 à  5
+	Embaumeur,
+	 Embaumeuse            6 à  9
+	Infirmier,
+	 Infirmière            10 à 13
+	Rebouteux,
+	 Rebouteuse            14 à 17
+	Chimiste de rue       18 à 21
+	Doc                   22 à 25
+	Médecin de l'ombre    26 à 29
+	Chirurgien cybernétique,
+	 Chirurgienne cybernétique 30
+		[ Registre des grades, Night City ]
+
+kni* ranks
+knight
+gallant
+esquire
+bachelor
+sergeant
+knight
+banneret
+chevalier*
+seignieur
+dame
+paladin
+	Grades du Lawman
+	  titre                 niveau
+	Recrue                1 à  2
+	Vigile                3 à  5
+	Agent,
+	 Agente                6 à  9
+	Sergent,
+	 Sergente              10 à 13
+	Lawman                14 à 17
+	Chef d'escouade,
+	 Cheffe d'escouade     18 à 21
+	Chevalier corpo,
+	 Chevalière corpo      22 à 25
+	Patron,
+	 Patronne              26 à 29
+	Paladin corpo,
+	 Paladine corpo        30
+		[ Registre des grades, Night City ]
+
+mon* ranks
+monk
+candidate
+novice
+initiate
+student of stones
+student of waters
+student of metals
+student of winds
+student of fire
+master
+	Grades du Moine augmenté
+	  titre                 niveau
+	Candidat,
+	 Candidate             1 à  2
+	Novice                3 à  5
+	Initié,
+	 Initiée               6 à  9
+	Élève du Silicium     10 à 13
+	Élève du Flux         14 à 17
+	Élève du Chrome       18 à 21
+	Élève des Ondes       22 à 25
+	Élève du Plasma       26 à 29
+	Maître,
+	 Maîtresse             30
+		[ Registre des grades, Night City ]
+
+pri* ranks
+priest*
+aspirant
+acolyte
+adept
+#priest*
+curate
+canon*
+lama
+?atriarch
+high priest*
+	Grades du Technoprêtre
+	  titre                 niveau
+	Aspirant,
+	 Aspirante             1 à  2
+	Acolyte               3 à  5
+	Adepte                6 à  9
+	Technoprêtre,
+	 Technoprêtresse       10 à 13
+	Desservant du Code,
+	 Desservante du Code   14 à 17
+	Chanoine du Réseau,
+	 Chanoinesse du Réseau 18 à 21
+	Gourou                22 à 25
+	Patriarche du Réseau,
+	 Matriarche du Réseau  26 à 29
+	Grand Technoprêtre,
+	 Grande Technoprêtresse 30
+		[ Registre des grades, Night City ]
+
+ran* ranks
+ranger
+tenderfoot
+lookout
+trailblazer
+reconnoiter*
+scout
+arbalester
+archer
+sharpshooter
+marks*man
+	Grades du Traqueur
+	  titre                 niveau
+	Bleu,
+	 Bleue                 1 à  2
+	Guetteur,
+	 Guetteuse             3 à  5
+	Éclaireur,
+	 Éclaireuse            6 à  9
+	Ombre                 10 à 13
+	Pisteur,
+	 Pisteuse              14 à 17
+	Arbalétrier,
+	 Arbalétrière          18 à 21
+	Tireur,
+	 Tireuse               22 à 25
+	Tireur d'élite,
+	 Tireuse d'élite       26 à 29
+	Sniper                30
+		[ Registre des grades, Night City ]
+
+rog* ranks
+rogue
+footpad
+cutpurse
+rogue
+pilferer
+robber
+burglar
+filcher
+mags*man
+thief
+	Grades du Fixer
+	  titre                 niveau
+	Pickpocket            1 à  2
+	Coupe-bourse          3 à  5
+	Fixer,
+	 Fixeuse               6 à  9
+	Chapardeur,
+	 Chapardeuse           10 à 13
+	Braqueur,
+	 Braqueuse             14 à 17
+	Cambrioleur,
+	 Cambrioleuse          18 à 21
+	Escroc                22 à 25
+	Arnaqueur,
+	 Arnaqueuse            26 à 29
+	Maître voleur,
+	 Maîtresse voleuse     30
+		[ Registre des grades, Night City ]
+
+sam* ranks
+samurai
+hatamoto
+ronin
+ninja
+kunoichi
+joshu
+ryoshu
+kokushu
+daimyo
+kuge
+shogun
+	Grades du Ronin urbain
+	  titre                 niveau
+	Recrue du clan        1 à  2
+	Ronin des rues        3 à  5
+	Ninja,
+	 Kunoichi              6 à  9
+	Garde du corps        10 à 13
+	Chef de quartier,
+	 Cheffe de quartier    14 à 17
+	Chef de district,
+	 Cheffe de district    18 à 21
+	Oyabun                22 à 25
+	Conseiller zaibatsu,
+	 Conseillère zaibatsu  26 à 29
+	Shogun corpo          30
+		[ Registre des grades, Night City ]
+
+tou* ranks
+tourist
+rambler
+sightseer
+excursionist
+peregrinat*
+traveler
+journeyer
+voyager
+explorer
+adventurer
+	Grades de l'Influenceur
+	  titre                 niveau
+	Badaud,
+	 Badaude               1 à  2
+	Visiteur,
+	 Visiteuse             3 à  5
+	Excursionniste        6 à  9
+	Globe-trotteur,
+	 Globe-trotteuse       10 à 13
+	Voyageur,
+	 Voyageuse             14 à 17
+	Baroudeur,
+	 Baroudeuse            18 à 21
+	Grand voyageur,
+	 Grande voyageuse      22 à 25
+	Explorateur,
+	 Exploratrice          26 à 29
+	Aventurier,
+	 Aventurière           30
+		[ Registre des grades, Night City ]
+
+val* ranks
+valkyrie
+stripling
+skirmisher
+fighter
+*man-at-arms
+warrior
+swashbuckler
+hero
+heroine
+champion
+lord
+lady
+	Grades du Solo
+	  titre                 niveau
+	Gamin,
+	 Gamine                1 à  2
+	Escarmoucheur,
+	 Escarmoucheuse        3 à  5
+	Combattant,
+	 Combattante           6 à  9
+	Homme d'armes,
+	 Femme d'armes         10 à 13
+	Guerrier,
+	 Guerrière             14 à 17
+	Bretteur,
+	 Bretteuse             18 à 21
+	Héros,
+	 Héroïne               22 à 25
+	Champion,
+	 Championne            26 à 29
+	Seigneur des rues,
+	 Dame des rues         30
+		[ Registre des grades, Night City ]
+
+wiz* ranks
+wizard
+evoker
+conjurer
+thaumaturge
+magician
+enchanter
+enchantress
+sorcerer
+sorceress
+necromancer
+mage
+	Grades du Netrunner
+	  titre                 niveau
+	Script-kiddie         1 à  2
+	Bidouilleur,
+	 Bidouilleuse          3 à  5
+	Codeur,
+	 Codeuse               6 à  9
+	Hacker                10 à 13
+	Cracker               14 à 17
+	Sorcier du code,
+	 Sorcière du code      18 à 21
+	Nécromancien des données,
+	 Nécromancienne des données 22 à 25
+	Netrunner,
+	 Netrunneuse           26 à 29
+	Légende du Réseau     30
+		[ Registre des grades, Night City ]
+
+##
+# list the titles for all the Discworld novels (3.6 tribute);
+# the extra leading spaces are intentional--tty displays the whole list
+# full screen flush-left (at least for 80 columns) and without them to
+# give some indentation it doesn't look very good
+#
+novel
+paperback book
+discworld novel*
+	Roman de poche : vieux livre de papier, qu'un Influenceur
+	lit au bord de la piscine.  On peut le lire, pas le charger.
+		[ Guide du touriste à Night City ]
+
+#

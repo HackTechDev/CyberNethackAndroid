@@ -28,88 +28,89 @@ static const struct propname {
     int prop_num;
     const char *prop_name;
 } propertynames[] = {
-    { INVULNERABLE, "invulnerable" },
-    { STONED, "petrifying" },
-    { SLIMED, "becoming slime" },
-    { STRANGLED, "strangling" },
-    { SICK, "fatally sick" },
-    { STUNNED, "stunned" },
-    { CONFUSION, "confused" },
-    { HALLUC, "hallucinating" },
-    { BLINDED, "blinded" },
-    { DEAF, "deafness" },
-    { VOMITING, "vomiting" },
-    { GLIB, "slippery fingers" },
-    { WOUNDED_LEGS, "wounded legs" },
-    { SLEEPY, "sleepy" },
-    { TELEPORT, "teleporting" },
-    { POLYMORPH, "polymorphing" },
-    { LEVITATION, "levitating" },
-    { FAST, "very fast" }, /* timed 'FAST' is very fast */
-    { CLAIRVOYANT, "clairvoyant" },
-    { DETECT_MONSTERS, "monster detection" },
-    { SEE_INVIS, "see invisible" },
-    { INVIS, "invisible" },
+    { INVULNERABLE, NC_("property", "invulnerable") },
+    { STONED, NC_("property", "petrifying") },
+    { SLIMED, NC_("property", "becoming slime") },
+    { STRANGLED, NC_("property", "strangling") },
+    { SICK, NC_("property", "fatally sick") },
+    { STUNNED, NC_("property", "stunned") },
+    { CONFUSION, NC_("property", "confused") },
+    { HALLUC, NC_("property", "hallucinating") },
+    { BLINDED, NC_("property", "blinded") },
+    { DEAF, NC_("property", "deafness") },
+    { VOMITING, NC_("property", "vomiting") },
+    { GLIB, NC_("property", "slippery fingers") },
+    { WOUNDED_LEGS, NC_("property", "wounded legs") },
+    { SLEEPY, NC_("property", "sleepy") },
+    { TELEPORT, NC_("property", "teleporting") },
+    { POLYMORPH, NC_("property", "polymorphing") },
+    { LEVITATION, NC_("property", "levitating") },
+    { FAST, NC_("property", "very fast") }, /* timed 'FAST' is very fast */
+    { CLAIRVOYANT, NC_("property", "clairvoyant") },
+    { DETECT_MONSTERS, NC_("property", "monster detection") },
+    { SEE_INVIS, NC_("property", "see invisible") },
+    { INVIS, NC_("property", "invisible") },
     /* temporary acid resistance and stone resistance can come from eating */
-    { ACID_RES, "acid resistance" },
-    { STONE_RES, "stoning resistance" },
+    { ACID_RES, NC_("property", "acid resistance") },
+    { STONE_RES, NC_("property", "stoning resistance") },
     /* timed displacement is possible via eating a displacer beast corpse */
-    { DISPLACED, "displaced" },
+    { DISPLACED, NC_("property", "displaced") },
     /* timed pass-walls is a potential prayer result if surrounded by stone
        with nowhere to be safely teleported to */
-    { PASSES_WALLS, "pass thru walls" },
+    { PASSES_WALLS, NC_("property", "pass thru walls") },
     /* likewise for magical breathing vs poison gas regions */
-    { MAGICAL_BREATHING, "magical breathing" },
+    { MAGICAL_BREATHING, NC_("property", "magical breathing") },
     /* timed fire resistance and water walking are possible in explore mode
        (as well as in wizard mode) after life-saving in lava if it fails to
        teleport the hero to safety and player declines to die */
-    { WWALKING, "water walking" },
-    { FIRE_RES, "fire resistance" },
+    { WWALKING, NC_("property", "water walking") },
+    { FIRE_RES, NC_("property", "fire resistance") },
     /*
      * Properties beyond here don't have timed values during normal play,
      * so there's not much point in trying to order them sensibly.
      * They're either on or off based on equipment, role, actions, &c,
      * but in wizard mode, #wizintrinsic can give them as timed effects.
      */
-    { COLD_RES, "cold resistance" },
-    { SLEEP_RES, "sleep resistance" },
-    { DISINT_RES, "disintegration resistance" },
-    { SHOCK_RES, "shock resistance" },
-    { POISON_RES, "poison resistance" },
-    { DRAIN_RES, "drain resistance" },
-    { SICK_RES, "sickness resistance" },
-    { ANTIMAGIC, "magic resistance" },
-    { HALLUC_RES, "hallucination resistance" },
-    { BLND_RES, "light-induced blindness resistance" },
-    { FUMBLING, "fumbling" },
-    { HUNGER, "voracious hunger" },
-    { TELEPAT, "telepathic" },
-    { WARNING, "warning" },
-    { WARN_OF_MON, "warn: monster type or class" },
-    { WARN_UNDEAD, "warn: undead" },
-    { SEARCHING, "searching" },
-    { INFRAVISION, "infravision" },
-    { ADORNED, "adorned (+/- Cha)" },
-    { STEALTH, "stealthy" },
-    { AGGRAVATE_MONSTER, "monster aggravation" },
-    { CONFLICT, "conflict" },
-    { JUMPING, "jumping" },
-    { TELEPORT_CONTROL, "teleport control" },
-    { FLYING, "flying" },
-    { SWIMMING, "swimming" },
-    { SLOW_DIGESTION, "slow digestion" },
-    { HALF_SPDAM, "half spell damage" },
-    { HALF_PHDAM, "half physical damage" },
-    { REGENERATION, "HP regeneration" },
-    { ENERGY_REGENERATION, "energy regeneration" },
-    { PROTECTION, "extra protection" },
-    { PROT_FROM_SHAPE_CHANGERS, "protection from shape changers" },
-    { POLYMORPH_CONTROL, "polymorph control" },
-    { UNCHANGING, "unchanging" },
-    { REFLECTING, "reflecting" },
-    { FREE_ACTION, "free action" },
-    { FIXED_ABIL, "fixed abilities" },
-    { LIFESAVED, "life will be saved" },
+    { COLD_RES, NC_("property", "cold resistance") },
+    { SLEEP_RES, NC_("property", "sleep resistance") },
+    { DISINT_RES, NC_("property", "disintegration resistance") },
+    { SHOCK_RES, NC_("property", "shock resistance") },
+    { POISON_RES, NC_("property", "poison resistance") },
+    { DRAIN_RES, NC_("property", "drain resistance") },
+    { SICK_RES, NC_("property", "sickness resistance") },
+    { ANTIMAGIC, NC_("property", "magic resistance") },
+    { HALLUC_RES, NC_("property", "hallucination resistance") },
+    { BLND_RES, NC_("property", "light-induced blindness resistance") },
+    { FUMBLING, NC_("property", "fumbling") },
+    { HUNGER, NC_("property", "voracious hunger") },
+    { TELEPAT, NC_("property", "telepathic") },
+    { WARNING, NC_("property", "warning") },
+    { WARN_OF_MON, NC_("property", "warn: monster type or class") },
+    { WARN_UNDEAD, NC_("property", "warn: undead") },
+    { SEARCHING, NC_("property", "searching") },
+    { INFRAVISION, NC_("property", "infravision") },
+    { ADORNED, NC_("property", "adorned (+/- Cha)") },
+    { STEALTH, NC_("property", "stealthy") },
+    { AGGRAVATE_MONSTER, NC_("property", "monster aggravation") },
+    { CONFLICT, NC_("property", "conflict") },
+    { JUMPING, NC_("property", "jumping") },
+    { TELEPORT_CONTROL, NC_("property", "teleport control") },
+    { FLYING, NC_("property", "flying") },
+    { SWIMMING, NC_("property", "swimming") },
+    { SLOW_DIGESTION, NC_("property", "slow digestion") },
+    { HALF_SPDAM, NC_("property", "half spell damage") },
+    { HALF_PHDAM, NC_("property", "half physical damage") },
+    { REGENERATION, NC_("property", "HP regeneration") },
+    { ENERGY_REGENERATION, NC_("property", "energy regeneration") },
+    { PROTECTION, NC_("property", "extra protection") },
+    { PROT_FROM_SHAPE_CHANGERS,
+      NC_("property", "protection from shape changers") },
+    { POLYMORPH_CONTROL, NC_("property", "polymorph control") },
+    { UNCHANGING, NC_("property", "unchanging") },
+    { REFLECTING, NC_("property", "reflecting") },
+    { FREE_ACTION, NC_("property", "free action") },
+    { FIXED_ABIL, NC_("property", "fixed abilities") },
+    { LIFESAVED, NC_("property", "life will be saved") },
     {  0, 0 },
 };
 
@@ -252,7 +253,7 @@ vomiting_dialogue(void)
                [vomit() issues its own message for the cantvomit() case
                and for the FAINTING-or-worse case where stomach is empty] */
             if (u.uhs < FAINTING)
-                You("%s!", !Hallucination ? "vomit" : "hurl chunks");
+                You(!Hallucination ? "vomit!" : "hurl chunks!");
         }
         vomit();
         break;
@@ -506,10 +507,10 @@ slimed_to_death(struct kinfo *kptr)
         Strcpy(slimebuf, "green slime has been genocided...");
         if (iflags.last_msg == PLNMSG_OK_DONT_DIE)
             /* follows "OK, so you don't die." and arg is second sentence */
-            urgent_pline("Yes, you do.  %s", upstart(slimebuf));
+            urgent_pline("Yes, you do.  Green slime has been genocided...");
         else
             /* follows "The medallion crumbles to dust." */
-            urgent_pline("Unfortunately, %s", slimebuf);
+            urgent_pline("Unfortunately, green slime has been genocided...");
         /* die again; no possibility of amulet this time */
         done(GENOCIDED); /* [should it be done_timeout(GENOCIDED, SLIMED)?] */
         /* could be life-saved again (only in explore or wizard mode)
@@ -656,8 +657,11 @@ nh_timeout(void)
             u.uspellprot--;
             find_ac();
             if (!Blind)
-                Norep("The %s haze around you %s.", hcolor(NH_GOLDEN),
-                      u.uspellprot ? "becomes less dense" : "disappears");
+                Norep(u.uspellprot
+                          ? "The %s haze around you becomes less dense."
+                          : "The %s haze around you disappears.",
+                      i18n_active() ? hcolor_i18n(hcolor(NH_GOLDEN), TRUE)
+                                    : hcolor(NH_GOLDEN));
         }
     }
 
@@ -724,8 +728,8 @@ nh_timeout(void)
                 break;
             case FAST:
                 if (!Very_fast)
-                    You_feel("yourself slow down%s.",
-                             Fast ? " a bit" : "");
+                    You_feel(Fast ? "yourself slow down a bit."
+                                  : "yourself slow down.");
                 break;
             case CONFUSION:
                 /* So make_confused works properly */
@@ -876,15 +880,16 @@ nh_timeout(void)
                     if (stuck_in_wall())
                         You_feel("hemmed in again.");
                     else
-                        pline("You're back to your %s self again.",
-                              !Upolyd ? "normal" : "unusual");
+                        pline(!Upolyd
+                              ? "You're back to your normal self again."
+                              : "You're back to your unusual self again.");
                 }
                 break;
             case MAGICAL_BREATHING:
                 if (!Breathless) {
                     if (region_danger())
-                        You("cough%s",
-                            Poison_resistance ? "." : " and spit blood!");
+                        You(Poison_resistance ? "cough."
+                                              : "cough and spit blood!");
                 }
                 break;
             case STRANGLED:
@@ -1109,13 +1114,23 @@ hatch_egg(anything *arg, long timeout)
         switch (egg->where) {
         case OBJ_INVENT:
             knows_egg = TRUE; /* true even if you are blind */
-            if (!cansee_hatchspot)
+            if (!cansee_hatchspot && i18n_active())
+                You_feel("something drop from your pack!");
+            else if (i18n_active())
+                You_see("%s drop out of your pack!", monnambuf);
+            else if (!cansee_hatchspot)
                 You_feel("%s %s from your pack!", something,
                          locomotion(mon->data, "drop"));
             else
                 You_see("%s %s out of your pack!", monnambuf,
                         locomotion(mon->data, "drop"));
             if (yours) {
+                if (i18n_active())
+                    pline(siblings ? "Their cries sound like \"%s%s\""
+                                   : "Its cry sounds like \"%s%s\"",
+                          flags.female ? _("mommy") : _("daddy"),
+                          egg->spe ? "." : "?");
+                else
                 pline("%s %s %s like \"%s%s\"",
                       siblings ? "Their" : "Its",
                       ing_suffix(cry_sound(mon)),
@@ -1145,12 +1160,15 @@ hatch_egg(anything *arg, long timeout)
                             s_suffix(a_monnam(mon2)));
                     knows_egg = TRUE;
                 } else if (is_pool(mon->mx, mon->my)) {
-                    Strcpy(carriedby, "empty water");
+                    Strcpy(carriedby, _("empty water"));
                 } else {
-                    Strcpy(carriedby, "thin air");
+                    Strcpy(carriedby, _("thin air"));
                 }
-                You_see("%s %s out of %s!", monnambuf,
-                        locomotion(mon->data, "drop"), carriedby);
+                if (i18n_active())
+                    You_see("%s drop out of %s!", monnambuf, carriedby);
+                else
+                    You_see("%s %s out of %s!", monnambuf,
+                            locomotion(mon->data, "drop"), carriedby);
             }
             break;
 #if 0
@@ -1238,18 +1256,20 @@ slip_or_trip(void)
           anonymous "something" if there aren't any rocks.
         */
         what = (iflags.last_msg == PLNMSG_ONE_ITEM_HERE)
-                ? ((otmp->quan == 1L) ? "it"
-                      : Hallucination ? "they" : "them")
+                ? ((otmp->quan == 1L) ? _("it")
+                      : Hallucination ? _("they") : _("them"))
                 : (otmp->dknown || !Blind)
                       ? doname(otmp)
                       : ((otmp2 = sobj_at(ROCK, u.ux, u.uy)) == 0
-                             ? something
-                             : (otmp2->quan == 1L ? "a rock" : "some rocks"));
+                             ? _(something)
+                             : (otmp2->quan == 1L ? _("a rock")
+                                                  : _("some rocks")));
         if (Hallucination) {
             what = strcpy(buf, what);
             buf[0] = highc(buf[0]);
-            pline("Egads!  %s bite%s your %s!", what,
-                  (!otmp || otmp->quan == 1L) ? "s" : "", body_part(FOOT));
+            pline((!otmp || otmp->quan == 1L) ? "Egads!  %s bites your %s!"
+                                              : "Egads!  %s bite your %s!",
+                  what, body_part(FOOT));
         } else {
             You("trip over %s.", what);
         }
@@ -1263,6 +1283,16 @@ slip_or_trip(void)
         /* is fumbling from ice alone? */
         boolean ice_only = !(EFumbling || (HFumbling & ~FROMOUTSIDE));
 
+        if (i18n_active()) {
+            if (u.usteed)
+                pline(is_ice(u.ux, u.uy) ? "%s slips on the ice."
+                                         : "%s slips off the ice.",
+                      upstart(x_monnam(u.usteed, ARTICLE_THE, (char *) 0,
+                                       SUPPRESS_SADDLE, FALSE)));
+            else
+                You(is_ice(u.ux, u.uy) ? "slip on the ice."
+                                       : "slip off the ice.");
+        } else
         pline("%s %s %s the ice.",
               u.usteed ? upstart(x_monnam(u.usteed, ARTICLE_THE, (char *) 0,
                                           SUPPRESS_SADDLE, FALSE))
@@ -1301,12 +1331,15 @@ slip_or_trip(void)
         if (on_foot) {
             switch (rn2(4)) {
             case 1:
-                You("trip over your own %s.",
-                    Hallucination ? "elbow" : makeplural(body_part(FOOT)));
+                if (Hallucination)
+                    You("trip over your own elbow.");
+                else
+                    You("trip over your own %s.",
+                        makeplural(body_part(FOOT)));
                 break;
             case 2:
-                You("slip %s.",
-                    Hallucination ? "on a banana peel" : "and nearly fall");
+                You(Hallucination ? "slip on a banana peel."
+                                  : "slip and nearly fall.");
                 break;
             case 3:
                 You("flounder.");
@@ -1340,6 +1373,25 @@ slip_or_trip(void)
     }
 }
 
+#if 0
+/* for xgettext: forms given by objnam_fmt() in burn_object() */
+C_("feminine", "%s has burnt away."), C_("plural", "%s has burnt away."),
+C_("feminine plural", "%s has burnt away."),
+C_("feminine", "%s has run out of power."),
+C_("plural", "%s has run out of power."),
+C_("feminine plural", "%s has run out of power."),
+C_("feminine", "%s has gone out."), C_("plural", "%s has gone out."),
+C_("feminine plural", "%s has gone out."),
+C_("feminine", "%s is consumed!"), C_("plural", "%s is consumed!"),
+C_("feminine plural", "%s is consumed!"),
+#endif
+
+#if 0
+/* for xgettext */
+N_("it"), N_("they"), N_("them"), N_("a rock"), N_("some rocks"),
+N_("mommy"), N_("daddy"),
+#endif
+
 /* Print a lamp flicker message with tailer.  Only called if seen. */
 staticfn void
 see_lamp_flicker(struct obj *obj, const char *tailer)
@@ -1347,10 +1399,12 @@ see_lamp_flicker(struct obj *obj, const char *tailer)
     switch (obj->where) {
     case OBJ_INVENT:
     case OBJ_MINVENT:
-        pline("%s flickers%s.", Yname2(obj), tailer);
+        pline(*tailer ? "%s flickers considerably." : "%s flickers.",
+              Yname2(obj));
         break;
     case OBJ_FLOOR:
-        You_see("%s flicker%s.", an(xname(obj)), tailer);
+        You_see(*tailer ? "%s flicker considerably." : "%s flicker.",
+                an(xname(obj)));
         break;
     }
 }
@@ -1370,10 +1424,17 @@ lantern_message(struct obj *obj)
         You_see("a lantern getting dim.");
         break;
     case OBJ_MINVENT:
-        pline("%s lantern is getting dim.", s_suffix(Monnam(obj->ocarry)));
+        if (i18n_active())
+            pline("The lantern of %s is getting dim.",
+                  mon_nam(obj->ocarry));
+        else
+            pline("%s lantern is getting dim.",
+                  s_suffix(Monnam(obj->ocarry)));
         break;
     }
 }
+
+DISABLE_WARNING_FORMAT_NONLITERAL
 
 /*
  * Timeout callback for objects that are burning. E.g. lamps, candles.
@@ -1449,7 +1510,12 @@ burn_object(anything *arg, long timeout)
                 FALLTHROUGH;
                 /*FALLTHRU*/
             case OBJ_MINVENT:
-                pline("%spotion of oil has burnt away.", whose);
+                if (i18n_active()) {
+                    const char *nm = Yname2(obj);
+
+                    pline(objnam_fmt("%s has burnt away.", nm, obj), nm);
+                } else
+                    pline("%spotion of oil has burnt away.", whose);
                 break;
             case OBJ_FLOOR:
                 You_see("a burning potion of oil go out.");
@@ -1513,7 +1579,14 @@ burn_object(anything *arg, long timeout)
                     FALLTHROUGH;
                     /*FALLTHRU*/
                 case OBJ_MINVENT:
-                    if (obj->otyp == BRASS_LANTERN)
+                    if (i18n_active()) {
+                        const char *nm = Yname2(obj);
+
+                        pline(objnam_fmt((obj->otyp == BRASS_LANTERN)
+                                             ? "%s has run out of power."
+                                             : "%s has gone out.", nm, obj),
+                              nm);
+                    } else if (obj->otyp == BRASS_LANTERN)
                         pline("%slantern has run out of power.", whose);
                     else
                         pline("%s has gone out.", Yname2(obj));
@@ -1552,15 +1625,26 @@ burn_object(anything *arg, long timeout)
                 switch (obj->where) {
                 case OBJ_INVENT:
                 case OBJ_MINVENT:
+                    if (i18n_active() && menorah)
+                        pline(many ? "The candles of %s are getting short."
+                                   : "The candle of %s is getting short.",
+                              yname(obj));
+                    else if (i18n_active())
+                        pline(many ? "%s are getting short."
+                                   : "%s is getting short.", Yname2(obj));
+                    else
                     pline("%s%scandle%s getting short.", whose,
                           menorah ? "candelabrum's " : "",
                           many ? "s are" : " is");
                     break;
                 case OBJ_FLOOR:
-                    You_see("%scandle%s getting short.",
-                            menorah ? "a candelabrum's " : many ? "some "
-                                                                : "a ",
-                            many ? "s" : "");
+                    You_see(menorah ? (many
+                                       ? "a candelabrum's candles getting "
+                                         "short."
+                                       : "a candelabrum's candle getting "
+                                         "short.")
+                            : many ? "some candles getting short."
+                                   : "a candle getting short.");
                     break;
                 }
             break;
@@ -1570,15 +1654,27 @@ burn_object(anything *arg, long timeout)
                 switch (obj->where) {
                 case OBJ_INVENT:
                 case OBJ_MINVENT:
+                    if (i18n_active() && menorah)
+                        pline(many ? "The candle flames of %s flicker low!"
+                                   : "The candle flame of %s flickers low!",
+                              yname(obj));
+                    else if (i18n_active())
+                        pline(many ? "The flames of %s flicker low!"
+                                   : "The flame of %s flickers low!",
+                              yname(obj));
+                    else
                     pline("%s%scandle%s flame%s flicker%s low!", whose,
                           menorah ? "candelabrum's " : "", many ? "s'" : "'s",
                           many ? "s" : "", many ? "" : "s");
                     break;
                 case OBJ_FLOOR:
-                    You_see("%scandle%s flame%s flicker low!",
-                            menorah ? "a candelabrum's " : many ? "some "
-                                                                : "a ",
-                            many ? "s'" : "'s", many ? "s" : "");
+                    You_see(menorah ? (many
+                                       ? "a candelabrum's candles' flames "
+                                         "flicker low!"
+                                       : "a candelabrum's candle's flame "
+                                         "flicker low!")
+                            : many ? "some candles' flames flicker low!"
+                                   : "a candle's flame flicker low!");
                     break;
                 }
             break;
@@ -1593,12 +1689,17 @@ burn_object(anything *arg, long timeout)
                         FALLTHROUGH;
                         /*FALLTHRU*/
                     case OBJ_MINVENT:
-                        pline("%scandelabrum's flame%s.", whose,
-                              many ? "s die" : " dies");
+                        if (i18n_active())
+                            pline(many ? "The flames of %s die."
+                                       : "The flame of %s dies.",
+                                  yname(obj));
+                        else
+                            pline("%scandelabrum's flame%s.", whose,
+                                  many ? "s die" : " dies");
                         break;
                     case OBJ_FLOOR:
-                        You_see("a candelabrum's flame%s die.",
-                                many ? "s" : "");
+                        You_see(many ? "a candelabrum's flames die."
+                                     : "a candelabrum's flame die.");
                         break;
                     }
                 } else {
@@ -1609,15 +1710,21 @@ burn_object(anything *arg, long timeout)
                            FALLTHROUGH;
                         /*FALLTHRU*/
                     case OBJ_MINVENT:
-                        pline("%s %s consumed!", Yname2(obj),
-                              many ? "are" : "is");
+                        if (i18n_active()) {
+                            const char *nm = Yname2(obj);
+
+                            pline(objnam_fmt("%s is consumed!", nm, obj),
+                                  nm);
+                        } else
+                            pline("%s %s consumed!", Yname2(obj),
+                                  many ? "are" : "is");
                         break;
                     case OBJ_FLOOR:
                         /*
                           You see some wax candles consumed!
                           You see a wax candle consumed!
                          */
-                        You_see("%s%s consumed!", many ? "some " : "",
+                        You_see(many ? "some %s consumed!" : "%s consumed!",
                                 many ? xname(obj) : an(xname(obj)));
                         need_newsym = TRUE;
                         break;
@@ -1678,6 +1785,8 @@ burn_object(anything *arg, long timeout)
     if (need_invupdate)
         update_inventory();
 }
+
+RESTORE_WARNING_FORMAT_NONLITERAL
 
 /*
  * Start a burn timeout on the given object. If not "already lit" then
@@ -1952,6 +2061,7 @@ do_storms(void)
 
 staticfn const char *kind_name(short);
 staticfn void print_queue(winid, timer_element *);
+staticfn int tmo_strlen(const char *);
 staticfn void insert_timer(timer_element *);
 staticfn timer_element *remove_timer(timer_element **, short, ANY_P *);
 staticfn void write_timer(NHFILE *, timer_element *);
@@ -2017,9 +2127,9 @@ print_queue(winid win, timer_element *base)
     char buf[BUFSZ];
 
     if (!base) {
-        putstr(win, 0, " <empty>");
+        putstr(win, 0, _(" <empty>"));
     } else {
-        putstr(win, 0, "timeout  id   kind   call");
+        putstr(win, 0, _("timeout  id   kind   call"));
         for (curr = base; curr; curr = curr->next) {
 #ifdef VERBOSE_TIMER
             Sprintf(buf, " %4ld   %4ld  %-6s %s(%s)", curr->timeout,
@@ -2036,6 +2146,18 @@ print_queue(winid win, timer_element *base)
     }
 }
 
+/* number of characters (not bytes, for UTF-8 translations) in s */
+staticfn int
+tmo_strlen(const char *s)
+{
+    int n = 0;
+
+    for (; *s; ++s)
+        if ((*s & 0xc0) != 0x80) /* not a UTF-8 continuation byte */
+            ++n;
+    return n;
+}
+
 /* the #timeout command */
 int
 wiz_timeout_queue(void)
@@ -2050,10 +2172,10 @@ wiz_timeout_queue(void)
     if (win == WIN_ERR)
         return ECMD_OK;
 
-    Sprintf(buf, "Current time = %ld.", svm.moves);
+    Sprintf(buf, _("Current time = %ld."), svm.moves);
     putstr(win, 0, buf);
     putstr(win, 0, "");
-    putstr(win, 0, "Active timeout queue:");
+    putstr(win, 0, _("Active timeout queue:"));
     putstr(win, 0, "");
     print_queue(win, gt.timer_base);
 
@@ -2067,7 +2189,7 @@ wiz_timeout_queue(void)
         intrinsic = u.uprops[p].intrinsic;
         if (intrinsic & TIMEOUT) {
             ++count;
-            if ((ln = (int) strlen(propname)) > longestlen)
+            if ((ln = tmo_strlen(C_("property", propname))) > longestlen)
                 longestlen = ln;
         }
         if (specindx == 0 && p == COLD_RES) /* was FIRE_RES but has changed */
@@ -2075,24 +2197,27 @@ wiz_timeout_queue(void)
     }
     putstr(win, 0, "");
     if (!count) {
-        putstr(win, 0, "No timed properties.");
+        putstr(win, 0, _("No timed properties."));
     } else {
-        putstr(win, 0, "Timed properties:");
+        putstr(win, 0, _("Timed properties:"));
         putstr(win, 0, "");
         for (i = 0; (propname = propertynames[i].prop_name) != 0; ++i) {
             p = propertynames[i].prop_num;
             intrinsic = u.uprops[p].intrinsic;
             if (intrinsic & TIMEOUT) {
                 if (specindx > 0 && i >= specindx) {
-                    putstr(win, 0, " -- settable via #wizintrinsic only --");
+                    putstr(win, 0,
+                           _(" -- settable via #wizintrinsic only --"));
                     specindx = 0;
                 }
                 /* timeout value can be up to 16777215 (0x00ffffff) but
                    width of 4 digits should result in values lining up
                    almost all the time (if/when they don't, it won't
                    look nice but the information will still be accurate) */
-                Sprintf(buf, " %*s %4ld", -longestlen, propname,
-                        (intrinsic & TIMEOUT));
+                propname = C_("property", propname);
+                Snprintf(buf, sizeof buf, " %s%*s %4ld", propname,
+                         longestlen - tmo_strlen(propname), "",
+                         (intrinsic & TIMEOUT));
                 putstr(win, 0, buf);
             }
         }
@@ -2101,12 +2226,12 @@ wiz_timeout_queue(void)
         putstr(win, 0, "");
         /* decremented when engulfer makes a move, so can last longer than
            the number of turns reported if engulfer is slow */
-        Sprintf(buf, "Swallow countdown is %u.", u.uswldtim);
+        Sprintf(buf, _("Swallow countdown is %u."), u.uswldtim);
         putstr(win, 0, buf);
     }
     if (u.uinvault) {
         putstr(win, 0, "");
-        Sprintf(buf, "Vault counter is %d.", u.uinvault);
+        Sprintf(buf, _("Vault counter is %d."), u.uinvault);
         putstr(win, 0, buf);
     }
     if (any_visible_region()) {
@@ -2114,10 +2239,10 @@ wiz_timeout_queue(void)
     }
     if (svl.level.flags.stasis_until >= svm.moves) {
         putstr(win, 0, "");
-        Sprintf(buf, "Level is no-teleport for %ld %s.",
-                svl.level.flags.stasis_until - svm.moves + 1L,
-                (svl.level.flags.stasis_until - svm.moves > 0L)
-                  ? "turns" : "more turn");
+        Sprintf(buf, (svl.level.flags.stasis_until - svm.moves > 0L)
+                       ? _("Level is no-teleport for %ld turns.")
+                       : _("Level is no-teleport for %ld more turn."),
+                svl.level.flags.stasis_until - svm.moves + 1L);
         putstr(win, 0, buf);
     }
     display_nhwindow(win, FALSE);

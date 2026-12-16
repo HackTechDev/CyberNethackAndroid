@@ -298,6 +298,8 @@ mon_aligntyp(struct monst *mon)
  *      - caller needs to inhibit Hallucination if it wants to force
  *              the true name even when under that influence
  */
+DISABLE_WARNING_FORMAT_NONLITERAL
+
 char *
 priestname(
     struct monst *mon,
@@ -313,6 +315,76 @@ priestname(
 
     if (!mon->ispriest && !mon->isminion) /* should never happen...  */
         return strcpy(pname, what);       /* caller must be confused */
+
+#ifdef NHI18N
+    if (i18n_active()) {
+        /* whole translatable noun phrases ("prêtre de %s"), the
+           adjectives after the noun and the article agreeing with it */
+        char noun[BUFSZ];
+        boolean ispri = (mon->ispriest || aligned_priest || high_priest),
+                showgod = (do_hallu || !high_priest || reveal_high_priest
+                           || !Is_astralevel(&u.uz) || m_next2u(mon)
+                           || program_state.gameover),
+                fem = mon->female;
+        const char *god = halu_gname(mon_aligntyp(mon)), *fmt;
+
+        if (ispri) {
+            if (do_hallu)
+                fmt = !showgod ? (high_priest ? _("grand poohbah")
+                                              : _("poohbah"))
+                      : high_priest ? _("grand poohbah of %s")
+                        : _("poohbah of %s");
+            else if (high_priest)
+                fmt = !showgod ? (fem ? _("high priestess") : _("high priest"))
+                      : fem ? _("high priestess of %s")
+                        : _("high priest of %s");
+            else
+                fmt = !showgod ? (fem ? _("priestess") : _("priest"))
+                      : fem ? _("priestess of %s") : _("priest of %s");
+            Snprintf(noun, sizeof noun, fmt, god);
+        } else {
+            /* minion: Angel &c, possibly guardian or renegade */
+            const char *mnam = do_hallu ? what : C_("monster", what);
+
+            if (mon->mtame && !strcmpi(what, "Angel"))
+                Snprintf(noun, sizeof noun, _("guardian %s"), mnam);
+            else
+                Strcpy(noun, mnam);
+            if (EMIN(mon)->renegade) {
+                char tmp[BUFSZ];
+
+                Snprintf(tmp, sizeof tmp, _("renegade %s"), noun);
+                Strcpy(noun, tmp);
+            }
+            if (showgod) {
+                char tmp[BUFSZ];
+
+                Snprintf(tmp, sizeof tmp, _("%s of %s"), noun, god);
+                Strcpy(noun, tmp);
+            }
+            fem = i18n_mon_fem(mon);
+        }
+        if (mon->minvis) {
+            char tmp[BUFSZ];
+
+            Snprintf(tmp, sizeof tmp, _("invisible %s"), noun);
+            Strcpy(noun, tmp);
+        }
+        if (article == ARTICLE_YOUR || (article == ARTICLE_A && high_priest))
+            article = ARTICLE_THE;
+        if (article == ARTICLE_THE)
+            fmt = i18n_vowel_start(noun) ? C_("priest elided", "the %s")
+                  : fem ? C_("priest feminine", "the %s")
+                    : C_("priest", "the %s");
+        else if (article == ARTICLE_A)
+            fmt = fem ? C_("priest feminine", "a %s") : C_("priest", "a %s");
+        else
+            fmt = "%s";
+        Snprintf(pname, BUFSZ, fmt, noun);
+        i18n_contract(pname); /* "%s @de %s" of a minion */
+        return pname;
+    }
+#endif /* NHI18N */
 
     /* for high priest(ess), "high" (or "grand" for poohbah) will be inserted
        [this was done near the end but we want 'what' to be updated sooner] */
@@ -366,6 +438,8 @@ priestname(
     return pname;
 }
 
+RESTORE_WARNING_FORMAT_NONLITERAL
+
 boolean
 p_coaligned(struct monst *priest)
 {
@@ -405,6 +479,18 @@ findpriest(char roomno)
 
 DISABLE_WARNING_FORMAT_NONLITERAL
 
+#if 0
+/* for xgettext: feelings of intemple(), with the prefix of You() */
+N_("You have a forbidding feeling..."),
+N_("You have a strange forbidding feeling..."),
+N_("You experience a sense of peace."),
+N_("You experience an unusual sense of peace."),
+/* and the forms of the priest's greetings for a female hero */
+NC_("heroine", "Infidel, you have entered Moloch's Sanctum!"),
+NC_("heroine", "Pilgrim, you enter a desecrated place!"),
+NC_("heroine", "Pilgrim, you enter a sacred place!"),
+#endif
+
 /* called from check_special_room() when the player enters the temple room */
 void
 intemple(int roomno)
@@ -414,7 +500,6 @@ intemple(int roomno)
     boolean shrined, sanctum, can_speak;
     long *this_time, *other_time;
     const char *msg1, *msg2;
-    char buf[BUFSZ];
 
     /* don't do anything if hero is already in the room */
     if (temple_occupied(u.urooms0))
@@ -449,19 +534,18 @@ intemple(int roomno)
         if (sanctum && Is_sanctum(&u.uz)) {
             if (priest->mpeaceful) {
                 /* first time inside */
-                msg1 = "Infidel, you have entered Moloch's Sanctum!";
-                msg2 = "Be gone!";
+                msg1 = N_("Infidel, you have entered Moloch's Sanctum!");
+                msg2 = N_("Be gone!");
                 priest->mpeaceful = 0;
                 /* became angry voluntarily; no penalty for attacking him */
                 set_malign(priest);
             } else {
                 /* repeat visit, or attacked priest before entering */
-                msg1 = "You desecrate this place by your presence!";
+                msg1 = N_("You desecrate this place by your presence!");
             }
         } else if (svm.moves >= epri_p->enter_time) {
-            Sprintf(buf, "Pilgrim, you enter a %s place!",
-                    !shrined ? "desecrated" : "sacred");
-            msg1 = buf;
+            msg1 = !shrined ? N_("Pilgrim, you enter a desecrated place!")
+                            : N_("Pilgrim, you enter a sacred place!");
         }
         if (msg1 && can_speak && !Deaf) {
             SetVoice(priest, 0, 80, 0);
@@ -473,13 +557,15 @@ intemple(int roomno)
         if (!sanctum) {
             if (!shrined || !p_coaligned(priest)
                 || u.ualign.record <= ALGN_SINNED) {
-                msg1 = "have a%s forbidding feeling...";
-                msg2 = (!shrined || !p_coaligned(priest)) ? "" : " strange";
+                msg1 = (!shrined || !p_coaligned(priest))
+                           ? "have a forbidding feeling..."
+                           : "have a strange forbidding feeling...";
                 this_time = &epri_p->hostile_time;
                 other_time = &epri_p->peaceful_time;
             } else {
-                msg1 = "experience %s sense of peace.";
-                msg2 = (u.ualign.record >= ALGN_DEVOUT) ? "a" : "an unusual";
+                msg1 = (u.ualign.record >= ALGN_DEVOUT)
+                           ? "experience a sense of peace."
+                           : "experience an unusual sense of peace.";
                 this_time = &epri_p->peaceful_time;
                 other_time = &epri_p->hostile_time;
             }
@@ -487,7 +573,7 @@ intemple(int roomno)
                if alignment update has caused it to switch from
                forbidding to sense-of-peace or vice versa */
             if (svm.moves >= *this_time || *other_time >= *this_time) {
-                You(msg1, msg2);
+                You1(msg1);
                 *this_time = svm.moves + (long) d(10, 20); /* ~55 */
                 /* avoid being tricked by the RNG:  switch might have just
                    happened and previous random threshold could be larger */
@@ -521,9 +607,11 @@ intemple(int roomno)
                    != 0) {
             int ngen = svm.mvitals[PM_GHOST].born;
             if (canspotmon(mtmp))
-                pline("A%s ghost appears next to you%c",
-                      ngen < 5 ? "n enormous" : "",
-                      ngen < 10 ? '!' : '.');
+                pline(ngen < 5 ? (ngen < 10
+                                  ? "An enormous ghost appears next to you!"
+                                  : "An enormous ghost appears next to you.")
+                      : (ngen < 10 ? "A ghost appears next to you!"
+                                   : "A ghost appears next to you."));
             else
                 You("sense a presence close by!");
             mtmp->mpeaceful = 0;
@@ -532,7 +620,7 @@ intemple(int roomno)
                 You("are frightened to death, and unable to move.");
             nomul(-3);
             gm.multi_reason = "being terrified of a ghost";
-            gn.nomovemsg = "You regain your composure.";
+            gn.nomovemsg = N_("You regain your composure.");
         }
     }
 }
@@ -583,14 +671,17 @@ priest_talk(struct monst *priest)
     /* priests don't chat unless peaceful and in their own temple */
     if (!inhistemple(priest) || !priest->mpeaceful || helpless(priest)) {
         static const char *const cranky_msg[3] = {
-            "Thou wouldst have words, eh?  I'll give thee a word or two!",
-            "Talk?  Here is what I have to say!",
-            "Pilgrim, I would speak no longer with thee."
+            N_("Thou wouldst have words, eh?  I'll give thee a word or two!"),
+            N_("Talk?  Here is what I have to say!"),
+            N_("Pilgrim, I would speak no longer with thee.")
         };
 
         if (helpless(priest)) {
-            pline("%s breaks out of %s reverie!", Monnam(priest),
-                  mhis(priest));
+            if (i18n_active())
+                pline("%s breaks out of its reverie!", Monnam(priest));
+            else
+                pline("%s breaks out of %s reverie!", Monnam(priest),
+                      mhis(priest));
             priest->mfrozen = priest->msleeping = 0;
             priest->mcanmove = 1;
         }
@@ -615,10 +706,16 @@ priest_talk(struct monst *priest)
             if (pmoney > 0L) {
                 const char *bits;
                 bits = (Hallucination) ? currency(pmoney)
-                                       : (pmoney == 1L) ? "bit" : "bits";
+                                       : (pmoney == 1L) ? N_("bit")
+                                                        : N_("bits");
                 /* Note: two bits is actually 25 cents.  Hmm. */
-                pline("%s gives you %s%s for an ale.", Monnam(priest),
-                      (pmoney == 1L) ? "one " : "two ", bits);
+                if (i18n_active())
+                    pline((pmoney == 1L) ? "%s gives you one %s for an ale."
+                                         : "%s gives you two %s for an ale.",
+                          Monnam(priest), Hallucination ? bits : _(bits));
+                else
+                    pline("%s gives you %s%s for an ale.", Monnam(priest),
+                          (pmoney == 1L) ? "one " : "two ", bits);
                 money2u(priest, pmoney > 1L ? 2 : 1);
             } else
                 pline("%s preaches the virtues of poverty.", Monnam(priest));
@@ -853,8 +950,12 @@ ghod_hitsu(struct monst *priest)
               a_gname_at(ax, ay));
         break;
     case 1:
-        pline("%s voice booms:  \"How darest thou harm my servant!\"",
-              s_suffix(a_gname_at(ax, ay)));
+        if (i18n_active())
+            pline("The voice of %s booms:  \"How darest thou harm my "
+                  "servant!\"", a_gname_at(ax, ay));
+        else
+            pline("%s voice booms:  \"How darest thou harm my servant!\"",
+                  s_suffix(a_gname_at(ax, ay)));
         break;
     default:
         pline("%s roars:  \"Thou dost profane my shrine!\"",

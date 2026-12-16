@@ -15,6 +15,7 @@ staticfn void moveloop_preamble(boolean);
 staticfn void u_calc_moveamt(int);
 staticfn void maybe_generate_rnd_mon(void);
 staticfn void maybe_do_tutorial(void);
+staticfn const char *occtxt_i18n(const char *);
 #ifdef POSITIONBAR
 staticfn void do_positionbar(void);
 #endif
@@ -56,14 +57,14 @@ moveloop_preamble(boolean resuming)
     /* side-effects from the real world */
     flags.moonphase = phase_of_the_moon();
     if (flags.moonphase == FULL_MOON) {
-        You("are lucky!  Full moon tonight.");
+        pline(_("You are lucky!  Full moon tonight."));
         change_luck(1);
     } else if (flags.moonphase == NEW_MOON) {
-        pline("Be careful!  New moon tonight.");
+        pline(_("Be careful!  New moon tonight."));
     }
     flags.friday13 = friday_13th();
     if (flags.friday13) {
-        pline("Watch out!  Bad things can happen on Friday the 13th.");
+        pline(_("Watch out!  Bad things can happen on Friday the 13th."));
         change_luck(-1);
     }
 
@@ -105,8 +106,9 @@ moveloop_preamble(boolean resuming)
 
     program_state.in_moveloop = 1;
     /* for perm_invent preset at startup, display persistent inventory after
-       invent is fully populated and the in_moveloop flag has been set */
-    if (iflags.perm_invent)
+       invent is fully populated and the in_moveloop flag has been set;
+       likewise for the paperdoll (curses) */
+    if (iflags.perm_invent || iflags.wc2_paperdoll)
         update_inventory();
 }
 
@@ -575,7 +577,7 @@ maybe_do_tutorial(void)
         assign_level(&u.ucamefrom, &u.uz);
         iflags.nofollowers = TRUE;
         schedule_goto(&sp->dlevel, UTOTYPE_NONE,
-                      "Entering the tutorial.", (char *) 0);
+                      N_("Entering the tutorial."), (char *) 0);
         deferred_goto();
         vision_recalc(0);
         docrt();
@@ -680,12 +682,49 @@ regen_hp(int wtcap)
 
 #undef U_CAN_REGEN
 
+#if 0
+/* occupations given to set_occupation() */
+NC_("occupation", "searching") NC_("occupation", "waiting")
+NC_("occupation", "digging") NC_("occupation", "chopping")
+NC_("occupation", "setting the trap") NC_("occupation", "disarming")
+NC_("occupation", "disrobing") NC_("occupation", "forcing the lock")
+NC_("occupation", "opening the tin") NC_("occupation", "eating non-food")
+NC_("occupation", "studying") NC_("occupation", "engraving")
+N_("eating %s") N_("wiping off your %s")
+#endif
+
+/* translation of occupation text txt, for "You stop <txt>." */
+staticfn const char *
+occtxt_i18n(const char *txt)
+{
+#ifdef NHI18N
+    static char buf[BUFSZ];
+    const char *res;
+
+    if (!i18n_active())
+        return txt;
+    if ((res = i18n_lookup("occupation", txt)) != 0
+        || (res = i18n_lookup("lock action", txt)) != 0)
+        return res;
+    /* composed by eatfood() and dowipe(); the rest is translated */
+    if (!strncmp(txt, "eating ", 7)) {
+        Snprintf(buf, sizeof buf, _("eating %s"), txt + 7);
+        return buf;
+    }
+    if (!strncmp(txt, "wiping off your ", 16)) {
+        Snprintf(buf, sizeof buf, _("wiping off your %s"), txt + 16);
+        return buf;
+    }
+#endif
+    return txt;
+}
+
 void
 stop_occupation(void)
 {
     if (go.occupation) {
         if (!maybe_finished_meal(TRUE))
-            You("stop %s.", go.occtxt);
+            You("stop %s.", occtxt_i18n(go.occtxt));
         go.occupation = (int (*)(void)) 0;
         disp.botl = TRUE; /* in case u.uhs changed */
         nomul(0);
@@ -862,7 +901,8 @@ welcome(boolean new_game) /* false => restoring an old game */
     /* skip "welcome back" if restoring a doomed character */
     if (!new_game && Upolyd && ugenocided()) {
         /* death via self-genocide is pending */
-        pline("You're back, but you still feel %s inside.", udeadinside());
+        pline("You're back, but you still feel %s inside.",
+              gendered_word(udeadinside(), poly_gender()));
         return;
     }
 
@@ -911,9 +951,31 @@ welcome(boolean new_game) /* false => restoring an old game */
             (currentgend && gu.urole.name.f) ? gu.urole.name.f
                                              : gu.urole.name.m);
 
-    pline(new_game ? "%s %s, welcome to NetHack!  You are a%s."
-                   : "%s %s, the%s, welcome back to NetHack!",
-          Hello((struct monst *) 0), svp.plname, buf);
+    if (i18n_active()) {
+        /* "<role> <race> <alignment>", the gender being conveyed by the
+           gendered words; alignment omitted as above */
+        char tbuf[BUFSZ];
+        boolean showalign = (new_game || adrift
+                             || (u.ualignbase[A_ORIGINAL]
+                                 != u.ualignbase[A_CURRENT]));
+        aligntyp algn = adrift ? u.ualign.type : u.ualignbase[A_CURRENT];
+
+        Sprintf(tbuf, "%s %s",
+                (currentgend && gu.urole.name.f)
+                    ? _(gu.urole.name.f)
+                    : gendered_word(gu.urole.name.m, currentgend),
+                gendered_word(gu.urace.adj, currentgend));
+        if (showalign)
+            Sprintf(eos(tbuf), " %s",
+                    gendered_word(align_str(algn), currentgend));
+        pline(new_game ? _("%s %s, welcome to NetHack!  You are %s.")
+                       : _("%s %s, the %s, welcome back to NetHack!"),
+              Hello((struct monst *) 0), svp.plname, tbuf);
+    } else {
+        pline(new_game ? "%s %s, welcome to NetHack!  You are a%s."
+                       : "%s %s, the%s, welcome back to NetHack!",
+              Hello((struct monst *) 0), svp.plname, buf);
+    }
 
     if (new_game) {
         /* guarantee that 'major' event category is never empty */

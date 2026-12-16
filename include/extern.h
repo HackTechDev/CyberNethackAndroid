@@ -264,6 +264,7 @@ extern void free_ebones(struct monst *) NONNULLARG1;
 extern char *get_strength_str(void);
 extern char *do_statusline1(void);
 extern void check_gold_symbol(void);
+extern const char *title_the(void);
 extern char *do_statusline2(void);
 extern void bot(void);
 extern void timebot(void);
@@ -692,6 +693,15 @@ extern int call_ok(struct obj *);
 extern int docallcmd(void);
 extern void docall(struct obj *) NONNULLARG1;
 extern const char *rndghostname(void);
+extern const char *i18n_ordin(int, boolean);
+#ifdef NHI18N
+extern boolean monnam_is_feminine(struct monst *) NONNULLARG1;
+extern char *i18n_the(const char *) NONNULLARG1;
+extern char *i18n_the_ctx(const char *, const char *) NONNULLARG12;
+extern char *i18n_an_ctx(const char *, const char *) NONNULLARG12;
+extern boolean i18n_noun_fem(const char *) NONNULLARG1;
+extern char *i18n_mon_plural(const char *) NONNULLARG1;
+#endif
 extern char *x_monnam(struct monst *, int, const char *, int, boolean) NONNULLARG1;
 extern char *l_monnam(struct monst *) NONNULLARG1;
 extern char *mon_nam(struct monst *) NONNULLARG1;
@@ -715,6 +725,7 @@ extern char *minimal_monnam(struct monst *, boolean);
 extern char *bogusmon(char *, char *) NONNULLARG1;
 extern char *rndmonnam(char *);
 extern const char *hcolor(const char *);
+extern const char *hcolor_i18n(const char *, boolean);
 extern const char *rndcolor(void);
 extern const char *hliquid(const char *);
 extern const char *roguename(void);
@@ -941,6 +952,8 @@ int windows_early_options(const char *);
 
 /* ### eat.c ### */
 
+extern int tin_kind(struct obj *) NONNULLARG1;
+extern const char *tin_preparation(int);
 extern void eatmupdate(void);
 extern boolean is_edible(struct obj *) NONNULLARG1;
 extern void init_uhunger(void);
@@ -1516,6 +1529,7 @@ extern int buzzmu(struct monst *, struct attack *) NONNULLARG12;
 extern void runtime_info_init(void);
 extern const char *do_runtime_info(int *) NO_NNARGS;
 extern void release_runtime_info(void);
+extern void rebuild_runtime_opttext(void);
 extern char *mdlib_version_string(char *, const char *) NONNULL NONNULLPTRS;
 
 /* ### mhitm.c ### */
@@ -2077,6 +2091,24 @@ extern void awaken_soldiers(struct monst *) NONNULLARG1;
 extern int do_play_instrument(struct obj *) NONNULLARG1;
 enum instruments obj_to_instr(struct obj *) NONNULLARG1;
 
+/* ### nhi18n.c ### */
+
+#ifdef NHI18N
+extern const char *nh_gettext(const char *) FORMAT_ARG(1);
+extern const char *nh_pgettext(const char *, const char *) FORMAT_ARG(2);
+extern boolean i18n_translating(void);
+extern const char *i18n_lookup(const char *, const char *) NONNULLARG12;
+extern const char *i18n_text(const char *, const char *) NONNULLARG12;
+extern const char *nh_npgettext(const char *, const char *, boolean)
+                                                            NONNULLARG2;
+extern void i18n_suspend(boolean);
+extern boolean i18n_vowel_start(const char *) NONNULLARG1;
+extern const char *i18n_datafile(const char *) NONNULLARG1;
+extern void i18n_contract(char *) NONNULLARG1;
+extern boolean i18n_set_language(const char *) NONNULLARG1;
+extern const char *i18n_language(void);
+#endif
+
 /* ### nhlsel.c ### */
 
 #if !defined(CROSSCOMPILE) || defined(CROSSCOMPILE_TARGET)
@@ -2205,6 +2237,13 @@ extern void objects_globals_init(void);
 
 /* ### objnam.c ### */
 
+#ifdef NHI18N
+extern const char *objnam_english(const char *) NONNULLARG1;
+extern boolean objnam_feminine(const char *) NONNULLARG1;
+extern const char *objnam_fmt(const char *, const char *, struct obj *)
+                                                FORMAT_ARG(1) NONNULLARG1;
+extern const char *objnam_adj(const char *, const char *) NONNULLARG12;
+#endif
 extern void maybereleaseobuf(char *) NONNULLARG1;
 extern char *obj_typename(int);
 extern char *simple_typename(int);
@@ -2345,6 +2384,7 @@ extern void check_perm_invent_again(void);
 
 /* ### pager.c ### */
 
+extern const char *look_descr(const char *, int) NONNULLARG1;
 extern char *self_lookat(char *) NONNULL NONNULLARG1;
 extern char *monhealthdescr(struct monst *mon, boolean,
                             char *) NONNULL NONNULLARG3;
@@ -2516,7 +2556,11 @@ extern int dopoly(void);
 extern int domindblast(void);
 extern void uunstick(void);
 extern void skinback(boolean);
+extern const char *mbodypart_english(struct monst *, int) NONNULLARG1;
 extern const char *mbodypart(struct monst *, int) NONNULLARG1;
+#ifdef NHI18N
+extern const char *bodypart_plural_i18n(const char *) NONNULLARG1;
+#endif
 extern const char *body_part(int);
 extern int poly_gender(void);
 extern void ugolemeffects(int, int);
@@ -2745,6 +2789,7 @@ extern void relative_time_to_moves(long *);
 /* ### rip.c ### */
 
 extern void genl_outrip(winid, int, time_t);
+extern void killer_i18n(char *, unsigned, int);
 
 /* ### rnd.c ### */
 
@@ -2766,6 +2811,7 @@ extern void shuffle_int_array(int *, int) NONNULLARG1;
 
 /* ### role.c ### */
 
+extern const char *gendered_word(const char *, int) NONNULLARG1;
 extern boolean validrole(int);
 extern boolean validrace(int, int);
 extern boolean validgend(int, int, int);
@@ -3877,6 +3923,7 @@ extern int wiz_show_stats(void);
 extern int wiz_show_vision(void);
 extern int wiz_show_wmodes(void);
 extern int wiz_smell(void);
+extern const char *wiz_stat_label(const char *);
 extern int wiz_telekinesis(void);
 extern int wiz_where(void);
 extern int wiz_wish(void);
