@@ -6,7 +6,7 @@
 - **JDK 17**
 - **Android SDK** with `platforms;android-34` and `build-tools;35.0.0`
 - **Android NDK** `21.4.7075529` (via `sdkmanager`: `ndk;21.4.7075529`)
-- **Host build tools**: `gcc`, `make`, `curl`
+- **Host build tools**: `gcc`, `make`, `curl`, `gettext` (`msgfmt`, `msgcat`)
 
 ## One-time setup
 

@@ -71,6 +71,10 @@ MOREALL += ( cd src && $(MAKE) pregame && $(MAKE) $(NETHACK_SO) )
 ifdef MAKEFILE_TOP
 android-all:
 	true; $(MOREALL)
+
+# Message catalogs and translated data files (see Makefile.top).  Run this
+# while util/makedefs is still the host build.
+android-i18n: $(MOFILES) $(VARDATI18N)
 endif # MAKEFILE_TOP
 
 ifdef MAKEFILE_SRC

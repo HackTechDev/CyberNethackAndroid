@@ -56,6 +56,19 @@ The `.so` is copied to `app/libs/<abi>/`, and the data to `app/assets/nethackdir
 - `include/androidconf.h` is the place for engine feature switches on Android.
 - The engine is not completely vanilla. Small `ANDROID` / `ANDROID_GRAPHICS` blocks exist in `src/files.c` (listing saved and still-running games), `src/cfgfiles.c` (config file lookup), `src/windows.c`, `include/winprocs.h` and `include/global.h`. Expect conflicts there when merging upstream, and keep new engine edits behind those guards.
 
+## French translation and Cyberpunk theme
+
+Imported from a separate PC project (`NetHack-5.0.0`, branch `cybernethack`), without its Qt, X11 and curses parts. `CYBERPUNK.md` describes the theme.
+
+- `src/nhi18n.c` loads a message catalog chosen by `OPTIONS=language:<lang>`: `fr@cyber` (default, set by `NHI18N_DEFAULT_LANG` in `include/unixconf.h`), `fr` or `en`. Mark new text with `_()` and friends (`include/nhi18n.h`).
+- `po/fr.po` is the French catalog. `po/themes/fr@cyber.po` holds only the entries the theme changes; the build merges the two.
+- The core translates prompts before they reach the window port, so `winandroid.c` must never match English prompt text alone.
+- Everything sent to Java is UTF-8 (`useCP437Decoder` is false). `winandroid.c` converts leftover CP437 bytes, including IBMgraphics map symbols. Use `create_jstring()`, not `NewStringUTF()`, which aborts on text truncated inside a character.
+- `make android-i18n` builds the catalogs and translated data with the host `makedefs`. Translated data files go into `nhdat`; the `.mo` files are separate assets.
+- Bump `sys/android/app/assets/ver` when data files change, or existing installs keep the old ones. Change only the last digit: a new tens digit replaces the player's `defaults.nh`, and a new hundreds digit deletes saves.
+- Do not run `make update-po` here: the Qt, X11 and curses sources are missing, so their strings would be dropped.
+- Labels drawn by ForkFront (command buttons, settings, `St:`, condition names) are still English.
+
 ## Commits
 
 From CONTRIBUTING.md:

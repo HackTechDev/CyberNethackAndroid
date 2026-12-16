@@ -53,9 +53,11 @@ write_save_meta(void)
     if (!fp)
         return;
 
-    role_name = (flags.female && gu.urole.name.f) ? gu.urole.name.f : gu.urole.name.m;
-    race_name = gu.urace.noun;
-    gender = flags.female ? "female" : "male";
+    role_name = (flags.female && gu.urole.name.f)
+                    ? _(gu.urole.name.f)
+                    : gendered_word(gu.urole.name.m, flags.female);
+    race_name = gendered_word(gu.urace.noun, flags.female);
+    gender = _(flags.female ? "female" : "male");
 
     switch (u.ualign.type) {
     case A_LAWFUL:  alignment = "Lawful";   break;
@@ -63,6 +65,7 @@ write_save_meta(void)
     case A_CHAOTIC: alignment = "Chaotic";  break;
     default:        alignment = "Unaligned"; break;
     }
+    alignment = gendered_word(alignment, flags.female);
 
     fprintf(fp, "role=%s\n",      role_name ? role_name : "");
     fprintf(fp, "race=%s\n",      race_name ? race_name : "");

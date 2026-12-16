@@ -62,8 +62,8 @@ cd "$ROOT"
 
 info "Vérification de l'environnement"
 
-for tool in git gcc make curl; do
-    command -v "$tool" >/dev/null || die "outil manquant : $tool"
+for tool in git gcc make curl msgfmt msgcat; do
+    command -v "$tool" >/dev/null || die "outil manquant : $tool (msgfmt et msgcat : paquet gettext)"
 done
 
 # JDK 17 : JAVA_HOME s'il convient, sinon recherche dans /usr/lib/jvm.

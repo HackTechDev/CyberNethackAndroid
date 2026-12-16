@@ -25,6 +25,15 @@
   `Gurr Android Nethack 3.6.0` comme client et `54` comme version de NetHack.
   Vérifier ces valeurs pour NetHack 5.0.0.
 
+- [ ] **Traduction sur Android** : jouer une partie complète en `fr@cyber` et
+  relever les textes restés en anglais ou coupés.
+
+## Traduction
+
+- [ ] **Traduire ForkFront** : boutons de commande, réglages, libellés de la
+  barre d'état (`St:`, `Blind`...). Demande un fork du sous-module.
+- [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval.
+
 ## Mineur
 
 - [x] **Commentaire inexact dans `win/android/winandroid.c`** : il indique que

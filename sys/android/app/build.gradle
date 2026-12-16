@@ -97,6 +97,8 @@ task buildNative(type: Exec) {
         // Generate the loose data files (data, rumors, oracles, ...).
         // "options" is not part of the default target but is packed below.
         "make -C dat all options && " +
+        // Compile the translations: dat/<lang>.mo and dat/<file>.<lang>.
+        "make android-i18n && " +
         // Pack the librarian payload into dat/nhdat. The file list mirrors
         // DATDLB in sys/unix/Makefile.top and the macOS Xcode project.
         "( cd dat && LC_ALL=C ../util/dlb cf nhdat " +
@@ -108,7 +110,9 @@ task buildNative(type: Exec) {
             "tower?.lua valley.lua wizard?.lua nhcore.lua nhlib.lua themerms.lua " +
             "astral.lua air.lua earth.lua fire.lua water.lua hellfill.lua tut-?.lua " +
             "???-goal.lua ???-fil?.lua ???-loca.lua ???-strt.lua " +
-            "bogusmon data engrave epitaph oracles options quest.lua rumors ) && " +
+            "bogusmon data engrave epitaph oracles options quest.lua rumors " +
+            // Translated versions, e.g. help.fr and help.fr@cyber.
+            "*.fr *.fr@cyber ) && " +
         "rm -f src/monst.o src/objects.o src/date.o src/alloc.o src/dlb.o src/drawing.o src/hacklib.o src/hacklib.a util/*.o && " +
         // Wipe the host-compiled Lua (objects + archives) so make android-all
         // recompiles it for aarch64 with the NDK clang instead of re-archiving
@@ -126,6 +130,8 @@ task buildNative(type: Exec) {
                  "help hh cmdhelp keyhelp history opthelp optmenu usagehlp wizhelp dungeon.lua; do " +
             "rm -f \$ASSET_DIR/\$f; done && " +
         "cp dat/nhdat \$ASSET_DIR/nhdat && " +
+        // Message catalogs are read outside the librarian (nhi18n.c).
+        "cp dat/fr.mo dat/fr@cyber.mo \$ASSET_DIR/ && " +
         "cp dat/symbols \$ASSET_DIR/symbols && " +
         "cp dat/license \$ASSET_DIR/license && " +
         "cp sys/android/defaults.nh \$ASSET_DIR/defaults.nh"

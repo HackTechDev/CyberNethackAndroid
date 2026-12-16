@@ -289,17 +289,156 @@ static const char *cond_names[] = {
  * Helpers
  * ---------------------------------------------------------------------- */
 
+/* IBM code page 437 as Unicode.  The Java side decodes text as UTF-8, but
+   map symbols (IBMgraphics) and symbols embedded in text are still single
+   CP437 bytes. */
+static const unsigned short cp437_unicode[256] = {
+    0x00A0, 0x263A, 0x263B, 0x2665, 0x2666, 0x2663, 0x2660, 0x2022,
+    0x25D8, 0x25CB, 0x25D9, 0x2660, 0x2661, 0x266A, 0x266B, 0x2609,
+    0x25BA, 0x25C4, 0x2195, 0x203C, 0x00B6, 0x00A7, 0x25AC, 0x2607,
+    0x2191, 0x2193, 0x2192, 0x2190, 0x221F, 0x2194, 0x25B2, 0x25BC,
+    0x0020, 0x0021, 0x0022, 0x0023, 0x0024, 0x0025, 0x0026, 0x0027,
+    0x0028, 0x0029, 0x002A, 0x002B, 0x002C, 0x002D, 0x002E, 0x002F,
+    0x0030, 0x0031, 0x0032, 0x0033, 0x0034, 0x0035, 0x0036, 0x0037,
+    0x0038, 0x0039, 0x003A, 0x003B, 0x003C, 0x003D, 0x003E, 0x003F,
+    0x0040, 0x0041, 0x0042, 0x0043, 0x0044, 0x0045, 0x0046, 0x0047,
+    0x0048, 0x0049, 0x004A, 0x004B, 0x004C, 0x004D, 0x004E, 0x004F,
+    0x0050, 0x0051, 0x0052, 0x0053, 0x0054, 0x0055, 0x0056, 0x0057,
+    0x0058, 0x0059, 0x005A, 0x005B, 0x005C, 0x005D, 0x005E, 0x005F,
+    0x0060, 0x0061, 0x0062, 0x0063, 0x0064, 0x0065, 0x0066, 0x0067,
+    0x0068, 0x0069, 0x006A, 0x006B, 0x006C, 0x006D, 0x006E, 0x006F,
+    0x0070, 0x0071, 0x0072, 0x0073, 0x0074, 0x0075, 0x0076, 0x0077,
+    0x0078, 0x0079, 0x007A, 0x007B, 0x007C, 0x007D, 0x007E, 0x2206,
+    0x00C7, 0x00FC, 0x00E9, 0x00E2, 0x00E4, 0x00E0, 0x00E5, 0x00E7,
+    0x00EA, 0x00EB, 0x00E8, 0x00EF, 0x00EE, 0x00EC, 0x00C4, 0x00C5,
+    0x00C9, 0x00E6, 0x00C6, 0x00F4, 0x00F6, 0x00F2, 0x00FB, 0x00F9,
+    0x00FF, 0x00D6, 0x00DC, 0x00A2, 0x00A3, 0x00A5, 0x20A3, 0x0192,
+    0x00E1, 0x00ED, 0x00F3, 0x00FA, 0x00F1, 0x00D1, 0x00AA, 0x00BA,
+    0x00BF, 0x2310, 0x00AC, 0x00BD, 0x00BC, 0x00A1, 0x00AB, 0x00BB,
+    0x2591, 0x2592, 0x2593, 0x2502, 0x2524, 0x2561, 0x2562, 0x2556,
+    0x2555, 0x2563, 0x2551, 0x2557, 0x255D, 0x255C, 0x255B, 0x2510,
+    0x2514, 0x2534, 0x252C, 0x251C, 0x2500, 0x253C, 0x255E, 0x255F,
+    0x255A, 0x2554, 0x2569, 0x2566, 0x2560, 0x2550, 0x256C, 0x2567,
+    0x2568, 0x2564, 0x2565, 0x2559, 0x2558, 0x2552, 0x2553, 0x256B,
+    0x256A, 0x2518, 0x250C, 0x2588, 0x2584, 0x258C, 0x2590, 0x2580,
+    0x03B1, 0x00DF, 0x0393, 0x03C0, 0x03A3, 0x03C3, 0x00B5, 0x03C4,
+    0x03A6, 0x0398, 0x03A9, 0x03B4, 0x221E, 0x03C6, 0x25A0, 0x002B,
+    0x2261, 0x00B1, 0x2265, 0x2264, 0x2320, 0x2321, 0x00F7, 0x2248,
+    0x00B0, 0x2219, 0x00B7, 0x221A, 0x207F, 0x00B2, 0x25A0, 0x00A0
+};
+
+/* length of the valid UTF-8 sequence starting at s, or 0 if there is none;
+   never looks past the terminating NUL */
+static int
+utf8_seqlen(const unsigned char *s)
+{
+    int i, len;
+
+    if (s[0] < 0x80)
+        return 1;
+    if (s[0] >= 0xC2 && s[0] <= 0xDF)
+        len = 2;
+    else if (s[0] >= 0xE0 && s[0] <= 0xEF)
+        len = 3;
+    else if (s[0] >= 0xF0 && s[0] <= 0xF4)
+        len = 4;
+    else
+        return 0;
+    for (i = 1; i < len; i++)
+        if ((s[i] & 0xC0) != 0x80)
+            return 0;
+    if ((s[0] == 0xE0 && s[1] < 0xA0) || (s[0] == 0xED && s[1] > 0x9F)
+        || (s[0] == 0xF0 && s[1] < 0x90) || (s[0] == 0xF4 && s[1] > 0x8F))
+        return 0;
+    return len;
+}
+
+/* append the UTF-8 encoding of a character below 0x10000 to buf (which
+   needs room for 3 bytes); returns the number of bytes written */
+static int
+utf8_encode(unsigned ch, char *buf)
+{
+    if (ch < 0x80) {
+        buf[0] = (char) ch;
+        return 1;
+    } else if (ch < 0x800) {
+        buf[0] = (char) (0xC0 | (ch >> 6));
+        buf[1] = (char) (0x80 | (ch & 0x3F));
+        return 2;
+    }
+    buf[0] = (char) (0xE0 | (ch >> 12));
+    buf[1] = (char) (0x80 | ((ch >> 6) & 0x3F));
+    buf[2] = (char) (0x80 | (ch & 0x3F));
+    return 3;
+}
+
+/* copy of str as valid UTF-8: bytes that aren't part of a UTF-8 sequence
+   are taken as CP437 symbols; the caller frees the result */
+static char *
+to_utf8(const char *str)
+{
+    const unsigned char *s = (const unsigned char *) (str ? str : "");
+    char *res = (char *) alloc((unsigned) (3 * strlen((const char *) s) + 1));
+    char *p = res;
+    int len;
+
+    while (*s) {
+        if ((len = utf8_seqlen(s)) > 0) {
+            (void) memcpy(p, s, (size_t) len);
+            s += len;
+            p += len;
+        } else {
+            p += utf8_encode(cp437_unicode[*s++], p);
+        }
+    }
+    *p = '\0';
+    return res;
+}
+
 static jbyteArray
 create_bytearray(const char *str)
 {
-    int len = str ? (int) strlen(str) : 0;
+    char *utf8 = to_utf8(str);
+    int len = (int) strlen(utf8);
     jbyteArray a = (*jEnv)->NewByteArray(jEnv, len);
-    jbyte *e = (*jEnv)->GetByteArrayElements(jEnv, a, 0);
-    if (e) {
-        memcpy(e, str, (size_t) len);
-        (*jEnv)->ReleaseByteArrayElements(jEnv, a, e, 0);
-    }
+
+    if (a && len > 0)
+        (*jEnv)->SetByteArrayRegion(jEnv, a, 0, len, (const jbyte *) utf8);
+    free(utf8);
     return a;
+}
+
+/* Java string for str; unlike NewStringUTF() this accepts text that was
+   truncated in the middle of a character */
+static jstring
+create_jstring(const char *str)
+{
+    char *utf8 = to_utf8(str);
+    const unsigned char *s = (const unsigned char *) utf8;
+    jchar *buf = (jchar *) alloc((unsigned) ((strlen(utf8) + 1)
+                                             * sizeof (jchar)));
+    jstring res;
+    unsigned long ch;
+    int i, len, n = 0;
+
+    while (*s) {
+        len = utf8_seqlen(s);
+        ch = (len == 1) ? s[0] : (unsigned long) (s[0] & (0xFF >> (len + 1)));
+        for (i = 1; i < len; i++)
+            ch = (ch << 6) | (s[i] & 0x3F);
+        s += len;
+        if (ch >= 0x10000UL) {
+            ch -= 0x10000UL;
+            buf[n++] = (jchar) (0xD800 | (ch >> 10));
+            buf[n++] = (jchar) (0xDC00 | (ch & 0x3FF));
+        } else {
+            buf[n++] = (jchar) ch;
+        }
+    }
+    res = (*jEnv)->NewString(jEnv, buf, n);
+    free(buf);
+    free(utf8);
+    return res;
 }
 
 static void
@@ -416,7 +555,7 @@ SaveAndExit(void)
             program_state.something_worth_saving = 0;
             u.uhp = -1;
             display_nhwindow(WIN_MESSAGE, TRUE);
-            exit_nhwindows("Be seeing you...");
+            exit_nhwindows(_("Be seeing you..."));
             nh_terminate(EXIT_SUCCESS);
         }
         return FALSE;
@@ -430,7 +569,7 @@ quit_possible(void)
     if (quit_if_possible) {
         quit_if_possible = FALSE;
         if (!SaveAndExit()) {
-            if (and_yn_function("Error saving game.  Quit anyway?",
+            if (and_yn_function(_("Error saving game.  Quit anyway?"),
                                 ynchars, 'n') == 'y')
                 nh_terminate(EXIT_SUCCESS);
         }
@@ -668,7 +807,8 @@ and_print_glyph(winid wid, coordxy x, coordxy y,
     int tile    = glyph_is_unexplored(fg->glyph) ? -1 : fg->gm.tileidx;
     int bktile  = (bg && !glyph_is_unexplored(bg->glyph) && bg->gm.tileidx >= 0)
                       ? bg->gm.tileidx : -1;
-    int ch      = fg->ttychar;
+    int ch      = (fg->ttychar >= 0 && fg->ttychar < 256)
+                      ? (int) cp437_unicode[fg->ttychar] : fg->ttychar;
     int col     = fg->gm.sym.color;
     unsigned int special = fg->gm.glyphflags;
 
@@ -795,6 +935,23 @@ and_message_menu(char let UNUSED, int how UNUSED, const char *mesg)
  * Player character selection
  * ---------------------------------------------------------------------- */
 
+/* role name for the menu: both forms until the gender is known */
+static const char *
+role_menu_name(int role, int gend)
+{
+    static char buf[QBUFSZ];
+
+    if (!roles[role].name.f)
+        return gendered_word(roles[role].name.m, gend);
+    if (gend == 1)
+        return _(roles[role].name.f);
+    if (gend == 0)
+        return _(roles[role].name.m);
+    Snprintf(buf, sizeof buf, "%s/%s", _(roles[role].name.m),
+             _(roles[role].name.f));
+    return buf;
+}
+
 static void
 and_player_selection(void)
 {
@@ -827,7 +984,7 @@ and_player_selection(void)
             any = cg.zeroany;
             any.a_int = randrole(TRUE) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0,
-                     ATR_NONE, NO_COLOR, "Random",
+                     ATR_NONE, NO_COLOR, _("Random"),
                      MENU_ITEMFLAGS_NONE);
             lastch = 0;
             for (i = 0; roles[i].name.m; i++) {
@@ -838,12 +995,13 @@ and_player_selection(void)
                     if (thisch == lastch)
                         thisch = highc(thisch);
                     add_menu(win, &nul_glyphinfo, &any, thisch, 0,
-                             ATR_NONE, NO_COLOR, roles[i].name.m,
+                             ATR_NONE, NO_COLOR,
+                             role_menu_name(i, flags.initgend),
                              MENU_ITEMFLAGS_NONE);
                     lastch = thisch;
                 }
             }
-            end_menu(win, "Pick a role");
+            end_menu(win, _("Pick a role or profession"));
             result = select_menu(win, PICK_ONE, &selected);
             destroy_nhwindow(win);
             if (result > 0)
@@ -875,11 +1033,12 @@ and_player_selection(void)
                             flags.initalign)) {
                     any.a_int = i + 1;
                     add_menu(win, &nul_glyphinfo, &any, races[i].noun[0], 0,
-                             ATR_NONE, NO_COLOR, races[i].noun,
+                             ATR_NONE, NO_COLOR,
+                             gendered_word(races[i].noun, flags.initgend),
                              MENU_ITEMFLAGS_NONE);
                 }
             }
-            end_menu(win, "Pick a race");
+            end_menu(win, _("Pick a race or species"));
             result = select_menu(win, PICK_ONE, &selected);
             destroy_nhwindow(win);
             if (result > 0) {
@@ -908,11 +1067,11 @@ and_player_selection(void)
                             flags.initalign)) {
                     any.a_int = i + 1;
                     add_menu(win, &nul_glyphinfo, &any, genders[i].adj[0], 0,
-                             ATR_NONE, NO_COLOR, genders[i].adj,
+                             ATR_NONE, NO_COLOR, _(genders[i].adj),
                              MENU_ITEMFLAGS_NONE);
                 }
             }
-            end_menu(win, "Pick a gender");
+            end_menu(win, _("Pick a gender or sex"));
             result = select_menu(win, PICK_ONE, &selected);
             destroy_nhwindow(win);
             if (result > 0) {
@@ -941,11 +1100,12 @@ and_player_selection(void)
                              i)) {
                     any.a_int = i + 1;
                     add_menu(win, &nul_glyphinfo, &any, aligns[i].adj[0], 0,
-                             ATR_NONE, NO_COLOR, aligns[i].adj,
+                             ATR_NONE, NO_COLOR,
+                             gendered_word(aligns[i].adj, flags.initgend),
                              MENU_ITEMFLAGS_NONE);
                 }
             }
-            end_menu(win, "Pick an alignment");
+            end_menu(win, _("Pick an alignment or creed"));
             result = select_menu(win, PICK_ONE, &selected);
             destroy_nhwindow(win);
             if (result > 0)
@@ -1100,16 +1260,20 @@ and_yn_function(const char *question, const char *choices, char def)
         Strcpy(choicebuf, choices);
         if (esc >= 0)
             choicebuf[esc] = '\0';
-        Sprintf(message, "%s [%s]", question, choicebuf);
         if (def)
-            Sprintf(eos(message), "(%c) ", def);
+            Snprintf(message, sizeof message, "%s [%s](%c) ", question,
+                     choicebuf, def);
+        else
+            Snprintf(message, sizeof message, "%s [%s]", question,
+                     choicebuf);
     } else {
-        Strcpy(message, question);
-        Strcat(message, " ");
+        Snprintf(message, sizeof message, "%s ", question);
     }
 
-    /* Directional prompts: delegate to poskey for touch input */
-    if (strstr(question, "what direction")) {
+    /* Directional prompts: delegate to poskey for touch input; the core
+       has already translated the question */
+    if (strstr(question, "what direction")
+        || strstr(question, _("what direction"))) {
         and_clear_nhwindow(WIN_MESSAGE);
         and_putstr(WIN_MESSAGE, ATR_BOLD, message);
         if (iflags.force_invmenu) {
@@ -1263,9 +1427,19 @@ and_n_getline_r(const char *question, char *buf, int nMax, int showLog,
             buf[0] = '\033';
             i = 1;
         } else {
-            for (; i < n; i++)
-                buf[i] = isprint((unsigned char) pChars[i])
-                         ? (char) pChars[i] : '?';
+            int k;
+
+            /* i counts bytes in buf; accented letters take more than one */
+            for (k = 0; k < n && i < nMax - 3; k++) {
+                if (pChars[k] < 0x80)
+                    buf[i++] = isprint((int) pChars[k])
+                               ? (char) pChars[k] : '?';
+                else if (pChars[k] >= 0xA0
+                         && (pChars[k] < 0xD800 || pChars[k] > 0xDFFF))
+                    i += utf8_encode((unsigned) pChars[k], &buf[i]);
+                else
+                    buf[i++] = '?';
+            }
         }
         (*jEnv)->ReleaseStringChars(jEnv, jstr, pChars);
     }
@@ -1305,7 +1479,7 @@ and_askname(void)
     jobjectArray strings = (*jEnv)->NewObjectArray(jEnv, nSaves, stringClass, 0);
     for (i = 0; i < nSaves; i++)
         (*jEnv)->SetObjectArrayElement(jEnv, strings, i,
-                                       (*jEnv)->NewStringUTF(jEnv, saves[i]));
+                                       create_jstring(saves[i]));
 
     jstr = (jstring) JNICallO(jAskName, PL_NSIZ, strings);
 
@@ -1455,9 +1629,9 @@ do_ext_cmd_menu(boolean complete)
     any.a_int = i + 1;
     if (!complete)
         and_add_menu(win, &nul_glyphinfo, &any, '*', 0,
-                     ATR_NONE, NO_COLOR, "(list everything)",
+                     ATR_NONE, NO_COLOR, _("(list everything)"),
                      MENU_ITEMFLAGS_NONE);
-    and_end_menu(win, "Extended command");
+    and_end_menu(win, _("Extended commands"));
     count = and_select_menu(win, PICK_ONE, &selected);
     what  = (count > 0) ? selected->item.a_int - 1 : -1;
     if (selected)
@@ -1709,7 +1883,7 @@ and_status_update(int idx, genericptr_t ptr, int chg, int percent, int color,
         /* Cache color for the C-side status rendering path */
         status_colors[idx] = color;
 
-        jValue = (*jEnv)->NewStringUTF(jEnv, text);
+        jValue = create_jstring(text);
         (*jEnv)->CallVoidMethod(jEnv, jAppInstance, jStatusUpdate,
                                 idx, jValue, (jlong) 0L,
                                 chg, percent, color, NULL);
@@ -1836,7 +2010,8 @@ and_status_flush(void)
 void
 save_msg(const char *msg)
 {
-    if (!msg || !*msg || !strcmp("Restoring save file...", msg))
+    if (!msg || !*msg || !strcmp("Restoring save file...", msg)
+        || !strcmp(_("Restoring save file..."), msg))
         return;
     if (msghistory[msghistory_idx])
         free(msghistory[msghistory_idx]);

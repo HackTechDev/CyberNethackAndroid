@@ -16,7 +16,7 @@ cd "$(dirname "$0")/.."
 
 XGETTEXT=${XGETTEXT:-xgettext}
 MSGCAT=${MSGCAT:-msgcat}
-SRC="src/*.c win/tty/*.c win/curses/*.c win/X11/*.c win/Qt/*.cpp include/optlist.h"
+SRC="src/*.c sys/android/*.c win/android/*.c win/tty/*.c win/curses/*.c win/X11/*.c win/Qt/*.cpp include/optlist.h"
 COMMON="--language=C --from-code=UTF-8 --no-wrap --add-comments=TRANSLATORS:"
 
 tmp=$(mktemp -d)

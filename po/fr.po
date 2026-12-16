@@ -81544,6 +81544,23 @@ msgstr "tty_putstatusfield : WinDesc invalide\n"
 msgid "Unexpected condition placement overflow for \"%s\""
 msgstr "Débordement inattendu du placement de condition pour \"%s\""
 
+#: sys/android/androidmain.c
+msgid "Restoring save file..."
+msgstr "Restauration de la sauvegarde..."
+
+#: win/android/winandroid.c
+msgid "(list everything)"
+msgstr "(tout afficher)"
+
+#: win/android/winandroid.c
+#, c-format
+msgid "%s: unknown extended command."
+msgstr "%s : commande étendue inconnue."
+
+#: win/android/winandroid.c
+msgid "Error saving game.  Quit anyway?"
+msgstr "Erreur de sauvegarde. Quitter quand même ?"
+
 #~ msgid "hot"
 #~ msgstr "chaude"
 
