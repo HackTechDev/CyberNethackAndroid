@@ -1,4 +1,4 @@
-package ca.b_ark.amphitere;
+package com.hacktechdev.cybernethackandroid;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import org.junit.Test;
@@ -9,7 +9,7 @@ import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
 public class SmokeTest {
-    private static final String TAG = "AmphitereSmokeTest";
+    private static final String TAG = "CyberNethackSmokeTest";
 
     @Test
     public void testLibraryLoading() {

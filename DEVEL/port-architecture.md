@@ -1,6 +1,6 @@
-# Amphitere Port Architecture
+# CyberNethackAndroid Port Architecture
 
-How the Amphitere Android port is put together on top of NetHack 5.0.0. For
+How the CyberNethackAndroid Android port is put together on top of NetHack 5.0.0. For
 build instructions, see [android-port-build.md](android-port-build.md).
 
 ## 1. Overview
@@ -16,7 +16,7 @@ few changes the engine needs are small and guarded by `ANDROID` or
 
 ## 2. Repository Structure
 
-### Amphitere (this repository)
+### CyberNethackAndroid (this repository)
 
 | Path | Role |
 | :--- | :--- |

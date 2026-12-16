@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Compile l'APK debug d'Amphitere (NetHack 5.0.0 pour Android).
+# Compile l'APK debug de CyberNethackAndroid (NetHack 5.0.0 pour Android).
 # Voir DEVEL/android-port-build.md pour le détail des étapes.
 
 set -euo pipefail

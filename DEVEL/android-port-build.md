@@ -1,4 +1,4 @@
-# Building the Amphitere Android Port (NetHack 5.0.0)
+# Building the CyberNethackAndroid Android Port (NetHack 5.0.0)
 
 ## Prerequisites
 

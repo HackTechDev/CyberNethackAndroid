@@ -1,4 +1,6 @@
-# Amphitere
+# CyberNethackAndroid
+
+A fork of [Amphitere](https://github.com/fancypantalons/Amphitere) by fancypantalons.
 
 A modernized Android port of [NetHack 5.0.0](https://www.nethack.org/), built for touchscreens and
 physical gamepads. This is a personal, in-development project — expect rough edges, but also expect
@@ -6,7 +8,7 @@ it to keep getting better.
 
 This project wouldn't exist if not for the [gurrhack Nethack-Android port](https://github.com/gurrhack/NetHack-Android/) so first and foremost, all credit goes to Martin Gurr and his many contributors. This project wouldn't exist if not for their efforts.
 
-Releases (APK downloads) are posted on the
+Releases (APK downloads) of the original Amphitere are posted on its
 [GitHub releases page](https://github.com/fancypantalons/Amphitere/releases).
 
 **Requires Android 13 or later.**

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace 'ca.b_ark.amphitere'
+  namespace 'com.hacktechdev.cybernethackandroid'
   compileSdk 34
   buildToolsVersion "35.0.0"
 
@@ -17,7 +17,7 @@ android {
   }
 
   defaultConfig {
-    applicationId 'ca.b_ark.amphitere'
+    applicationId 'com.hacktechdev.cybernethackandroid'
     minSdk 33
     targetSdk 34
     versionName '5.0.0-2'

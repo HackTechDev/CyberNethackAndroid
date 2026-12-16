@@ -1,4 +1,4 @@
-# Contributing to Amphitere
+# Contributing to CyberNethackAndroid
 
 Thank you for your interest in contributing. This guide covers what you need to know before
 submitting a pull request.

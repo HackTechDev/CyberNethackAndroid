@@ -1,5 +1,5 @@
 include ':app'
-rootProject.name = 'Amphitere'
+rootProject.name = 'CyberNethackAndroid'
 
 includeBuild('forkfront') {
     dependencySubstitution {

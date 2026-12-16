@@ -1,4 +1,4 @@
-This project is Amphitere, a modernized Android port of NetHack 5.0.0, following a "thick native, thin wrapper" architectural model.
+This project is CyberNethackAndroid, a modernized Android port of NetHack 5.0.0, following a "thick native, thin wrapper" architectural model.
 
 # Core Design Principles
 
@@ -63,7 +63,7 @@ adb install -r sys/android/app/build/outputs/apk/debug/app-debug.apk
 ## Running & Testing
 To launch the application on a connected device:
 ```bash
-adb shell am start -n ca.b_ark.amphitere/com.tbd.forkfront.ForkFront
+adb shell am start -n com.hacktechdev.cybernethackandroid/com.tbd.forkfront.ForkFront
 ```
 
 - **Emulators**: The native library is built for `arm64-v8a` only. An `x86_64` build requires changing `TARGET` in `sys/unix/hints/android.500` as well as `android.abi`.
