@@ -248,7 +248,6 @@ static jmethodID jStatusEnableField;
 static jmethodID jStatusUpdate;
 static jmethodID jStatusFinish;
 
-static boolean quit_if_possible;
 static boolean restoring_msghistory;
 
 /* -------------------------------------------------------------------------
@@ -405,36 +404,25 @@ Java_com_tbd_forkfront_engine_NetHackIO_SaveNetHackState(JNIEnv *env,
  * Lifecycle helpers used by Java
  * ---------------------------------------------------------------------- */
 
-static boolean
-SaveAndExit(void)
+/* "Save and quit" of the side menu, already confirmed there. Like dosave(),
+   but without questions. Only call it where a command is expected. */
+static void
+save_and_exit(void)
 {
-    if (!program_state.gameover && program_state.something_worth_saving) {
-        program_state.done_hup = 0;
-        clear_nhwindow(WIN_MESSAGE);
-        pline("Saving...");
-        if (dosave0()) {
-            program_state.something_worth_saving = 0;
-            u.uhp = -1;
-            display_nhwindow(WIN_MESSAGE, TRUE);
-            exit_nhwindows("Be seeing you...");
-            nh_terminate(EXIT_SUCCESS);
-        }
-        return FALSE;
+    clear_nhwindow(WIN_MESSAGE);
+    pline("Saving...");
+    program_state.done_hup = 0;
+    /* a debug-mode game may have kept its save file: replace it */
+    if (gs.SAVEF[0])
+        (void) delete_savefile();
+    if (dosave0()) {
+        program_state.savefile_completed++;
+        u.uhp = -1; /* universal game's over indicator */
+        display_nhwindow(WIN_MESSAGE, TRUE);
+        exit_nhwindows("Be seeing you...");
+        nh_terminate(EXIT_SUCCESS);
     }
-    return TRUE;
-}
-
-void
-quit_possible(void)
-{
-    if (quit_if_possible) {
-        quit_if_possible = FALSE;
-        if (!SaveAndExit()) {
-            if (and_yn_function("Error saving game.  Quit anyway?",
-                                ynchars, 'n') == 'y')
-                nh_terminate(EXIT_SUCCESS);
-        }
-    }
+    docrt();
 }
 
 void
@@ -970,12 +958,9 @@ and_nhgetch(void)
 
     c = JNICallI(jReceiveKey);
 
-    quit_if_possible = FALSE;
     if (c == 0x80) {
-        if (!program_state.gameover && program_state.something_worth_saving) {
-            quit_if_possible = TRUE;
+        if (!program_state.gameover && program_state.something_worth_saving)
             return '\033';
-        }
         return and_nhgetch();
     }
     return c;
@@ -1006,15 +991,16 @@ and_nh_poskey(coordxy *x, coordxy *y, int *mod)
         *mod = CLICK_1;
         (*jEnv)->ReleaseIntArrayElements(jEnv, a, e, 0);
     }
-    quit_if_possible = FALSE;
-    if (c == 0x80) {
-        if (!program_state.gameover && program_state.something_worth_saving) {
-            quit_if_possible = TRUE;
-            return '\033';
-        }
-        return and_nh_poskey(x, y, mod);
-    }
     destroy_jobject(a);
+    if (c == 0x80) {
+        if (program_state.gameover || !program_state.something_worth_saving)
+            return and_nh_poskey(x, y, mod);
+        /* Java sends several of these: the first ones cancel what is being
+           asked, until the game waits for a command */
+        if (program_state.input_state == commandInp)
+            save_and_exit();
+        return '\033';
+    }
     return c;
 }
 
