@@ -41,9 +41,10 @@
   création d'un personnage, jusqu'au redémarrage du jeu.
 - [x] **Barre d'état plus lisible** : jauge de PV colorée, et cadres de l'état
   et des messages ajustés au texte.
-- [ ] **Vérifier en jouant** : la jauge quand le personnage est blessé (jaune,
-  orange, rouge), et la taille du texte des boutons après la création d'un
-  personnage.
+- [ ] **Vérifier en jouant** : la taille du texte des boutons après la création
+  d'un personnage.
+- [ ] **Noms bruts dans la liste des personnages** : une partie sauvegardée avec
+  « Sauvegarder » s'affiche `nekro-Cav-Hum-Mal-Law` au lieu de « nekro ».
 - [x] **Choix de la langue dans les réglages** : français Cyberpunk, français
   classique ou anglais, pour le jeu et pour les boutons.
 - [ ] **Aide au premier lancement** : expliquer les gestes et le vocabulaire du
@@ -60,8 +61,8 @@
   ouvert.
 - [ ] **Vérifier le zoom de l'éditeur** : le geste à deux doigts n'a pas été
   essayé sur un téléphone.
-- [ ] **Alerte de PV bas** : une vibration et un bord d'écran rouge sous 30 % de
-  PV, avec un réglage pour la couper.
+- [x] **Alerte de PV bas** : un bord d'écran rouge sous 30 % de PV, et une
+  vibration à chaque perte, avec un réglage pour couper les deux.
 - [ ] **Jauge de Pm** : une deuxième barre fine sous la jauge de PV, pour les
   personnages qui lancent des programmes.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
