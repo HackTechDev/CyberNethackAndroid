@@ -4248,11 +4248,11 @@ peacefuls_respond(struct monst *mtmp)
 
                         if (gasp) {
                             if (!strncmpi(gasp, "gasp", 4)) {
-                                Sprintf(buf, "%s gasps", Monnam(mon));
+                                Sprintf(buf, _("%s gasps"), Monnam(mon));
                                 needpunct = TRUE;
                             } else {
-                                Sprintf(buf, "%s exclaims \"%s\"",
-                                        Monnam(mon), gasp);
+                                Sprintf(buf, _("%s exclaims \"%s\""),
+                                        Monnam(mon), _(gasp));
                             }
                             exclaimed = TRUE;
                         }
@@ -4276,7 +4276,7 @@ peacefuls_respond(struct monst *mtmp)
                         monflee(mon, rn2(50) + 25, TRUE, !exclaimed);
                         if (exclaimed) {
                             if (flags.verbose && !alreadyfleeing) {
-                                Strcat(buf, " and then turns to flee.");
+                                Strcat(buf, _(" and then turns to flee."));
                                 needpunct = FALSE;
                             }
                         } else

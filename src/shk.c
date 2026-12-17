@@ -4325,7 +4325,7 @@ sellobj(
             c = gs.sell_response = 'y';
         } else if (gs.sell_response != 'n') {
             pline("%s cannot pay you at present.", Shknam(shkp));
-            Sprintf(qbuf, "Will you accept %ld %s in credit for ", tmpcr,
+            Sprintf(qbuf, _("Will you accept %ld %s in credit for "), tmpcr,
                     currency(tmpcr));
             record_price_quote(obj->otyp, tmpcr / obj->quan, FALSE);
             c = ynaq(safe_qbuf(qbuf, qbuf, "?", obj, doname, thesimpleoname,
@@ -5357,12 +5357,14 @@ shopdig(int fall)
             if (!Deaf && !muteshk(shkp)) {
                 SetVoice(shkp, 0, 80, 0);
                 if (u.utraptype == TT_PIT) {
-                    verbalize(
-                       "Be careful, %s, or you might fall through the floor.",
-                              flags.female ? "madam" : "sir");
+                    verbalize("Be careful, %s",
+                              flags.female
+                        ? _("madam, or you might fall through the floor.")
+                        : _("sir, or you might fall through the floor."));
                 } else {
-                    verbalize("%s, do not damage the floor here!",
-                              flags.female ? "Madam" : "Sir");
+                    verbalize(flags.female
+                                  ? "Madam, do not damage the floor here!"
+                                  : "Sir, do not damage the floor here!");
                 }
             }
         }

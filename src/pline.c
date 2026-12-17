@@ -149,6 +149,52 @@ pline_mon(struct monst *mtmp, const char *line, ...)
     va_end(the_args);
 }
 
+/* "%s %s." &c with part of a sentence among its arguments, such as
+   "boils away": if the catalog has the sentence with that argument in its
+   place ("%s boils away."), give its translation and return True */
+staticfn boolean
+vpline_assembled(const char *line, va_list the_args)
+{
+    const char *args[3], *pos[3], *p, *translation;
+    char cand[BUFSZ];
+    va_list cargs;
+    int i, n = 0;
+
+    for (p = strchr(line, '%'); p; p = strchr(p + 2, '%')) {
+        if (p[1] != 's' || n == SIZE(pos))
+            return FALSE;
+        pos[n++] = p;
+    }
+    /* "%s" alone is translated by vpline() */
+    if (!n || (n == 1 && !strcmp(line, "%s")))
+        return FALSE;
+    va_copy(cargs, the_args);
+    for (i = 0; i < n; i++)
+        args[i] = va_arg(cargs, const char *);
+    va_end(cargs);
+
+    for (i = n - 1; i >= 0; i--) {
+        if (!args[i] || !*args[i] || strchr(args[i], '%')
+            || strlen(line) + strlen(args[i]) >= sizeof cand)
+            continue;
+        Snprintf(cand, sizeof cand, "%.*s%s%s", (int) (pos[i] - line), line,
+                 args[i], pos[i] + 2);
+        translation = flags.female ? C_("heroine", cand) : _(cand);
+        if (translation == cand)
+            continue;
+        for (; i < n - 1; i++)
+            args[i] = args[i + 1];
+        if (n == 1)
+            pline("%s", translation);
+        else if (n == 2)
+            pline(translation, args[0]);
+        else
+            pline(translation, args[0], args[1]);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 staticfn void
 vpline(const char *line, va_list the_args)
 {
@@ -179,6 +225,12 @@ vpline(const char *line, va_list the_args)
        by You() and similar; for "%s" alone, its argument is translated
        below; a message about a female hero uses its "heroine" form if
        there is one (for the agreement of adjectives and participles) */
+    if (i18n_active()) {
+        a11y.msg_loc = a11y_mesgxy; /* for the pline() done there */
+        if (vpline_assembled(line, the_args))
+            return;
+        a11y.msg_loc.x = a11y.msg_loc.y = 0;
+    }
     if (i18n_active() && !(line[0] == '%' && line[1] == 's' && !line[2])) {
         const char *translation = flags.female ? C_("heroine", line)
                                                : _(line);

@@ -688,7 +688,7 @@ auto_describe(coordxy cx, coordxy cy)
                      && getpos_getvalid && !(*getpos_getvalid)(cx, cy))
                       ? _(" (invalid target)") : "",
                     (iflags.getloc_travelmode && !is_valid_travelpt(cx, cy))
-                      ? " (no travel path)" : "");
+                      ? _(" (no travel path)") : "");
         curs(WIN_MAP, cx, cy);
         flush_screen(0);
     }

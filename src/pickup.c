@@ -1858,11 +1858,12 @@ lift_object(
 
                 obj->quan = *cnt_p;
                 Sprintf(qbuf, "%s %s ",
-                        (next_encumbr >= EXT_ENCUMBER) ? overloadpfx
-                        : (next_encumbr >= HVY_ENCUMBER) ? nearloadpfx
-                          : (next_encumbr >= MOD_ENCUMBER) ? moderateloadpfx
-                            : slightloadpfx,
-                        !container ? "lifting" : "removing");
+                        _((next_encumbr >= EXT_ENCUMBER) ? overloadpfx
+                          : (next_encumbr >= HVY_ENCUMBER) ? nearloadpfx
+                            : (next_encumbr >= MOD_ENCUMBER)
+                                ? moderateloadpfx
+                                : slightloadpfx),
+                        !container ? _("lifting") : _("removing"));
                 (void) safe_qbuf(qbuf, qbuf, ".  Continue?", obj, doname,
                                  ansimpleoname, something);
                 obj->quan = savequan;
@@ -3147,7 +3148,12 @@ use_container(
             update_inventory();
     }
     if (obj->olocked) {
-        pline("%s locked.", Tobjnam(obj, "are"));
+        if (i18n_active()) {
+            const char *nm = The(xname(obj));
+
+            pline(objnam_fmt("%s is locked.", nm, obj), nm);
+        } else
+            pline("%s locked.", Tobjnam(obj, "are"));
         if (held)
             You("must put it down to unlock.");
         return ECMD_OK;

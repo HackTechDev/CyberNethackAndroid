@@ -6974,10 +6974,15 @@ safe_qbuf(
 {
     char *bufp, *endp;
     /* convert size_t (or int for ancient systems) to ordinary unsigned */
-    unsigned len, lenlimit,
-        len_qpfx = (unsigned) (qprefix ? strlen(qprefix) : 0),
-        len_qsfx = (unsigned) (qsuffix ? strlen(qsuffix) : 0),
+    unsigned len, lenlimit, len_qpfx, len_qsfx,
         len_lastR = (unsigned) strlen(lastR);
+
+    /* no effect on what the caller has already translated */
+    if (qprefix != qbuf)
+        qprefix = _(qprefix);
+    qsuffix = _(qsuffix);
+    len_qpfx = (unsigned) (qprefix ? strlen(qprefix) : 0);
+    len_qsfx = (unsigned) (qsuffix ? strlen(qsuffix) : 0);
 
     lenlimit = QBUFSZ - 1;
     endp = qbuf + lenlimit;

@@ -698,10 +698,13 @@ hitmm(
 
         Strcpy(magr_name, Monnam(magr));
         if (compat) {
-            Snprintf(buf, sizeof buf, "%s %s", magr_name,
-                    mdef->mcansee ? "smiles at" : "talks to");
-            pline("%s %s %s.", buf, mon_nam(mdef),
-                  (compat == 2) ? "engagingly" : "seductively");
+            /* whole sentences, so that each can be translated */
+            pline(mdef->mcansee
+                      ? ((compat == 2) ? "%s smiles at %s engagingly."
+                                       : "%s smiles at %s seductively.")
+                      : ((compat == 2) ? "%s talks to %s engagingly."
+                                       : "%s talks to %s seductively."),
+                  magr_name, mon_nam(mdef));
         } else {
             buf[0] = '\0';
             switch (mattk->aatyp) {
