@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startup screen: dark in both themes, as the game's map -->
+    <style name="Theme.CyberNethack" parent="Theme.ForkFront">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/icon_fg</item>
+    </style>
+</resources>

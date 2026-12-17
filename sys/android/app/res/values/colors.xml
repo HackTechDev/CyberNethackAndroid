@@ -10,4 +10,5 @@
     <color name="md_theme_tertiaryContainer">#FFD8EB</color>
     <color name="md_theme_onTertiaryContainer">#3A002B</color>
     <color name="md_theme_surfaceTint">#00687A</color>
+    <color name="splash_background">#070914</color>
 </resources>

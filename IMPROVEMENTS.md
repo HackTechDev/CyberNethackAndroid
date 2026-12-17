@@ -27,7 +27,7 @@
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval
   (parchemin pour une puce, fiole pour un stim). Commencer par les objets de
   départ et les rôles.
-- [ ] **Icône et écran de démarrage** aux couleurs du thème.
+- [x] **Icône et écran de démarrage** : le « @ » du héros en néon.
 
 ## Confort de jeu
 

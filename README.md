@@ -46,8 +46,9 @@ restent ceux de NetHack 5.0.0.
 | anneau | module |
 | magicien | Netrunner |
 
-L'application a aussi un habillage néon, cyan et magenta sur fond sombre. Le thème
-clair reste disponible dans **Réglages > Thème**.
+L'application a aussi un habillage néon, cyan et magenta sur fond sombre, avec une icône
+et un écran de démarrage assortis : le « @ » du héros. Le thème clair reste disponible dans
+**Réglages > Thème**.
 
 Les images de la carte sont encore celles du monde médiéval. Le thème est décrit
 dans [CYBERPUNK.md](CYBERPUNK.md).

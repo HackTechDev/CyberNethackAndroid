@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The "@" of the hero, as a glitching neon sign -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF4FD8"
+        android:pathData="M40,33h25v5h-25zM32.5,38h5v5h-5zM62.5,38h5v5h-5zM30,43h5v5h-5zM45,43h20v5h-20zM70,43h5v5h-5zM30,48h5v5h-5zM40,48h5v5h-5zM55,48h5v5h-5zM70,48h5v5h-5zM30,53h5v5h-5zM40,53h5v5h-5zM55,53h5v5h-5zM70,53h5v5h-5zM30,58h5v5h-5zM40,58h5v5h-5zM55,58h5v5h-5zM70,58h5v5h-5zM30,63h5v5h-5zM45,63h30v5h-30zM32,68h5v5h-5zM40,73h30v5h-30z" />
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M41.5,31.5h25v5h-25zM36.5,36.5h5v5h-5zM66.5,36.5h5v5h-5zM31.5,41.5h5v5h-5zM46.5,41.5h20v5h-20zM71.5,41.5h5v5h-5zM31.5,46.5h5v5h-5zM41.5,46.5h5v5h-5zM56.5,46.5h5v5h-5zM71.5,46.5h5v5h-5zM31.5,51.5h5v5h-5zM41.5,51.5h5v5h-5zM56.5,51.5h5v5h-5zM71.5,51.5h5v5h-5zM31.5,56.5h5v5h-5zM41.5,56.5h5v5h-5zM56.5,56.5h5v5h-5zM71.5,56.5h5v5h-5zM31.5,61.5h5v5h-5zM46.5,61.5h30v5h-30zM36.5,66.5h5v5h-5zM41.5,71.5h30v5h-30z" />
+</vector>
