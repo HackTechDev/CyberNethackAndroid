@@ -63,8 +63,8 @@
   essayé sur un téléphone.
 - [x] **Alerte de PV bas** : un bord d'écran rouge sous 30 % de PV, et une
   vibration à chaque perte, avec un réglage pour couper les deux.
-- [ ] **Jauge de Pm** : une deuxième barre fine sous la jauge de PV, pour les
-  personnages qui lancent des programmes.
+- [x] **Jauge de Pm** : une deuxième barre, fine et violette, sous la jauge de
+  PV, avec un réglage pour la masquer.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
   score et la cause de leur mort, à partir du fichier `record`.
 

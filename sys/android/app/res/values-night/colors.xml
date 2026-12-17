@@ -38,6 +38,7 @@
     <color name="nh_button_stroke">@color/md_theme_primary</color>
     <color name="nh_status_title">@color/md_theme_tertiary</color>
     <color name="nh_status_label">@color/md_theme_primary</color>
+    <color name="nh_power_bar">#8A6BFF</color>
 
     <!-- Same order as in ForkFront -->
     <array name="nh_palette">
