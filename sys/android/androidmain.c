@@ -10,10 +10,15 @@
 #include <fcntl.h>
 #endif
 
+/* player name of the games that try a level of the map editor; the character
+   picker refuses it for other games (TryLevel.java) */
+#define TRYLEVEL_NAME "Maptest"
+
 static jmp_buf nethack_exit_jmp;
 
 static void process_options(int, char **);
 static void wd_message(void);
+static void try_level(const char *);
 boolean whoami(void);
 
 /* Called by nethack_exit() / nh_terminate() to return control to JNI */
@@ -85,7 +90,7 @@ NetHackMain(int argc, char **argv)
     boolean exact_username;
     int jmpval;
     FILE *fp;
-    char *dir = NULL;
+    char *dir = NULL, *trylevel;
 
     jmpval = setjmp(nethack_exit_jmp);
     if (jmpval) {
@@ -136,6 +141,17 @@ NetHackMain(int argc, char **argv)
 
     set_playmode();
 
+    /* trying a level made with the map editor: a debug-mode game of its
+       own, apart from the saved characters */
+    trylevel = nh_getenv("NETHACK_TRYLEVEL");
+    if (trylevel && *trylevel) {
+        wizard = TRUE;
+        discover = FALSE;
+        Strcpy(svp.plname, TRYLEVEL_NAME);
+    } else {
+        trylevel = (char *) 0;
+    }
+
     if (wizard) {
         gl.locknum = 0;
     }
@@ -152,7 +168,11 @@ NetHackMain(int argc, char **argv)
     if (*svp.plname)
         getlock();
 
-    if (*svp.plname && (nhfp = restore_saved_game()) != 0) {
+    if (trylevel) {
+        /* drop the previous try */
+        set_savefile_name(TRUE);
+        (void) delete_savefile();
+    } else if (*svp.plname && (nhfp = restore_saved_game()) != 0) {
         const char *fq_save = fqname(gs.SAVEF, SAVEPREFIX, 1);
 
         pline("Restoring save file...");
@@ -187,11 +207,33 @@ NetHackMain(int argc, char **argv)
         newgame();
         write_save_meta();
         wd_message();
+        if (trylevel)
+            try_level(trylevel);
     }
 
     moveloop(resuming);
     exit(EXIT_SUCCESS);
     return 0;
+}
+
+/* move the hero to a level loaded from a lua file, as #wizloaddes does */
+static void
+try_level(const char *name)
+{
+    d_level lev;
+
+    /* Not the first level, which can't have stairs up, and not one where
+       fixup_special() would add a branch staircase or special features */
+    lev.dnum = u.uz.dnum;
+    for (lev.dlevel = 2; lev.dlevel < dunlevs_in_dungeon(&u.uz);
+         lev.dlevel++)
+        if (!Is_special(&lev) && !Is_branchlev(&lev))
+            break;
+    goto_level(&lev, FALSE, FALSE, FALSE);
+
+    lspo_reset_level(NULL);
+    (void) load_special(name);
+    lspo_finalize_level(NULL);
 }
 
 static void

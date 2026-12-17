@@ -1,0 +1,904 @@
+m	0	giant ant
+m	2	killer bee
+m	4	soldier ant
+m	6	fire ant
+m	8	giant beetle
+m	10	queen bee
+m	12	acid blob
+m	14	quivering blob
+m	16	gelatinous cube
+m	18	chickatrice
+m	20	cockatrice
+m	22	pyrolisk
+m	24	jackal
+m	26	fox
+m	28	coyote
+m	30	jackal werejackal		werejackal
+m	32	little dog
+m	34	dingo
+m	36	dog
+m	38	large dog
+m	40	wolf
+m	42	wolf werewolf		werewolf
+m	44	winter wolf cub
+m	46	warg
+m	48	winter wolf
+m	50	hell hound pup
+m	52	hell hound
+m	56	gas spore
+m	58	floating eye
+m	60	freezing sphere
+m	62	flaming sphere
+m	64	shocking sphere
+m	68	kitten
+m	70	housecat
+m	72	jaguar
+m	74	lynx
+m	76	panther
+m	78	large cat
+m	80	tiger
+m	82	displacer beast
+m	84	gremlin
+m	86	gargoyle
+m	88	winged gargoyle
+m	90	hobbit
+m	92	dwarf
+m	94	bugbear
+m	96	dwarf leader
+m	98	dwarf ruler
+m	100	mind flayer
+m	102	master mind flayer
+m	104	manes
+m	106	homunculus
+m	108	imp
+m	110	lemure
+m	112	quasit
+m	114	tengu
+m	116	blue jelly
+m	118	spotted jelly
+m	120	ochre jelly
+m	122	kobold
+m	124	large kobold
+m	126	kobold leader
+m	128	kobold shaman
+m	130	leprechaun
+m	132	small mimic
+m	134	large mimic
+m	136	giant mimic
+m	138	wood nymph
+m	140	water nymph
+m	142	mountain nymph
+m	144	goblin
+m	146	hobgoblin
+m	148	orc
+m	150	hill orc
+m	152	Mordor orc
+m	154	Uruk-hai
+m	156	orc shaman
+m	158	orc-captain
+m	160	rock piercer
+m	162	iron piercer
+m	164	glass piercer
+m	166	rothe
+m	168	mumak
+m	170	leocrotta
+m	172	wumpus
+m	174	titanothere
+m	176	baluchitherium
+m	178	mastodon
+m	180	sewer rat
+m	182	giant rat
+m	184	rabid rat
+m	186	rat wererat		wererat
+m	188	rock mole
+m	190	woodchuck
+m	192	cave spider
+m	194	centipede
+m	196	giant spider
+m	198	scorpion
+m	200	lurker above
+m	202	trapper
+m	204	pony
+m	206	white unicorn
+m	208	gray unicorn
+m	210	black unicorn
+m	212	horse
+m	214	warhorse
+m	216	fog cloud
+m	218	dust vortex
+m	220	ice vortex
+m	222	energy vortex
+m	224	steam vortex
+m	226	fire vortex
+m	228	baby long worm
+m	230	baby purple worm
+m	232	long worm
+m	234	purple worm
+m	236	grid bug
+m	238	xan
+m	240	yellow light
+m	242	black light
+m	244	zruty
+m	246	couatl
+m	248	Aleax
+m	250	Angel
+m	252	ki-rin
+m	254	Archon
+m	256	bat
+m	258	giant bat
+m	260	raven
+m	262	vampire bat
+m	264	plains centaur
+m	266	forest centaur
+m	268	mountain centaur
+m	270	baby gray dragon
+m	272	baby gold dragon
+m	274	baby silver dragon
+m	278	baby red dragon
+m	280	baby white dragon
+m	282	baby orange dragon
+m	284	baby black dragon
+m	286	baby blue dragon
+m	288	baby green dragon
+m	290	baby yellow dragon
+m	292	gray dragon
+m	294	gold dragon
+m	296	silver dragon
+m	300	red dragon
+m	302	white dragon
+m	304	orange dragon
+m	306	black dragon
+m	308	blue dragon
+m	310	green dragon
+m	312	yellow dragon
+m	314	stalker
+m	316	air elemental
+m	318	fire elemental
+m	320	earth elemental
+m	322	water elemental
+m	324	lichen
+m	326	brown mold
+m	328	yellow mold
+m	330	green mold
+m	332	red mold
+m	334	shrieker
+m	336	violet fungus
+m	338	gnome
+m	340	gnome leader
+m	342	gnomish wizard
+m	344	gnome ruler
+m	346	giant
+m	348	stone giant
+m	350	hill giant
+m	352	fire giant
+m	354	frost giant
+m	356	ettin
+m	358	storm giant
+m	360	titan
+m	362	minotaur
+m	364	jabberwock
+m	368	Keystone Kop
+m	370	Kop Sergeant
+m	372	Kop Lieutenant
+m	374	Kop Kaptain
+m	376	lich
+m	378	demilich
+m	380	master lich
+m	382	arch-lich
+m	384	kobold mummy
+m	386	gnome mummy
+m	388	orc mummy
+m	390	dwarf mummy
+m	392	elf mummy
+m	394	human mummy
+m	396	ettin mummy
+m	398	giant mummy
+m	400	red naga hatchling
+m	402	black naga hatchling
+m	404	golden naga hatchling
+m	406	guardian naga hatchling
+m	408	red naga
+m	410	black naga
+m	412	golden naga
+m	414	guardian naga
+m	416	ogre
+m	418	ogre leader
+m	420	ogre tyrant
+m	422	gray ooze
+m	424	brown pudding
+m	426	green slime
+m	428	black pudding
+m	430	quantum mechanic
+m	432	genetic engineer
+m	434	rust monster
+m	436	disenchanter
+m	438	garter snake
+m	440	snake
+m	442	water moccasin
+m	444	python
+m	446	pit viper
+m	448	cobra
+m	450	troll
+m	452	ice troll
+m	454	rock troll
+m	456	water troll
+m	458	Olog-hai
+m	460	umber hulk
+m	462	vampire
+m	464	vampire leader
+m	468	Vlad the Impaler
+m	470	barrow wight
+m	472	wraith
+m	474	Nazgul
+m	476	xorn
+m	478	monkey
+m	480	ape
+m	482	owlbear
+m	484	yeti
+m	486	carnivorous ape
+m	488	sasquatch
+m	490	kobold zombie
+m	492	gnome zombie
+m	494	orc zombie
+m	496	dwarf zombie
+m	498	elf zombie
+m	500	human zombie
+m	502	ettin zombie
+m	504	ghoul
+m	506	giant zombie
+m	508	skeleton
+m	510	straw golem
+m	512	paper golem
+m	514	rope golem
+m	516	gold golem
+m	518	leather golem
+m	520	wood golem
+m	522	flesh golem
+m	524	clay golem
+m	526	stone golem
+m	528	glass golem
+m	530	iron golem
+m	532	human
+m	534	human wererat		wererat
+m	536	human werejackal		werejackal
+m	538	human werewolf		werewolf
+m	540	elf
+m	542	Woodland-elf
+m	544	Green-elf
+m	546	Grey-elf
+m	548	elf-noble
+m	550	elven monarch
+m	552	doppelganger
+m	554	shopkeeper
+m	556	guard
+m	558	prisoner
+m	560	Oracle
+m	562	aligned cleric
+m	564	high cleric
+m	566	soldier
+m	568	sergeant
+m	570	nurse
+m	572	lieutenant
+m	574	captain
+m	576	watchman
+m	578	watch captain
+m	580	Medusa
+m	582	Wizard of Yendor
+m	584	Croesus
+m	588	ghost
+m	590	shade
+m	592	water demon
+m	594	amorous demon
+m	596	horned devil
+m	598	erinys
+m	600	barbed devil
+m	602	marilith
+m	604	vrock
+m	606	hezrou
+m	608	bone devil
+m	610	ice devil
+m	612	nalfeshnee
+m	614	pit fiend
+m	616	sandestin
+m	618	balrog
+m	620	Juiblex
+m	622	Yeenoghu
+m	624	Orcus
+m	626	Geryon
+m	628	Dispater
+m	630	Baalzebub
+m	632	Asmodeus
+m	634	Demogorgon
+m	636	Death
+m	638	Pestilence
+m	640	Famine
+m	644	djinni
+m	646	jellyfish
+m	648	piranha
+m	650	shark
+m	652	giant eel
+m	654	electric eel
+m	656	kraken
+m	658	newt
+m	660	gecko
+m	662	iguana
+m	664	baby crocodile
+m	666	lizard
+m	668	chameleon
+m	670	crocodile
+m	672	salamander
+m	676	archeologist
+m	678	barbarian
+m	680	cave dweller
+m	682	healer
+m	684	knight
+m	686	monk
+m	688	cleric
+m	690	ranger
+m	692	rogue
+m	694	samurai
+m	696	tourist
+m	698	valkyrie
+m	700	wizard
+m	702	Lord Carnarvon
+m	704	Pelias
+m	706	Shaman Karnov
+m	712	Hippocrates
+m	714	King Arthur
+m	716	Grand Master
+m	718	Arch Priest
+m	720	Orion
+m	722	Master of Thieves
+m	724	Lord Sato
+m	726	Twoflower
+m	728	Norn
+m	730	Neferet the Green
+m	732	Minion of Huhetotl
+m	734	Thoth Amon
+m	736	Chromatic Dragon
+m	740	Cyclops
+m	742	Ixoth
+m	744	Master Kaen
+m	746	Nalzok
+m	748	Scorpius
+m	750	Master Assassin
+m	752	Ashikaga Takauji
+m	754	Lord Surtur
+m	756	Dark One
+m	758	student
+m	760	chieftain
+m	762	neanderthal
+m	766	attendant
+m	768	page
+m	770	abbot
+m	772	acolyte
+m	774	hunter
+m	776	thug
+m	778	ninja
+m	780	roshi
+m	782	guide
+m	784	warrior
+m	786	apprentice
+o	807	arrow	)
+o	808	elven arrow	)
+o	809	orcish arrow	)
+o	810	silver arrow	)
+o	811	ya	)
+o	812	crossbow bolt	)
+o	813	dart	)
+o	814	shuriken	)
+o	815	boomerang	)
+o	816	spear	)
+o	817	elven spear	)
+o	818	orcish spear	)
+o	819	dwarvish spear	)
+o	820	silver spear	)
+o	821	javelin	)
+o	822	trident	)
+o	823	dagger	)
+o	824	elven dagger	)
+o	825	orcish dagger	)
+o	826	silver dagger	)
+o	827	athame	)
+o	828	scalpel	)
+o	829	knife	)
+o	830	stiletto	)
+o	831	worm tooth	)
+o	832	crysknife	)
+o	833	axe	)
+o	834	battle-axe	)
+o	835	short sword	)
+o	836	elven short sword	)
+o	837	orcish short sword	)
+o	838	dwarvish short sword	)
+o	839	scimitar	)
+o	840	silver saber	)
+o	841	broadsword	)
+o	842	elven broadsword	)
+o	843	long sword	)
+o	844	two-handed sword	)
+o	845	katana	)
+o	846	tsurugi	)
+o	847	runesword	)
+o	848	partisan	)
+o	849	ranseur	)
+o	850	spetum	)
+o	851	glaive	)
+o	852	halberd	)
+o	853	bardiche	)
+o	854	voulge	)
+o	855	fauchard	)
+o	856	guisarme	)
+o	857	bill-guisarme	)
+o	858	lucern hammer	)
+o	859	bec de corbin	)
+o	860	dwarvish mattock	)
+o	861	lance	)
+o	862	mace	)
+o	863	silver mace	)
+o	864	morning star	)
+o	865	war hammer	)
+o	866	club	)
+o	867	rubber hose	)
+o	868	quarterstaff	)
+o	869	aklys	)
+o	870	flail	)
+o	871	bullwhip	)
+o	872	bow	)
+o	873	elven bow	)
+o	874	orcish bow	)
+o	875	yumi	)
+o	876	sling	)
+o	877	crossbow	)
+o	878	elven leather helm	[
+o	879	orcish helm	[
+o	880	dwarvish iron helm	[
+o	881	fedora	[
+o	882	cornuthaum	[
+o	883	dunce cap	[
+o	884	dented pot	[
+o	885	helm of brilliance	[
+o	886	helmet	[
+o	887	helm of caution	[
+o	888	helm of opposite alignment	[
+o	889	helm of telepathy	[
+o	890	gray dragon scale mail	[
+o	891	gold dragon scale mail	[
+o	892	silver dragon scale mail	[
+o	894	red dragon scale mail	[
+o	895	white dragon scale mail	[
+o	896	orange dragon scale mail	[
+o	897	black dragon scale mail	[
+o	898	blue dragon scale mail	[
+o	899	green dragon scale mail	[
+o	900	yellow dragon scale mail	[
+o	901	gray dragon scales	[
+o	902	gold dragon scales	[
+o	903	silver dragon scales	[
+o	905	red dragon scales	[
+o	906	white dragon scales	[
+o	907	orange dragon scales	[
+o	908	black dragon scales	[
+o	909	blue dragon scales	[
+o	910	green dragon scales	[
+o	911	yellow dragon scales	[
+o	912	plate mail	[
+o	913	crystal plate mail	[
+o	914	bronze plate mail	[
+o	915	splint mail	[
+o	916	banded mail	[
+o	917	dwarvish mithril-coat	[
+o	918	elven mithril-coat	[
+o	919	chain mail	[
+o	920	orcish chain mail	[
+o	921	scale mail	[
+o	922	studded leather armor	[
+o	923	ring mail	[
+o	924	orcish ring mail	[
+o	925	leather armor	[
+o	926	leather jacket	[
+o	927	Hawaiian shirt	[
+o	928	T-shirt	[
+o	929	mummy wrapping	[
+o	930	elven cloak	[
+o	931	orcish cloak	[
+o	932	dwarvish cloak	[
+o	933	oilskin cloak	[
+o	934	robe	[
+o	935	alchemy smock	[
+o	936	leather cloak	[
+o	937	cloak of protection	[
+o	938	cloak of invisibility	[
+o	939	cloak of magic resistance	[
+o	940	cloak of displacement	[
+o	941	small shield	[
+o	942	shield of drain resistance	[
+o	943	shield of shock resistance	[
+o	944	elven shield	[
+o	945	Uruk-hai shield	[
+o	946	orcish shield	[
+o	947	large shield	[
+o	948	dwarvish roundshield	[
+o	949	shield of reflection	[
+o	950	leather gloves	[
+o	951	gauntlets of fumbling	[
+o	952	gauntlets of power	[
+o	953	gauntlets of dexterity	[
+o	954	low boots	[
+o	955	iron shoes	[
+o	956	high boots	[
+o	957	speed boots	[
+o	958	water walking boots	[
+o	959	jumping boots	[
+o	960	elven boots	[
+o	961	kicking boots	[
+o	962	fumble boots	[
+o	963	levitation boots	[
+o	964	adornment	=
+o	965	gain strength	=
+o	966	gain constitution	=
+o	967	increase accuracy	=
+o	968	increase damage	=
+o	969	protection	=
+o	970	regeneration	=
+o	971	searching	=
+o	972	stealth	=
+o	973	sustain ability	=
+o	974	levitation	=
+o	975	hunger	=
+o	976	aggravate monster	=
+o	977	conflict	=
+o	978	warning	=
+o	979	poison resistance	=
+o	980	fire resistance	=
+o	981	cold resistance	=
+o	982	shock resistance	=
+o	983	free action	=
+o	984	slow digestion	=
+o	985	teleportation	=
+o	986	teleport control	=
+o	987	polymorph	=
+o	988	polymorph control	=
+o	989	invisibility	=
+o	990	see invisible	=
+o	991	protection from shape changers	=
+o	992	amulet of ESP	"
+o	993	amulet of life saving	"
+o	994	amulet of strangulation	"
+o	995	amulet of restful sleep	"
+o	996	amulet versus poison	"
+o	997	amulet of change	"
+o	998	amulet of unchanging	"
+o	999	amulet of reflection	"
+o	1000	amulet of magical breathing	"
+o	1001	amulet of guarding	"
+o	1002	amulet of flying	"
+o	1003	cheap plastic imitation of the Amulet of Yendor	"
+o	1004	Amulet of Yendor	"
+o	1005	large box	(
+o	1006	chest	(
+o	1007	ice box	(
+o	1008	sack	(
+o	1009	oilskin sack	(
+o	1010	bag of holding	(
+o	1011	bag of tricks	(
+o	1012	skeleton key	(
+o	1013	lock pick	(
+o	1014	credit card	(
+o	1015	tallow candle	(
+o	1016	wax candle	(
+o	1017	brass lantern	(
+o	1018	oil lamp	(
+o	1019	magic lamp	(
+o	1020	expensive camera	(
+o	1021	mirror	(
+o	1022	crystal ball	(
+o	1023	lenses	(
+o	1024	blindfold	(
+o	1025	towel	(
+o	1026	saddle	(
+o	1027	leash	(
+o	1028	stethoscope	(
+o	1029	tinning kit	(
+o	1030	tin opener	(
+o	1031	can of grease	(
+o	1032	figurine	(
+o	1033	magic marker	(
+o	1034	land mine	(
+o	1035	beartrap	(
+o	1036	tin whistle	(
+o	1037	magic whistle	(
+o	1038	wooden flute	(
+o	1039	magic flute	(
+o	1040	tooled horn	(
+o	1041	frost horn	(
+o	1042	fire horn	(
+o	1043	horn of plenty	(
+o	1044	wooden harp	(
+o	1045	magic harp	(
+o	1046	bell	(
+o	1047	bugle	(
+o	1048	leather drum	(
+o	1049	drum of earthquake	(
+o	1050	pick-axe	(
+o	1051	grappling hook	(
+o	1052	unicorn horn	(
+o	1053	Candelabrum of Invocation	(
+o	1054	Bell of Opening	(
+o	1055	tripe ration	%
+o	1056	corpse	%
+o	1057	egg	%
+o	1058	meatball	%
+o	1059	meat stick	%
+o	1060	enormous meatball	%
+o	1061	meat ring	%
+o	1062	glob of gray ooze	%
+o	1063	glob of brown pudding	%
+o	1064	glob of green slime	%
+o	1065	glob of black pudding	%
+o	1066	kelp frond	%
+o	1067	eucalyptus leaf	%
+o	1068	apple	%
+o	1069	orange	%
+o	1070	pear	%
+o	1071	melon	%
+o	1072	banana	%
+o	1073	carrot	%
+o	1074	sprig of wolfsbane	%
+o	1075	clove of garlic	%
+o	1076	fruit	%	slime mold
+o	1077	lump of royal jelly	%
+o	1078	cream pie	%
+o	1079	candy bar	%
+o	1080	fortune cookie	%
+o	1081	pancake	%
+o	1082	lembas wafer	%
+o	1083	cram ration	%
+o	1084	food ration	%
+o	1085	K-ration	%
+o	1086	C-ration	%
+o	1087	tin	%
+o	1088	gain ability	!
+o	1089	restore ability	!
+o	1090	confusion	!
+o	1091	blindness	!
+o	1092	paralysis	!
+o	1093	speed	!
+o	1094	levitation	!
+o	1095	hallucination	!
+o	1096	invisibility	!
+o	1097	see invisible	!
+o	1098	healing	!
+o	1099	extra healing	!
+o	1100	gain level	!
+o	1101	enlightenment	!
+o	1102	monster detection	!
+o	1103	object detection	!
+o	1104	gain energy	!
+o	1105	sleeping	!
+o	1106	full healing	!
+o	1107	polymorph	!
+o	1108	booze	!
+o	1109	sickness	!
+o	1110	fruit juice	!
+o	1111	acid	!
+o	1112	oil	!
+o	1113	water	!
+o	1114	enchant armor	?
+o	1115	destroy armor	?
+o	1116	confuse monster	?
+o	1117	scare monster	?
+o	1118	remove curse	?
+o	1119	enchant weapon	?
+o	1120	create monster	?
+o	1121	taming	?
+o	1122	genocide	?
+o	1123	light	?
+o	1124	teleportation	?
+o	1125	gold detection	?
+o	1126	food detection	?
+o	1127	identify	?
+o	1128	magic mapping	?
+o	1129	amnesia	?
+o	1130	fire	?
+o	1131	earth	?
+o	1132	punishment	?
+o	1133	charging	?
+o	1134	stinking cloud	?
+o	1156	blank paper	?
+o	1157	dig	+
+o	1158	magic missile	+
+o	1159	fireball	+
+o	1160	cone of cold	+
+o	1161	sleep	+
+o	1162	finger of death	+
+o	1163	light	+
+o	1164	detect monsters	+
+o	1165	healing	+
+o	1166	knock	+
+o	1167	force bolt	+
+o	1168	confuse monster	+
+o	1169	cure blindness	+
+o	1170	drain life	+
+o	1171	slow monster	+
+o	1172	wizard lock	+
+o	1173	create monster	+
+o	1174	detect food	+
+o	1175	cause fear	+
+o	1176	clairvoyance	+
+o	1177	cure sickness	+
+o	1178	charm monster	+
+o	1179	haste self	+
+o	1180	detect unseen	+
+o	1181	levitation	+
+o	1182	extra healing	+
+o	1183	restore ability	+
+o	1184	invisibility	+
+o	1185	detect treasure	+
+o	1186	remove curse	+
+o	1187	magic mapping	+
+o	1188	identify	+
+o	1189	turn undead	+
+o	1190	polymorph	+
+o	1191	teleport away	+
+o	1192	create familiar	+
+o	1193	cancellation	+
+o	1194	protection	+
+o	1195	jumping	+
+o	1196	stone to flesh	+
+o	1197	chain lightning	+
+o	1198	blank paper	+
+o	1199	novel	+
+o	1200	Book of the Dead	+
+o	1201	light	/
+o	1202	secret door detection	/
+o	1203	enlightenment	/
+o	1204	create monster	/
+o	1205	wishing	/
+o	1206	stasis	/
+o	1207	nothing	/
+o	1208	striking	/
+o	1209	make invisible	/
+o	1210	slow monster	/
+o	1211	speed monster	/
+o	1212	undead turning	/
+o	1213	polymorph	/
+o	1214	cancellation	/
+o	1215	teleportation	/
+o	1216	opening	/
+o	1217	locking	/
+o	1218	probing	/
+o	1219	digging	/
+o	1220	magic missile	/
+o	1221	fire	/
+o	1222	cold	/
+o	1223	sleep	/
+o	1224	death	/
+o	1225	lightning	/
+o	1229	gold piece	$
+o	1230	dilithium crystal	*
+o	1231	diamond	*
+o	1232	ruby	*
+o	1233	jacinth	*
+o	1234	sapphire	*
+o	1235	black opal	*
+o	1236	emerald	*
+o	1237	turquoise	*
+o	1238	citrine	*
+o	1239	aquamarine	*
+o	1240	amber	*
+o	1241	topaz	*
+o	1242	jet	*
+o	1243	opal	*
+o	1244	chrysoberyl	*
+o	1245	garnet	*
+o	1246	amethyst	*
+o	1247	jasper	*
+o	1248	fluorite	*
+o	1249	obsidian	*
+o	1250	agate	*
+o	1251	jade	*
+o	1252	worthless piece of white glass	*
+o	1253	worthless piece of blue glass	*
+o	1254	worthless piece of red glass	*
+o	1255	worthless piece of yellowish brown glass	*
+o	1256	worthless piece of orange glass	*
+o	1257	worthless piece of yellow glass	*
+o	1258	worthless piece of black glass	*
+o	1259	worthless piece of green glass	*
+o	1260	worthless piece of violet glass	*
+o	1261	luckstone	*
+o	1262	loadstone	*
+o	1263	touchstone	*
+o	1264	flint	*
+o	1265	rock	*
+o	1266	boulder	`
+o	1267	statue	`
+o	1268	heavy iron ball	0
+o	1269	iron chain	_
+t	1272	stone
+t	1273	main walls vertical
+t	1274	main walls horizontal
+t	1275	main walls tlcorn
+t	1276	main walls trcorn
+t	1277	main walls blcorn
+t	1278	main walls brcorn
+t	1279	main walls cross wall
+t	1280	main walls tuwall
+t	1281	main walls tdwall
+t	1282	main walls tlwall
+t	1283	main walls trwall
+t	1284	no door
+t	1285	vertical open door
+t	1286	horizontal open door
+t	1287	vertical closed door
+t	1288	horizontal closed door
+t	1289	iron bars
+t	1290	tree
+t	1291	floor of a room
+t	1292	dark part of a room
+t	1293	engraving in a room
+t	1294	corridor
+t	1295	lit corridor
+t	1296	engraving in a corridor
+t	1297	staircase up
+t	1298	staircase down
+t	1299	ladder up
+t	1300	ladder down
+t	1301	branch staircase up
+t	1302	branch staircase down
+t	1303	branch ladder up
+t	1304	branch ladder down
+t	1305	unaligned altar
+t	1306	chaotic altar
+t	1307	neutral altar
+t	1308	lawful altar
+t	1309	other altar
+t	1310	grave
+t	1311	throne
+t	1312	sink
+t	1313	fountain
+t	1314	pool
+t	1315	ice
+t	1316	molten lava
+t	1317	wall of lava
+t	1318	vertical open drawbridge
+t	1319	horizontal open drawbridge
+t	1320	vertical closed drawbridge
+t	1321	horizontal closed drawbridge
+t	1322	air
+t	1323	cloud
+t	1324	water
+t	1325	arrow trap
+t	1326	dart trap
+t	1327	falling rock trap
+t	1328	squeaky board
+t	1329	bear trap
+t	1330	land mine
+t	1331	rolling boulder trap
+t	1332	sleeping gas trap
+t	1333	rust trap
+t	1334	fire trap
+t	1335	pit
+t	1336	spiked pit
+t	1337	hole
+t	1338	trap door
+t	1339	teleportation trap
+t	1340	level teleporter
+t	1341	magic portal
+t	1342	web
+t	1343	statue trap
+t	1344	magic trap
+t	1345	anti-magic field
+t	1346	polymorph trap
+t	1347	vibrating square
+t	1348	trapped door
+t	1349	trapped chest
+t	1382	dig beam
+t	1383	flash beam
+t	1384	boom left
+t	1385	boom right
+t	1390	poison cloud
+t	1391	valid position
+t	1469	unexplored
+t	1470	nothing

@@ -92,6 +92,14 @@ Désinstaller l'application peut effacer vos parties. Dans **Réglages > Sauvega
 reprend, sur ce téléphone ou sur un autre. Les parties remplacées sont mises de côté :
 **Annuler le dernier import** permet de les retrouver.
 
+## Dessiner ses cartes
+
+Dans le menu latéral, **Éditeur de carte** permet de dessiner un niveau : salles, portes,
+escaliers, pièges, monstres et objets. Un doigt dessine, deux doigts déplacent la carte et
+zooment. **Essayer** redémarre le jeu sur cette carte avec un personnage d'essai,
+« Maptest », en mode débogage. La partie en cours est sauvegardée avant, et se retrouve au
+lancement suivant.
+
 ## Les branches
 
 | Branche | Contenu |

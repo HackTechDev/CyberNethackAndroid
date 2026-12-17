@@ -31,7 +31,7 @@ Run from `sys/android/`:
 ./gradlew connectedAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.hacktech.cybernethackandroid.SmokeTest#testLibraryLoading
 ```
 
-`SmokeTest` (library loading and JNI linkage) is the only automated test here; other changes are verified by playing. The `test/*.lua` files are upstream engine tests, run inside the game in wizard mode with `#wizloadlua`, and need a build without DLB.
+`SmokeTest` (library loading and JNI linkage) is the only instrumented test. ForkFront has unit tests: run `./gradlew :lib:testDebugUnitTest` from `sys/android/forkfront/`. Other changes are verified by playing. The `test/*.lua` files are upstream engine tests, run inside the game in wizard mode with `#wizloadlua`, and need a build without DLB.
 
 ## Native build pipeline
 
@@ -54,6 +54,9 @@ The `.so` is copied to `app/libs/<abi>/`, and the data to `app/assets/nethackdir
 - `nethack_exit()` uses `longjmp` to return to `NetHackMain`, and from there to `NetHackIO`, which then ends the process with `System.exit(0)`.
 - Java queues a save request when the app leaves the foreground; the engine thread handles it by calling `SaveNetHackState`, and only while it is waiting for input. `NetHackMain` also writes a `.meta` file beside the save (role, race, gender, alignment, wizard) for the Java UI to read.
 - Exporting and importing games (`SaveTransfer.java` in ForkFront) copies only the files matching its `GAME_FILE` pattern: a new kind of save file must be added there. An import is applied at the next start, before the engine opens its files.
+- The map editor (`mapeditor/` in ForkFront) writes a level as a Lua `des.*` script. `TryLevel.java` restarts the app and passes the script through `NETHACK_TRYLEVEL`; `try_level()` in `androidmain.c` loads it in a debug-mode game named `Maptest`. Any Lua error stops the loading, and is written to `paniclog`.
+- `sys/android/app/assets/mapeditor/catalog.tsv` lists what the editor can place. Run `python3 sys/android/tools/make_map_catalog.py` after changing the tiles, `include/monsters.h` or `include/objects.h`. Without this file, the editor is hidden.
+- The engine sets a umask that applies to the whole process: a folder created from Java once the game has started can't be entered unless you call `setExecutable(true, true)` on it.
 - `include/androidconf.h` is the place for engine feature switches on Android.
 - The engine is not completely vanilla. Small `ANDROID` / `ANDROID_GRAPHICS` blocks exist in `src/files.c` (listing saved and still-running games), `src/cfgfiles.c` (config file lookup), `src/windows.c`, `include/winprocs.h` and `include/global.h`. Expect conflicts there when merging upstream, and keep new engine edits behind those guards.
 

@@ -37,5 +37,12 @@
 				android:name="android.support.PARENT_ACTIVITY"
 				android:value="com.tbd.forkfront.ForkFront" />
 		</activity>
+		<activity
+			android:name="com.tbd.forkfront.mapeditor.MapEditorActivity"
+			android:label="@string/map_editor"
+			android:parentActivityName="com.tbd.forkfront.ForkFront"
+			android:exported="false"
+			android:windowSoftInputMode="adjustResize"
+			android:configChanges="mcc|mnc|locale|keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|fontScale" />
 	</application>
 </manifest>

@@ -50,6 +50,12 @@
   thème (stim, puce, implant...).
 - [x] **Export et import des sauvegardes** : dans **Réglages > Sauvegardes**, avec
   l'annulation du dernier import.
+- [x] **Éditeur de carte** : dessiner un niveau et y jouer en essai, sans toucher
+  aux autres parties (menu latéral > **Éditeur de carte**).
+- [ ] **Partager les cartes** : les cartes de l'éditeur restent dans
+  l'application, l'export des parties ne les contient pas.
+- [ ] **Vérifier le zoom de l'éditeur** : le geste à deux doigts n'a pas été
+  essayé sur un téléphone.
 - [ ] **Alerte de PV bas** : une vibration et un bord d'écran rouge sous 30 % de
   PV, avec un réglage pour la couper.
 - [ ] **Jauge de Pm** : une deuxième barre fine sous la jauge de PV, pour les
