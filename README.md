@@ -100,6 +100,10 @@ zooment. **Essayer** redémarre le jeu sur cette carte avec un personnage d'essa
 « Maptest », en mode débogage. La partie en cours est sauvegardée avant, et se retrouve au
 lancement suivant.
 
+Les boutons en haut de l'éditeur ouvrent et enregistrent les cartes dans l'application.
+Dans son menu, **Enregistrer dans un fichier** et **Charger depuis un fichier** servent à
+les copier ou à les partager.
+
 ## Les branches
 
 | Branche | Contenu |

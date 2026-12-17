@@ -52,8 +52,8 @@
   l'annulation du dernier import.
 - [x] **Éditeur de carte** : dessiner un niveau et y jouer en essai, sans toucher
   aux autres parties (menu latéral > **Éditeur de carte**).
-- [ ] **Partager les cartes** : les cartes de l'éditeur restent dans
-  l'application, l'export des parties ne les contient pas.
+- [x] **Enregistrer et charger des cartes** : dans l'application, ou dans un
+  fichier pour les partager. L'export des parties ne les contient pas.
 - [x] **Partie perdue après « Sauvegarder »** : la compression, interdite par
   Android, effaçait la sauvegarde au deuxième démarrage.
 - [ ] **« Sauvegarder et quitter » ne fait rien** : `quit_possible()`, dans
