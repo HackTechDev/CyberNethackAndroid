@@ -3961,6 +3961,15 @@ msgstr "C'est une puce d'identification."
 msgid "This scroll is marked \"%s\"."
 msgstr "Cette puce porte l'étiquette « %s »."
 
+msgid "This scroll is marked \"Postage Due\"."
+msgstr "Cette puce porte l'étiquette « Port dû »."
+
+msgid "This scroll is marked \"Return to Sender\"."
+msgstr "Cette puce porte l'étiquette « Retour à l'envoyeur »."
+
+msgid "!#?&* elf kibble!"
+msgstr "!#?&* croquettes de réplicant !"
+
 msgid "That was a scroll of mail?"
 msgstr "C'était une puce de courrier ?"
 

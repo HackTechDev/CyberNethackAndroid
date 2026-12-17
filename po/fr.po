@@ -5203,7 +5203,7 @@ msgstr "%s arrive soudain%s !"
 
 #, c-format
 msgid "%s suddenly becomes transparent!"
-msgstr ""
+msgstr "%s devient soudain transparent !"
 
 #, c-format
 msgid "%s suddenly comes alive as %s!"
@@ -6641,6 +6641,514 @@ msgstr "Sous l'impact, l'autre objet tombe."
 
 msgid "From the impact, the other objects fall."
 msgstr "Sous l'impact, les autres objets tombent."
+
+#, c-format
+msgid "%s becomes lighter."
+msgstr "%s devient plus léger."
+
+#, c-format
+msgid "%s becomes slightly lighter."
+msgstr "%s devient légèrement plus léger."
+
+#, c-format
+msgid "%s catches light!"
+msgstr "%s s'allume !"
+
+#, c-format
+msgid "%s crackles and flickers."
+msgstr "%s grésille et vacille."
+
+#, c-format
+msgid "%s dries."
+msgstr "%s sèche."
+
+#, c-format
+msgid "%s drops onto the sink."
+msgstr "%s tombe dans l'évier."
+
+#, c-format
+msgid "%s is covered by a shimmering %s layer!"
+msgstr "%s est couvert d'une couche %s chatoyante !"
+
+#, c-format
+msgid "%s is covered by a shimmering %s shield!"
+msgstr "%s est couvert d'un bouclier %s chatoyant !"
+
+#, c-format
+msgctxt "feminine"
+msgid "%s is not affected by %s."
+msgstr "%s n'est pas affectée par %s."
+
+#, c-format
+msgid "%s isn't a suitable secondary weapon."
+msgstr "%s n'est pas une arme secondaire convenable."
+
+#, c-format
+msgid "%s looks as good as new!"
+msgstr "%s semble comme neuf !"
+
+#, c-format
+msgid "%s remains as secondary weapon."
+msgstr "%s reste votre arme secondaire."
+
+#, c-format
+msgid "%s rots away."
+msgstr "%s pourrit."
+
+#, c-format
+msgid "%s seems lighter."
+msgstr "%s semble plus léger."
+
+#, c-format
+msgid "%s seems slightly lighter."
+msgstr "%s semble légèrement plus léger."
+
+#, c-format
+msgid "%s shines brighter."
+msgstr "%s brille plus fort."
+
+#, c-format
+msgid "%s shines less brightly."
+msgstr "%s brille moins fort."
+
+#, c-format
+msgid "%s shines much brighter."
+msgstr "%s brille beaucoup plus fort."
+
+#, c-format
+msgid "%s shines much less brightly."
+msgstr "%s brille beaucoup moins fort."
+
+#, c-format
+msgid "%s slips from your %s."
+msgstr "%s vous glisse de la %s."
+
+#, c-format
+msgid "%s vibrates violently and explodes!"
+msgstr "%s vibre violemment et explose !"
+
+#, c-format
+msgid "%s welds itself to your dominant left %s!"
+msgstr "%s se soude à votre %s gauche, votre main principale !"
+
+#, c-format
+msgctxt "feminine"
+msgid "Somehow, %s is not affected by %s."
+msgstr "Curieusement, %s n'est pas affectée par %s."
+
+#, c-format
+msgid "The %s of %s dries."
+msgstr "Le %s @de %s sèche."
+
+#, c-format
+msgctxt "feminine"
+msgid "%s is no longer poisoned."
+msgstr "%s n'est plus empoisonnée."
+
+#, c-format
+msgctxt "plural"
+msgid "%s is no longer poisoned."
+msgstr "%s ne sont plus empoisonnés."
+
+#, c-format
+msgctxt "feminine plural"
+msgid "%s is no longer poisoned."
+msgstr "%s ne sont plus empoisonnées."
+
+msgid "You are in non-scoring discovery mode."
+msgstr "Vous êtes en mode découverte, sans score."
+
+#, c-format
+msgid "%s boils away."
+msgstr "%s s'évapore en bouillant."
+
+#, c-format
+msgid "%s melts away."
+msgstr "%s fond entièrement."
+
+#, c-format
+msgid "%s burns to a crisp."
+msgstr "%s finit en cendres."
+
+#, c-format
+msgid "%s seems to flicker."
+msgstr "%s semble vaciller."
+
+#, c-format
+msgid "%s becomes invisible."
+msgstr "%s devient invisible."
+
+#, c-format
+msgid "%s dissolves completely."
+msgstr "%s se dissout complètement."
+
+#, c-format
+msgid "%s shrinks."
+msgstr "%s rétrécit."
+
+#, c-format
+msgid "%s wails in agony!"
+msgstr "%s hurle d'agonie !"
+
+#, c-format
+msgid "%s cries out in pain!"
+msgstr "%s pousse un cri de douleur !"
+
+#, c-format
+msgid "%s is no longer tame."
+msgstr "%s ne vous obéit plus."
+
+#, c-format
+msgid "%s has become feral."
+msgstr "%s redevient sauvage."
+
+#, c-format
+msgid "%s expires!"
+msgstr "%s expire !"
+
+#, c-format
+msgid "%s belches feebly, shrivels up and dies!"
+msgstr "%s rote faiblement, se ratatine et meurt !"
+
+#, c-format
+msgid "%s coughs spasmodically and collapses!"
+msgstr "%s tousse par spasmes et s'effondre !"
+
+#, c-format
+msgid "%s vomits violently and drops dead!"
+msgstr "%s vomit violemment et tombe raide mort !"
+
+#, c-format
+msgid "%s is being squashed!"
+msgstr "%s se fait écraser !"
+
+#, c-format
+msgid "%s is pummeled with your debris!"
+msgstr "%s se fait cribler de vos débris !"
+
+#, c-format
+msgid "%s is burned completely!"
+msgstr "%s brûle entièrement !"
+
+#, c-format
+msgid "%s is regurgitated!"
+msgstr "%s se fait régurgiter !"
+
+#, c-format
+msgid "%s is expelled!"
+msgstr "%s se fait expulser !"
+
+#, c-format
+msgid "%s swallows %s."
+msgstr "%s avale %s."
+
+#, c-format
+msgid "%s encloses %s."
+msgstr "%s enveloppe %s."
+
+#, c-format
+msgid "%s engulfs %s."
+msgstr "%s engloutit %s."
+
+#, c-format
+msgid "%s becomes %s."
+msgstr "%s devient %s."
+
+#, c-format
+msgid "%s grows up into %s."
+msgstr "%s grandit et devient %s."
+
+#, c-format
+msgid "%s smiles at %s engagingly."
+msgstr "%s sourit @à %s de façon engageante."
+
+#, c-format
+msgid "%s smiles at %s seductively."
+msgstr "%s sourit @à %s d'un air séducteur."
+
+#, c-format
+msgid "%s talks to %s engagingly."
+msgstr "%s parle @à %s de façon engageante."
+
+#, c-format
+msgid "%s talks to %s seductively."
+msgstr "%s parle @à %s d'un ton séducteur."
+
+#, c-format
+msgid "%s throbs palpably!"
+msgstr "%s palpite nettement !"
+
+#, c-format
+msgid "%s glows with a strange light!"
+msgstr "%s brille d'une étrange lumière !"
+
+#, c-format
+msgid "%s brown."
+msgstr "%s d'une lumière brune."
+
+#, c-format
+msgid "%s black."
+msgstr "%s d'une lumière noire."
+
+#, c-format
+msgid "%s glows a strange dark red, but remains intact."
+msgstr "%s luit d'un étrange rouge sombre, mais reste intact."
+
+#, c-format
+msgid "%s then shrugs."
+msgstr "%s, puis hausse les épaules."
+
+#, c-format
+msgid "%s gasps"
+msgstr "%s a le souffle coupé"
+
+#, c-format
+msgid "%s exclaims \"%s\""
+msgstr "%s s'exclame : « %s »"
+
+msgid " and then turns to flee."
+msgstr ", puis prend la fuite."
+
+msgid "Dude!  The living dead!"
+msgstr "Mec !  Les morts-vivants !"
+
+msgid "The grave's owner is very upset!"
+msgstr "Le propriétaire de la tombe est très fâché !"
+
+msgid "I want my mummy!"
+msgstr "Je veux ma momie !"
+
+msgid "You've disturbed a tomb!"
+msgstr "Vous avez profané un tombeau !"
+
+msgid "The dragon scales are merged with your skin!"
+msgstr "Les écailles de dragon ont fusionné avec votre peau !"
+
+msgid "The dragon scale mail is merged with your skin!"
+msgstr "L'armure d'écailles de dragon a fusionné avec votre peau !"
+
+msgid "There is something hidden here."
+msgstr "Il y a quelque chose de caché ici."
+
+msgid "Thanks for the tip, lady."
+msgstr "Merci pour le pourboire, madame."
+
+msgid "Thanks for the tip, buddy."
+msgstr "Merci pour le pourboire, mon gars."
+
+msgid "You kick the altar."
+msgstr "Vous frappez l'autel du pied."
+
+msgid "You kick the fountain."
+msgstr "Vous frappez la fontaine du pied."
+
+msgid "You splash some water around."
+msgstr "Vous éclaboussez de l'eau alentour."
+
+msgid "You splash some lava around."
+msgstr "Vous éclaboussez de la lave alentour."
+
+msgid "You are anchored by the web."
+msgstr "Vous êtes retenu par la toile."
+
+msgctxt "heroine"
+msgid "You are anchored by the web."
+msgstr "Vous êtes retenue par la toile."
+
+msgid "You are anchored by the buried ball."
+msgstr "Vous êtes retenu par le boulet enterré."
+
+msgctxt "heroine"
+msgid "You are anchored by the buried ball."
+msgstr "Vous êtes retenue par le boulet enterré."
+
+msgid "You are anchored by the trap."
+msgstr "Vous êtes retenu par le piège."
+
+msgctxt "heroine"
+msgid "You are anchored by the trap."
+msgstr "Vous êtes retenue par le piège."
+
+msgid "You are anchored by the lava."
+msgstr "Vous êtes retenu par la lave."
+
+msgctxt "heroine"
+msgid "You are anchored by the lava."
+msgstr "Vous êtes retenue par la lave."
+
+msgid "The picture-painting demon is released!"
+msgstr "Le démon peintre est libéré !"
+
+msgid "It's full of air elemental souffle."
+msgstr "C'est plein de soufflé d'élémentaire d'air."
+
+msgid "It's full of dehydrated water."
+msgstr "C'est plein d'eau déshydratée."
+
+msgid "Oh wow, like, superior, man!"
+msgstr "Oh là là, trop génial, mec !"
+
+msgid "This food really hits the spot!"
+msgstr "Cette nourriture tombe vraiment à pic !"
+
+msgid "!#?&* elf kibble!"
+msgstr "!#?&* croquettes d'elfe !"
+
+msgid "Segmentation fault -- core dumped."
+msgstr "Erreur de segmentation -- core dumped."
+
+msgid "Bus error -- core dumped."
+msgstr "Erreur de bus -- core dumped."
+
+msgid "Yo' mama -- core dumped."
+msgstr "Ta mère -- core dumped."
+
+msgid "It's empty."
+msgstr "C'est vide."
+
+msgid "It is lit here now."
+msgstr "Il fait clair ici maintenant."
+
+msgid "A nearby voice intones:"
+msgstr "Une voix proche entonne :"
+
+msgid "This scroll is marked \"Postage Due\"."
+msgstr "Ce parchemin porte la mention « Port dû »."
+
+msgid "This scroll is marked \"Return to Sender\"."
+msgstr "Ce parchemin porte la mention « Retour à l'envoyeur »."
+
+msgid "This seems to be a chain letter threatening your luck."
+msgstr "Cela semble être une chaîne de lettres qui menace votre chance."
+
+msgid "This seems to be junk mail addressed to the finder of the Eye of Larn."
+msgstr "Cela semble être une publicité adressée au découvreur de l'Œil de Larn."
+
+msgid "You have a peculiarly sad feeling for a moment, then it passes."
+msgstr "Vous éprouvez un instant une tristesse singulière, puis cela passe."
+
+msgid "You have a strangely sad feeling for a moment, then it passes."
+msgstr "Vous éprouvez un instant une étrange tristesse, puis cela passe."
+
+msgid "You have a melancholy feeling for a moment, then it passes."
+msgstr "Vous éprouvez un instant de la mélancolie, puis cela passe."
+
+msgid "Such an action is an insult to chaos!"
+msgstr "Une telle action est une insulte au chaos !"
+
+msgid "Such an action is an insult to law!"
+msgstr "Une telle action est une insulte à la loi !"
+
+msgid "Such an action is an insult to balance!"
+msgstr "Une telle action est une insulte à l'équilibre !"
+
+msgid "madam, or you might fall through the floor."
+msgstr "madame, vous pourriez passer à travers le sol."
+
+msgid "sir, or you might fall through the floor."
+msgstr "monsieur, vous pourriez passer à travers le sol."
+
+msgid "Madam, do not damage the floor here!"
+msgstr "Madame, n'abîmez pas le sol ici !"
+
+msgid "Sir, do not damage the floor here!"
+msgstr "Monsieur, n'abîmez pas le sol ici !"
+
+msgid "There are no appropriate rogue level symbol sets available."
+msgstr "Aucun jeu de symboles n'est disponible pour le niveau Rogue."
+
+msgid "There are no appropriate primary symbol sets available."
+msgstr "Aucun jeu de symboles principal n'est disponible."
+
+msgid " (no travel path)"
+msgstr " (aucun chemin)"
+
+msgid "Attach "
+msgstr "Attacher "
+
+msgid "Contents of "
+msgstr "Dans "
+
+msgid "Check "
+msgstr "Chercher un piège sur "
+
+msgid " for a trap?"
+msgstr " ?"
+
+msgid " here; force its lock?"
+msgstr " ici ; en forcer la serrure ?"
+
+msgid " here, tip it?"
+msgstr " ici ; en renverser le contenu ?"
+
+msgid "Pick up "
+msgstr "Ramasser "
+
+msgid ".  Continue?"
+msgstr ".  Continuer ?"
+
+msgid " is empty.  Do what with it?"
+msgstr " est vide.  Qu'en faire ?"
+
+msgid "Do what with "
+msgstr "Que faire avec "
+
+msgid "Really wield "
+msgstr "Vraiment manier "
+
+#, c-format
+msgid "Will you accept %ld %s in credit for "
+msgstr "Acceptez-vous %ld %s de crédit pour "
+
+msgid "You have a little trouble"
+msgstr "Vous avez un peu de mal à"
+
+msgid "You have trouble"
+msgstr "Vous avez du mal à"
+
+msgid "You have much trouble"
+msgstr "Vous avez beaucoup de mal à"
+
+msgid "You have extreme difficulty"
+msgstr "Vous avez énormément de mal à"
+
+msgid "lifting"
+msgstr "soulever"
+
+msgid "removing"
+msgstr "sortir"
+
+#, c-format
+msgid "%s feels very warm."
+msgstr "%s est très chaud."
+
+#, c-format
+msgctxt "feminine"
+msgid "%s feels very warm."
+msgstr "%s est très chaude."
+
+#, c-format
+msgctxt "plural"
+msgid "%s feels very warm."
+msgstr "%s sont très chauds."
+
+#, c-format
+msgctxt "feminine plural"
+msgid "%s feels very warm."
+msgstr "%s sont très chaudes."
+
+#, c-format
+msgid "Be careful, %s"
+msgstr "Attention, %s"
+
+msgid "Uh-oh."
+msgstr "Oh-oh."
+
+msgid "Oh my!"
+msgstr "Oh là là !"
+
+msgid "Why?"
+msgstr "Pourquoi ?"
 
 msgid "Do you want to keep the save file?"
 msgstr "Voulez-vous garder le fichier de sauvegarde ?"
@@ -50759,7 +51267,7 @@ msgstr "monstre lançant un œuf de type %d"
 #: src/mthrowu.c:875
 #, c-format
 msgid "The %s was poisoned!"
-msgstr ""
+msgstr "Le %s était empoisonné !"
 
 #: src/mthrowu.c:895
 msgid "Yecch!  You've been creamed."
@@ -60925,12 +61433,12 @@ msgstr "%s %s huileux."
 #: src/potion.c:2807
 #, c-format
 msgid "%s is less %s."
-msgstr ""
+msgstr "%s est moins %s."
 
 #: src/potion.c:2808
 #, c-format
 msgid "%s feels less %s."
-msgstr ""
+msgstr "%s semble moins %s au toucher."
 
 #: src/potion.c:2815
 #, c-format
@@ -60940,7 +61448,7 @@ msgstr ""
 #: src/potion.c:2851
 #, c-format
 msgid "%s is full."
-msgstr ""
+msgstr "%s est plein."
 
 #: src/potion.c:2854
 #, c-format
@@ -72869,7 +73377,7 @@ msgstr "Type d'érosion invalide dans erode_obj"
 #: src/trap.c:446
 #, c-format
 msgid "%s is not affected by %s."
-msgstr ""
+msgstr "%s n'est pas affecté par %s."
 
 #: src/trap.c:452
 #, c-format
@@ -72879,7 +73387,7 @@ msgstr ""
 #: src/trap.c:460
 #, c-format
 msgid "Somehow, %s is not affected by %s."
-msgstr ""
+msgstr "Curieusement, %s n'est pas affecté par %s."
 
 #: src/trap.c:466
 #, c-format
@@ -72909,12 +73417,12 @@ msgstr "erode_obj(%d) : destruction d'un objet porté étrangement [%d, 0x%08lx:
 #: src/trap.c:566
 #, c-format
 msgid "%s feels completely %s."
-msgstr ""
+msgstr "%s semble complètement %s au toucher."
 
 #: src/trap.c:567
 #, c-format
 msgid "%s looks completely %s."
-msgstr ""
+msgstr "%s a l'air complètement %s."
 
 #: src/trap.c:574
 #, c-format
@@ -72929,7 +73437,7 @@ msgstr ""
 #: src/trap.c:604
 #, c-format
 msgid "%s is protected by the layer of grease!"
-msgstr ""
+msgstr "%s est protégé par la couche de graisse !"
 
 #: src/trap.c:611
 #, c-format
@@ -75168,7 +75676,7 @@ msgstr "%s semble confus."
 #: src/uhitm.c:1997
 #, c-format
 msgid "%s is no longer poisoned."
-msgstr ""
+msgstr "%s n'est plus empoisonné."
 
 #: src/uhitm.c:2000
 #, c-format
@@ -76160,7 +76668,7 @@ msgstr "Attendez !  C'est %s !"
 #: src/uhitm.c:6513
 #, c-format
 msgid "That %s is actually %%s!"
-msgstr ""
+msgstr "Ce %s est en réalité %%s !"
 
 #: src/uhitm.c:6530
 #, c-format

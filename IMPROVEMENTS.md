@@ -94,10 +94,11 @@
   manette.
 - [x] **Phrases complètes restées en anglais** dans `po/fr.po`, et « random »
   dans les menus de création du personnage.
-- [ ] **Finir `po/fr.po`** : environ 70 textes à trous (`%s`) restent à
-  examiner, surtout dans `src/trap.c` et `src/dig.c`. Les quelque 1 800 autres
-  entrées vides semblent voulues : noms propres, accords inutiles, ou phrases
-  que le code remplace en français par une autre.
+- [x] **Finir `po/fr.po`** : masculins singuliers manquants, phrases que le
+  moteur assemble par morceaux (`"%s %s."` + « boils away »), questions de
+  `safe_qbuf()` (ramasser, forcer une serrure...). Les entrées encore vides
+  sont voulues : noms propres, accords inutiles, ou phrases que le code
+  remplace en français par une autre.
 
 ## Mineur
 
