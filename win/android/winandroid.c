@@ -539,6 +539,52 @@ Java_com_tbd_forkfront_engine_NetHackIO_SaveNetHackState(JNIEnv *env,
         save_currentstate();
 }
 
+/* What the hero wears and wields, for the equipment page: one string per
+   slot, "tile <tab> letter <tab> name", or null if it is empty.  Called on
+   the engine thread while it waits for input.  Same order as the Slot enum
+   in Equipment.java. */
+JNIEXPORT jobjectArray JNICALL
+Java_com_tbd_forkfront_engine_NetHackIO_GetEquipment(JNIEnv *env,
+                                                     jobject thiz UNUSED)
+{
+    struct obj *slots[] = {
+        ublindf, uarmh, uamul, uarmc, uarm, uarmu, uwep, uarmg, uarms,
+        uright, uarmf, uleft, uswapwep, uball, uquiver
+    };
+    char buf[BUFSZ * 2];
+    jobjectArray res;
+    jclass string_class;
+    jstring jstr;
+    glyph_info gi;
+    long mask;
+    int i;
+
+    if (program_state.gameover || !program_state.something_worth_saving)
+        return (jobjectArray) 0;
+
+    string_class = (*env)->FindClass(env, "java/lang/String");
+    res = (*env)->NewObjectArray(env, SIZE(slots), string_class, 0);
+    for (i = 0; i < SIZE(slots); i++) {
+        struct obj *o = slots[i];
+
+        if (!o)
+            continue;
+        map_glyphinfo(0, 0, obj_to_glyph(o, rn2_on_display_rng), 0U, &gi);
+        /* the slot already tells "(being worn)"; what doname() adds for
+           weapons says more, such as "(weapon in hands)" */
+        mask = o->owornmask;
+        o->owornmask &= W_WEAPONS;
+        Snprintf(buf, sizeof buf, "%d\t%c\t%s", gi.gm.tileidx,
+                 carried(o) ? o->invlet : ' ', doname(o));
+        o->owornmask = mask;
+        jstr = create_jstring(buf);
+        (*env)->SetObjectArrayElement(env, res, i, jstr);
+        destroy_jobject(jstr);
+    }
+    destroy_jobject(string_class);
+    return res;
+}
+
 /* -------------------------------------------------------------------------
  * Lifecycle helpers used by Java
  * ---------------------------------------------------------------------- */

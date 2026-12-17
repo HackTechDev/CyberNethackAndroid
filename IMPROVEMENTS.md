@@ -65,6 +65,8 @@
   vibration à chaque perte, avec un réglage pour couper les deux.
 - [x] **Jauge de Pm** : une deuxième barre, fine et violette, sous la jauge de
   PV, avec un réglage pour la masquer.
+- [x] **Page Équipement** : ce que porte le personnage, emplacement par
+  emplacement, depuis le menu latéral.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
   score et la cause de leur mort, à partir du fichier `record`.
 
