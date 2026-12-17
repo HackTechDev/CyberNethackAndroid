@@ -56,9 +56,8 @@
   fichier pour les partager. L'export des parties ne les contient pas.
 - [x] **Partie perdue après « Sauvegarder »** : la compression, interdite par
   Android, effaçait la sauvegarde au deuxième démarrage.
-- [ ] **« Sauvegarder et quitter » ne fait rien** : `quit_possible()`, dans
-  `winandroid.c`, n'est appelée nulle part. Attention à `onCleared()`, qui
-  utilise la même commande juste avant la fin du processus.
+- [x] **« Sauvegarder et quitter »** : la commande ne faisait rien, le jeu restait
+  ouvert.
 - [ ] **Vérifier le zoom de l'éditeur** : le geste à deux doigts n'a pas été
   essayé sur un téléphone.
 - [ ] **Alerte de PV bas** : une vibration et un bord d'écran rouge sous 30 % de
