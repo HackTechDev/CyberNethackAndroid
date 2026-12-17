@@ -1414,7 +1414,7 @@ msgid "\"Have you tried the weird toilets?\""
 msgstr "« Tu as essayé les toilettes bizarres ? »"
 
 msgid "\"Hello stranger, who are you?\" -"
-msgstr ""
+msgstr "« Bonjour, qui êtes-vous ? » -"
 
 #, no-c-format
 msgctxt "quest"
@@ -6528,10 +6528,10 @@ msgid "Far below you, you see coins glistening in the %s."
 msgstr ""
 
 msgid "Far out, man!  You can see right through yourself."
-msgstr ""
+msgstr "Trop cool, mec !  Tu vois à travers toi-même."
 
 msgid "Far out, man!  You can't see yourself."
-msgstr ""
+msgstr "Trop cool, mec !  Tu ne te vois plus."
 
 #, no-c-format
 msgctxt "quest"
@@ -6642,11 +6642,14 @@ msgstr "Sous l'impact, l'autre objet tombe."
 msgid "From the impact, the other objects fall."
 msgstr "Sous l'impact, les autres objets tombent."
 
+msgid "Do you want to keep the save file?"
+msgstr "Voulez-vous garder le fichier de sauvegarde ?"
+
 msgid "Gee!  All of a sudden, you can see right through yourself."
-msgstr ""
+msgstr "Ça alors !  Tout à coup, vous voyez à travers vous-même."
 
 msgid "Gee!  All of a sudden, you can't see yourself."
-msgstr ""
+msgstr "Ça alors !  Tout à coup, vous ne vous voyez plus."
 
 msgctxt "gender"
 msgid "Geryon"
@@ -7289,7 +7292,7 @@ msgid "Nessie"
 msgstr ""
 
 msgid "Next monster:"
-msgstr ""
+msgstr "Monstre suivant :"
 
 msgid "No creatures have been genocided."
 msgstr "Aucune créature n'a été génocidée."
@@ -7740,7 +7743,7 @@ msgid "That is a trapped door."
 msgstr "C'est une porte piégée."
 
 msgid "That monster seems to not give off any smell."
-msgstr ""
+msgstr "Ce monstre ne semble dégager aucune odeur."
 
 msgid "That response does not represent any monster."
 msgstr "Cette réponse ne représente aucun monstre."
@@ -8280,7 +8283,7 @@ msgid "Thou hast angered me."
 msgstr "Tu m'as mis en colère."
 
 msgid "Thou hast pleased me with thy progress,"
-msgstr ""
+msgstr "Tu m'as contenté par tes progrès,"
 
 #, no-c-format
 msgctxt "quest"
@@ -8402,7 +8405,7 @@ msgid "Vendor of Yizard"
 msgstr "Vendeur de Yizard"
 
 msgid "Vile creature, thou durst call upon me?"
-msgstr ""
+msgstr "Vile créature, tu oses m'invoquer ?"
 
 msgctxt "gender"
 msgid "Vlad the Impaler"
@@ -8421,7 +8424,7 @@ msgid "Vorlon"
 msgstr "Vorlon"
 
 msgid "Walk no more, perversion of nature!"
-msgstr ""
+msgstr "Cesse de marcher, perversion de la nature !"
 
 #, no-c-format
 msgctxt "quest"

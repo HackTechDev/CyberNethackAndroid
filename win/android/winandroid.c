@@ -1207,7 +1207,8 @@ and_player_selection(void)
             any = cg.zeroany;
             any.a_int = randrace(flags.initrole) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0,
-                     ATR_NONE, NO_COLOR, "random", MENU_ITEMFLAGS_NONE);
+                     ATR_NONE, NO_COLOR, _("Random"),
+                     MENU_ITEMFLAGS_NONE);
             for (i = 0; races[i].noun; i++) {
                 if (ok_race(flags.initrole, i, flags.initgend,
                             flags.initalign)) {
@@ -1241,7 +1242,8 @@ and_player_selection(void)
             any = cg.zeroany;
             any.a_int = randgend(flags.initrole, flags.initrace) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0,
-                     ATR_NONE, NO_COLOR, "random", MENU_ITEMFLAGS_NONE);
+                     ATR_NONE, NO_COLOR, _("Random"),
+                     MENU_ITEMFLAGS_NONE);
             for (i = 0; i < ROLE_GENDERS; i++) {
                 if (ok_gend(flags.initrole, flags.initrace, i,
                             flags.initalign)) {
@@ -1274,7 +1276,8 @@ and_player_selection(void)
             any = cg.zeroany;
             any.a_int = randalign(flags.initrole, flags.initrace) + 1;
             add_menu(win, &nul_glyphinfo, &any, '*', 0,
-                     ATR_NONE, NO_COLOR, "random", MENU_ITEMFLAGS_NONE);
+                     ATR_NONE, NO_COLOR, _("Random"),
+                     MENU_ITEMFLAGS_NONE);
             for (i = 0; i < ROLE_ALIGNS; i++) {
                 if (ok_align(flags.initrole, flags.initrace, flags.initgend,
                              i)) {

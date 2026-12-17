@@ -92,8 +92,12 @@
   barre d'état (`St:`, `Blind`...).
 - [x] **Traduire le reste de ForkFront** : réglages et configuration de la
   manette.
-- [ ] **Finir `po/fr.po`** : 1 905 textes ne sont pas traduits. Trier d'abord
-  ceux qui apparaissent vraiment sur Android.
+- [x] **Phrases complètes restées en anglais** dans `po/fr.po`, et « random »
+  dans les menus de création du personnage.
+- [ ] **Finir `po/fr.po`** : environ 70 textes à trous (`%s`) restent à
+  examiner, surtout dans `src/trap.c` et `src/dig.c`. Les quelque 1 800 autres
+  entrées vides semblent voulues : noms propres, accords inutiles, ou phrases
+  que le code remplace en français par une autre.
 
 ## Mineur
 
