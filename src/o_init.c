@@ -624,7 +624,7 @@ choose_disco_sort(
         any.a_int = disco_order_let[i];
         add_menu(tmpwin, &nul_glyphinfo, &any, (char) any.a_int,
                  0, ATR_NONE, clr,
-                 disco_orders_descr[i],
+                 _(disco_orders_descr[i]),
                  (disco_order_let[i] == flags.discosort)
                     ? MENU_ITEMFLAGS_SELECTED
                     : MENU_ITEMFLAGS_NONE);
@@ -635,13 +635,13 @@ choose_disco_sort(
            chosen sort will stick and also apply to '\' usage */
         add_menu_str(tmpwin, "");
         add_menu_str(tmpwin,
-                     "Note: full alphabetical and alphabetical within class");
+                _("Note: full alphabetical and alphabetical within class"));
         add_menu_str(tmpwin,
-                     "      are equivalent for single class discovery, but");
+                _("      are equivalent for single class discovery, but"));
         add_menu_str(tmpwin,
-                    "      will matter for future use of total discoveries.");
+                _("      will matter for future use of total discoveries."));
     }
-    end_menu(tmpwin, "Ordering of discoveries");
+    end_menu(tmpwin, _("Ordering of discoveries"));
 
     n = select_menu(tmpwin, PICK_ONE, &selected);
     destroy_nhwindow(tmpwin);
@@ -660,8 +660,20 @@ choose_disco_sort(
 staticfn char *
 disco_typename(int otyp)
 {
-    char *result = obj_typename(otyp);
+    char *result;
 
+#ifdef NHI18N
+    if (i18n_active()) {
+        result = obj_typename_i18n(otyp, TRUE);
+        if (Role_if(PM_SAMURAI) && Japanese_item_name(otyp, (const char *) 0)
+            && objects[otyp].oc_name_known)
+            Snprintf(eos(result), 60,
+                     " [%s]", nh_npgettext("object",
+                                           OBJ_NAME(objects[otyp]), FALSE));
+        return result;
+    }
+#endif
+    result = obj_typename(otyp);
     if (Role_if(PM_SAMURAI) && Japanese_item_name(otyp, (const char *) 0)) {
         char buf[BUFSZ];
         const char *actualn = (((otyp != MAGIC_HARP && otyp != WOODEN_HARP)
@@ -724,6 +736,12 @@ disco_append_typename(char *buf, int dis)
 staticfn void
 disco_fmt_uniq(int uidx, char *outbuf)
 {
+#ifdef NHI18N
+    if (i18n_active()) {
+        Sprintf(outbuf, "  %s", obj_typename_i18n(uidx, FALSE));
+        return;
+    }
+#endif
     Sprintf(outbuf, "  %s", objects[uidx].oc_name_known
                               ? OBJ_NAME(objects[uidx])
                               : OBJ_DESCR(objects[uidx]));
@@ -785,7 +803,7 @@ dodiscovered(void) /* free after Robert Viduya */
     sortindx = strchr(disco_order_let, flags.discosort) - disco_order_let;
 
     tmpwin = create_nhwindow(NHW_TEXT);
-    Sprintf(buf, "Discoveries, %s", disco_orders_descr[sortindx]);
+    Sprintf(buf, _("Discoveries, %s"), _(disco_orders_descr[sortindx]));
     putstr(tmpwin, 0, buf);
     putstr(tmpwin, 0, "");
 
@@ -804,7 +822,7 @@ dodiscovered(void) /* free after Robert Viduya */
             || (objects[uidx].oc_encountered && uidx != AMULET_OF_YENDOR)) {
             if (!dis++)
                 putstr(tmpwin, iflags.menu_headings.attr,
-                       "Unique items or Relics");
+                       _("Unique items or Relics"));
             ++uniq_ct;
             disco_fmt_uniq(uidx, buf);
             putstr(tmpwin, 0, buf);
@@ -862,7 +880,8 @@ dodiscovered(void) /* free after Robert Viduya */
                classes, we normally don't need a header; but it we showed
                any unique items or any artifacts then we do need one */
             if ((uniq_ct || arti_ct) && alphabetized && !alphabyclass)
-                putstr(tmpwin, iflags.menu_headings.attr, "Discovered items");
+                putstr(tmpwin, iflags.menu_headings.attr,
+                       _("Discovered items"));
             disco_output_sorted(tmpwin, sorted_lines, sorted_ct, lootsort);
         }
         display_nhwindow(tmpwin, TRUE);
@@ -947,7 +966,7 @@ doclassdisco(void)
                    synonym works but doesn't make much sense since the main
                    selector is 'a' (implicit lootabc) rather than 'u' */
                 add_menu(tmpwin, &nul_glyphinfo, &any, menulet++, 'r',
-                         ATR_NONE, clr, unique_items, MENU_ITEMFLAGS_NONE);
+                         ATR_NONE, clr, _(unique_items), MENU_ITEMFLAGS_NONE);
             }
             break;
         }
@@ -959,7 +978,7 @@ doclassdisco(void)
         if (!traditional) {
             any.a_int = 'a';
             add_menu(tmpwin, &nul_glyphinfo, &any, menulet++, 0,
-                     ATR_NONE, clr, artifact_items, MENU_ITEMFLAGS_NONE);
+                     ATR_NONE, clr, _(artifact_items), MENU_ITEMFLAGS_NONE);
         }
     }
 
@@ -990,7 +1009,7 @@ doclassdisco(void)
 
     /* there might not be anything for us to do... */
     if (!discosyms[0]) {
-        You(havent_discovered_any, "items");
+        You(havent_discovered_any, _("items"));
         if (tmpwin != WIN_ERR)
             destroy_nhwindow(tmpwin);
         return ECMD_OK;
@@ -1026,7 +1045,7 @@ doclassdisco(void)
         } else {
             /* more than one choice, or menustyle:full which normally has
                an intermediate class selection menu before the final menu */
-            end_menu(tmpwin, prompt);
+            end_menu(tmpwin, _(prompt));
             i = select_menu(tmpwin, PICK_ONE, &pick_list);
             if (i > 0) {
                 c = pick_list[0].item.a_int;
@@ -1047,7 +1066,7 @@ doclassdisco(void)
     case 'u':
     case 'r':
         putstr(tmpwin, iflags.menu_headings.attr,
-               upstart(strcpy(buf, unique_items)));
+               upstart(strcpy(buf, _(unique_items))));
         for (i = 0; i < SIZE(uniq_objs); i++) {
             uidx = uniq_objs[i];
             if (objects[uidx].oc_name_known
@@ -1059,7 +1078,7 @@ doclassdisco(void)
             }
         }
         if (!ct)
-            You(havent_discovered_any, unique_items);
+            You(havent_discovered_any, _(unique_items));
         break;
     case 'a':
         /* note: this will work all the time for menustyle traditional
@@ -1074,17 +1093,18 @@ doclassdisco(void)
         /* disp_artifact_discoveries() includes a header */
         ct = disp_artifact_discoveries(tmpwin);
         if (!ct)
-            You(havent_discovered_any, artifact_items);
+            You(havent_discovered_any, _(artifact_items));
         break;
     default:
         oclass = def_char_to_objclass(c);
         /* this should never happen but has been observed via the fuzzer */
         if (oclass == MAXOCLASSES)
             impossible("doclassdisco: invalid object class '%s'", visctrl(c));
-        Sprintf(buf, "Discovered %s in %s", let_to_name(oclass, FALSE, FALSE),
-                (flags.discosort == 'o') ? "order of discovery"
-                : (flags.discosort == 's') ? "'sortloot' order"
-                  : "alphabetical order");
+        Sprintf(buf, _("Discovered %s in %s"),
+                let_to_name(oclass, FALSE, FALSE),
+                (flags.discosort == 'o') ? _("order of discovery")
+                : (flags.discosort == 's') ? _("'sortloot' order")
+                  : _("alphabetical order"));
         putstr(tmpwin, 0, buf); /* skip iflags.menu_headings */
         sorted_ct = 0;
         for (i = svb.bases[(int) oclass]; i <= svb.bases[oclass + 1] - 1;
@@ -1182,7 +1202,7 @@ rename_disco(void)
     } else if (mn == 0) {
         pline("None of your discoveries can be assigned names...");
     } else {
-        end_menu(tmpwin, "Pick an object type to name");
+        end_menu(tmpwin, _("Pick an object type to name"));
         dis = STRANGE_OBJECT;
         sl = select_menu(tmpwin, PICK_ONE, &selected);
         if (sl > 0) {

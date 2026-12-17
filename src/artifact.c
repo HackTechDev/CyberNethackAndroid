@@ -1161,13 +1161,20 @@ disp_artifact_discoveries(
             continue; /* for WIN_ERR, we just count */
 
         if (i == 0)
-            putstr(tmpwin, iflags.menu_headings.attr, "Artifacts");
+            putstr(tmpwin, iflags.menu_headings.attr, _("Artifacts"));
         m = artidisco[i];
         otyp = artilist[m].otyp;
         algnstr = align_str(artilist[m].alignment);
         if (!strcmp(algnstr, "unaligned"))
             algnstr = "non-aligned";
 
+#ifdef NHI18N
+        if (i18n_active())
+            Snprintf(buf, sizeof buf, "  %s [%s, %s]",
+                     C_("artifact", artiname(m)),
+                     obj_typename_i18n(otyp, FALSE), _(algnstr));
+        else
+#endif
         Sprintf(buf, "  %s [%s %s]", artiname(m),
                 algnstr, simple_typename(otyp));
         putstr(tmpwin, 0, buf);
@@ -1960,11 +1967,11 @@ invoke_create_portal(struct obj *obj)
         any.a_int = i + 1;
         add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0,
                  ATR_NONE, clr,
-                 svd.dungeons[i].dname, MENU_ITEMFLAGS_NONE);
+                 _(svd.dungeons[i].dname), MENU_ITEMFLAGS_NONE);
         num_ok_dungeons++;
         last_ok_dungeon = i;
     }
-    end_menu(tmpwin, "Open a portal to which dungeon?");
+    end_menu(tmpwin, _("Open a portal to which dungeon?"));
     if (num_ok_dungeons > 1) {
         /* more than one entry; display menu for choices */
         menu_item *selected;

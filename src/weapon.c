@@ -16,6 +16,7 @@ staticfn boolean could_advance(int);
 staticfn boolean peaked_skill(int);
 staticfn int slots_required(int);
 staticfn void skill_advance(int);
+staticfn const char *skill_menu_name(int, int, int *);
 staticfn void add_skills_to_menu(winid, boolean, boolean);
 
 /* Categories whose names don't come from OBJ_NAME(objects[type])
@@ -1326,6 +1327,19 @@ static const struct skill_range {
     { P_FIRST_SPELL, P_LAST_SPELL, "Spellcasting Skills" },
 };
 
+/* name of a skill, translated; its width in bytes when padded to 'width'
+   characters goes into *bytes */
+staticfn const char *
+skill_menu_name(int skill, int width, int *bytes)
+{
+    const char *p, *nam = i18n_active() ? P_NAME_I18N(skill) : P_NAME(skill);
+
+    for (*bytes = width, p = nam; *p; ++p)
+        if ((*p & 0xc0) == 0x80) /* UTF-8 continuation byte */
+            ++*bytes;
+    return nam;
+}
+
 /* write a list of skills onto the given menu
 
    if selectable is set, give selection letters for skills that can be
@@ -1333,17 +1347,18 @@ static const struct skill_range {
 void
 add_skills_to_menu(winid win, boolean selectable, boolean speedy)
 {
-    int pass, i, len, longest;
+    int pass, i, len, longest, width;
     anything any;
     char buf[BUFSZ], sklnambuf[BUFSZ];
-    const char *prefix;
+    const char *prefix, *nam;
     int clr = NO_COLOR;
 
     /* Find the longest skill name. */
     for (longest = 0, i = 0; i < P_NUM_SKILLS; i++) {
         if (P_RESTRICTED(i))
             continue;
-        if ((len = Strlen(P_NAME(i))) > longest)
+        nam = skill_menu_name(i, 0, &width);
+        if ((len = Strlen(nam) - width) > longest)
             longest = len;
     }
 
@@ -1357,7 +1372,7 @@ add_skills_to_menu(winid win, boolean selectable, boolean speedy)
             /* Print headings for skill types */
             any = cg.zeroany;
             if (i == skill_ranges[pass].first)
-                add_menu_heading(win, skill_ranges[pass].name);
+                add_menu_heading(win, _(skill_ranges[pass].name));
 
             if (P_RESTRICTED(i))
                 continue;
@@ -1379,25 +1394,28 @@ add_skills_to_menu(winid win, boolean selectable, boolean speedy)
             else
                 prefix = "    ";
             (void) skill_level_name(i, sklnambuf);
+            if (i18n_active())
+                Strcpy(sklnambuf, C_("skill menu", sklnambuf));
+            nam = skill_menu_name(i, longest, &width);
             if (wizard) {
                 if (!iflags.menu_tab_sep)
                     Snprintf(buf, sizeof buf,
                              " %s%-*s %-12s %5d(%4d)", prefix,
-                             longest, P_NAME(i), sklnambuf, P_ADVANCE(i),
+                             width, nam, sklnambuf, P_ADVANCE(i),
                              practice_needed_to_advance(P_SKILL(i)));
                 else
                     Snprintf(buf, sizeof buf,
-                             " %s%s\t%s\t%5d(%4d)", prefix, P_NAME(i),
+                             " %s%s\t%s\t%5d(%4d)", prefix, nam,
                              sklnambuf, P_ADVANCE(i),
                              practice_needed_to_advance(P_SKILL(i)));
             } else {
                 if (!iflags.menu_tab_sep)
                     Snprintf(buf, sizeof buf,
-                             " %s %-*s [%s]", prefix, longest,
-                             P_NAME(i), sklnambuf);
+                             " %s %-*s [%s]", prefix, width,
+                             nam, sklnambuf);
                 else
                     Snprintf(buf, sizeof buf,
-                             " %s%s\t[%s]", prefix, P_NAME(i),
+                             " %s%s\t[%s]", prefix, nam,
                              sklnambuf);
             }
             any.a_int = selectable && can_advance(i, speedy) ? i + 1 : 0;
@@ -1465,7 +1483,13 @@ enhance_weapon_skill(void)
         /* start with a legend if any entries will be annotated
            with "*" or "#" below */
         if (eventually_advance > 0 || maxxed_cnt > 0) {
-            if (eventually_advance > 0) {
+            if (eventually_advance > 0 && i18n_active()) {
+                add_menu_str(win, (u.ulevel < MAXULEV)
+                    ? _("(Skills flagged by \"*\" may be enhanced when you're"
+                        " more experienced.)")
+                    : _("(Skills flagged by \"*\" may be enhanced if skill"
+                        " slots become available.)"));
+            } else if (eventually_advance > 0) {
                 Sprintf(buf, "(Skill%s flagged by \"*\" may be enhanced %s.)",
                         plur(eventually_advance),
                         (u.ulevel < MAXULEV)
@@ -1473,7 +1497,11 @@ enhance_weapon_skill(void)
                             : "if skill slots become available");
                 add_menu_str(win, buf);
             }
-            if (maxxed_cnt > 0) {
+            if (maxxed_cnt > 0 && i18n_active()) {
+                add_menu_str(win,
+                             _("(Skills flagged by \"#\" cannot be enhanced"
+                               " any further.)"));
+            } else if (maxxed_cnt > 0) {
                 Sprintf(buf,
                  "(Skill%s flagged by \"#\" cannot be enhanced any further.)",
                         plur(maxxed_cnt));
@@ -1485,8 +1513,8 @@ enhance_weapon_skill(void)
         add_skills_to_menu(
             win, to_advance + eventually_advance + maxxed_cnt > 0, speedy);
 
-        Strcpy(buf, (to_advance > 0) ? "Pick a skill to advance:"
-                                     : "Current skills:");
+        Strcpy(buf, (to_advance > 0) ? _("Pick a skill to advance:")
+                                     : _("Current skills:"));
         if (wizard && !speedy)
             Sprintf(eos(buf), "  (%d slot%s available)", u.weapon_slots,
                     plur(u.weapon_slots));

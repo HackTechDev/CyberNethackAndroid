@@ -2246,6 +2246,9 @@ extern const char *objnam_adj(const char *, const char *) NONNULLARG12;
 #endif
 extern void maybereleaseobuf(char *) NONNULLARG1;
 extern char *obj_typename(int);
+#ifdef NHI18N
+extern char *obj_typename_i18n(int, boolean);
+#endif
 extern char *simple_typename(int);
 extern char *safe_typename(int);
 extern boolean obj_is_pname(struct obj *) NONNULLARG1;

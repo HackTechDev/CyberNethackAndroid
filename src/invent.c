@@ -1729,7 +1729,26 @@ any_obj_ok(struct obj *obj)
 staticfn char *
 getobj_hands_txt(const char *action, char *qbuf)
 {
-    if (!strcmp(action, "grease")) {
+    if (i18n_active()) {
+        const char *hands = makeplural(body_part(HAND));
+
+        if (!strcmp(action, "grease"))
+            Sprintf(qbuf, C_("plural", "your %s"),
+                    fingers_or_gloves(FALSE));
+        else if (!strcmp(action, "write with"))
+            Sprintf(qbuf, _("your %s"), body_part(FINGERTIP));
+        else if (!strcmp(action, "wield"))
+            Sprintf(qbuf, uarmg ? (uwep ? _("your gloved %s")
+                                        : _("your gloved %s (wielded)"))
+                                : (uwep ? _("your bare %s")
+                                        : _("your bare %s (wielded)")),
+                    hands);
+        else if (!strcmp(action, "ready"))
+            Strcpy(qbuf, uquiver ? _("empty quiver")
+                                 : _("empty quiver (nothing readied)"));
+        else
+            Sprintf(qbuf, C_("plural", "your %s"), hands);
+    } else if (!strcmp(action, "grease")) {
         Sprintf(qbuf, "your %s", fingers_or_gloves(FALSE));
     } else if (!strcmp(action, "write with")) {
         Sprintf(qbuf, "your %s", body_part(FINGERTIP));
@@ -2601,11 +2620,11 @@ reroll_menu(void)
 
     any.a_char = 'n';
     add_menu(win, &nul_glyphinfo, &any, flags.lootabc ? 0 : 'p', 0,
-             ATR_NONE, NO_COLOR, "start the game with this character",
+             ATR_NONE, NO_COLOR, _("start the game with this character"),
              MENU_ITEMFLAGS_NONE);
     any.a_char = 'y';
     add_menu(win, &nul_glyphinfo, &any, flags.lootabc ? 0 : 'r', 0,
-             ATR_NONE, NO_COLOR, "reroll another character",
+             ATR_NONE, NO_COLOR, _("reroll another character"),
              MENU_ITEMFLAGS_NONE);
     any.a_char = 0;
     add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, "",
@@ -2631,7 +2650,7 @@ reroll_menu(void)
     add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR,
              buf, MENU_ITEMFLAGS_NONE);
 
-    end_menu(win, "Reroll this character?");
+    end_menu(win, _("Reroll this character?"));
     if (select_menu(win, PICK_ONE, &pick_list) > 0) {
         option = pick_list[0].item.a_char;
         free((genericptr_t) pick_list);
@@ -3290,7 +3309,7 @@ display_pickinv(
    } else if (usextra) {
         /* wizard override ID and xtra_choice are mutually exclusive */
         if (flags.sortpack)
-            add_menu_heading(win, "Miscellaneous");
+            add_menu_heading(win, _("Miscellaneous"));
         any.a_char = HANDS_SYM; /* '-' */
         add_menu(win, &nul_glyphinfo, &any, HANDS_SYM, 0, ATR_NONE,
                  clr, xtra_choice, MENU_ITEMFLAGS_NONE);
@@ -3313,8 +3332,9 @@ display_pickinv(
             if (inuse_only) {
                 /* for inuse-only, start with an extra header */
                 if (!inusecount++)
-                    add_menu_heading(win, doing_perm_invent ? "In use"
-                                            : "Inventory in use");
+                    add_menu_heading(win, doing_perm_invent
+                                              ? _("In use")
+                                              : _("Inventory in use"));
             } else if (doing_perm_invent && !show_gold) {
                 /* don't skip gold if it is quivered, even for !show_gold */
                 if (otmp->invlet == GOLD_SYM && !otmp->owornmask) {
@@ -3348,8 +3368,13 @@ display_pickinv(
 
                 /* like doname() below, makeplural() returns an obuf[] */
                 formattedobj = makeplural(body_part(HAND));
-                Sprintf(barehands, "%s %s (no weapon)",
-                        uarmg ? "gloved" : "bare", formattedobj);
+                if (i18n_active())
+                    Snprintf(barehands, sizeof barehands,
+                             uarmg ? _("gloved %s (no weapon)")
+                                   : _("bare %s (no weapon)"), formattedobj);
+                else
+                    Sprintf(barehands, "%s %s (no weapon)",
+                            uarmg ? "gloved" : "bare", formattedobj);
                 add_menu(win, &nul_glyphinfo, &any, ilet, 0,
                          ATR_NONE, clr, barehands, MENU_ITEMFLAGS_NONE);
             } else {
@@ -3390,13 +3415,13 @@ display_pickinv(
         if ((allowxtra && !usextra)
             || (lets && (int) strlen(lets) < inv_cnt(TRUE))) {
             any.a_char = '*';
-            menutext = "(list everything)";
+            menutext = _("(list everything)");
         } else if (!lets) {
             any.a_char = '?';
-            menutext = "(list likely candidates)";
+            menutext = _("(list likely candidates)");
         }
         if (menutext) {
-            add_menu_heading(win, "Special");
+            add_menu_heading(win, _("Special"));
             add_menu(win, &nul_glyphinfo, &any, any.a_char, 0, ATR_NONE, clr,
                      menutext, MENU_ITEMFLAGS_NONE);
             gotsomething = TRUE; /* menu isn't empty */
@@ -3543,7 +3568,7 @@ display_used_invlets(char avoidlet)
                 continue;
             invdone = 1;
         }
-        end_menu(win, "Inventory letters used:");
+        end_menu(win, _("Inventory letters used:"));
 
         n = select_menu(win, PICK_ONE, &selected);
         if (n > 0) {

@@ -1323,6 +1323,66 @@ article_i18n(const char *name, unsigned gram, boolean the)
     return buf;
 }
 
+/* obj_typename() when messages are translated: "potion de soin (rubis)";
+   without 'verbose', either the actual name or the description and no name
+   given by the player, like simple_typename() */
+char *
+obj_typename_i18n(int otyp, boolean verbose)
+{
+    struct objclass *ocl = &objects[otyp];
+    char *res = nextobuf(), *save_uname = ocl->oc_uname;
+    const char *nam, *dsc, *p;
+    unsigned save_nn = ocl->oc_name_known;
+    struct obj o;
+    int i, skip = 0, short_words = 0;
+    boolean pair = (ocl->oc_class == ARMOR_CLASS
+                    && (ocl->oc_armcat == ARM_GLOVES
+                        || ocl->oc_armcat == ARM_BOOTS));
+
+    o = cg.zeroobj;
+    o.otyp = otyp;
+    o.oclass = ocl->oc_class;
+    o.quan = 1L;
+    o.dknown = 1; /* not observe_object, this isn't a real object */
+    o.known = (save_nn || !ocl->oc_uses_known) ? 1 : 0;
+    o.corpsenm = NON_PM; /* suppress statue and figurine details */
+    if (otyp == TIN)
+        o.known = 0;
+    if (otyp == SLIME_MOLD)
+        o.spe = svc.context.current_fruit;
+
+    if (!verbose || save_nn)
+        ocl->oc_uname = 0;
+    nam = xname_i18n(&o, CXN_SINGULAR);
+    ocl->oc_uname = save_uname;
+    Snprintf(res, BUFSZ - PREFIX, "%s", nam);
+    if (!verbose)
+        return res;
+    if (save_nn && save_uname)
+        Snprintf(res, BUFSZ - PREFIX, obj_agree("%s called %s",
+                                                get_objgram(nam)),
+                 nam, save_uname);
+
+    if (OBJ_DESCR(*ocl) && (save_nn || save_uname)) {
+        /* the description, without the words that the name starts with */
+        ocl->oc_name_known = 0;
+        ocl->oc_uname = 0;
+        dsc = xname_i18n(&o, CXN_SINGULAR);
+        ocl->oc_name_known = save_nn;
+        ocl->oc_uname = save_uname;
+        for (i = 0, p = dsc; *p && *p == res[i]; ++p)
+            if (res[i++] == ' ') {
+                /* keep a preposition: "casque de foreur (de chantier)",
+                   but not the one of "paire de" */
+                if (i - skip > 3 || (++short_words == 1 && pair))
+                    skip = i;
+            }
+        if (*p && strlen(res) + strlen(dsc) + 4 < BUFSZ - PREFIX)
+            Sprintf(eos(res), " (%s)", dsc + skip);
+    }
+    return res;
+}
+
 /* doname() when messages are translated */
 staticfn char *
 doname_i18n(struct obj *obj, unsigned doname_flags)

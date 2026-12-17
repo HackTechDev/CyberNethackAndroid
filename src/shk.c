@@ -499,22 +499,22 @@ append_price_quote(char *buf, char **eos, int otyp) {
     eos2 += sprintf(eos2, " {");
 
     if (objects[otyp].oc_buy_minseen < objects[otyp].oc_buy_maxseen) {
-        eos2 += sprintf(eos2, "buy %lu-%lu",
+        eos2 += sprintf(eos2, _("buy %lu-%lu"),
                         objects[otyp].oc_buy_minseen,
                         objects[otyp].oc_buy_maxseen);
         sep = " ";
     } else if (objects[otyp].oc_buy_minseen == objects[otyp].oc_buy_maxseen) {
-        eos2 += sprintf(eos2, "buy %lu",
+        eos2 += sprintf(eos2, _("buy %lu"),
                         objects[otyp].oc_buy_minseen);
         sep = " ";
     }
 
     if (objects[otyp].oc_sell_minseen < objects[otyp].oc_sell_maxseen) {
-        eos2 += sprintf(eos2, "%ssell %lu-%lu", sep,
+        eos2 += sprintf(eos2, _("%ssell %lu-%lu"), sep,
                         objects[otyp].oc_sell_minseen,
                         objects[otyp].oc_sell_maxseen);
     } else if (objects[otyp].oc_sell_minseen == objects[otyp].oc_sell_maxseen) {
-        eos2 += sprintf(eos2, "%ssell %lu", sep,
+        eos2 += sprintf(eos2, _("%ssell %lu"), sep,
                         objects[otyp].oc_sell_minseen);
     }
 
@@ -1785,8 +1785,8 @@ menu_pick_pay_items(
        the bill, no matter whether there are also any intact items;
        note: ibill[] has been sorted to hold used-up items first */
     if (ibill[0].usedup <= PartlyUsedUp) {
-        Sprintf(buf, "Used up item%s:",
-                (ibillct > 1 && ibill[1].usedup <= PartlyUsedUp) ? "s" : "");
+        Strcpy(buf, (ibillct > 1 && ibill[1].usedup <= PartlyUsedUp)
+                        ? _("Used up items:") : _("Used up item:"));
         add_menu_heading(win, buf);
     }
     for (i = 0; i < ibillct; ++i) {
@@ -1794,7 +1794,8 @@ menu_pick_pay_items(
            one was shown before the first menu entry */
         if (i > 0 && ibill[i - 1].usedup <= PartlyUsedUp
             && ibill[i].usedup >= PartlyIntact) {
-            Sprintf(buf, "Unpaid item%s:", (i < ibillct - 1) ? "s" : "");
+            Strcpy(buf, (i < ibillct - 1) ? _("Unpaid items:")
+                                          : _("Unpaid item:"));
             add_menu_heading(win, buf);
         }
         otmp = ibill[i].obj;
