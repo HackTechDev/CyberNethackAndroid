@@ -66,7 +66,8 @@
 - [x] **Jauge de Pm** : une deuxième barre, fine et violette, sous la jauge de
   PV, avec un réglage pour la masquer.
 - [x] **Page Équipement** : ce que porte le personnage, emplacement par
-  emplacement, depuis le menu latéral.
+  emplacement, depuis le menu latéral. Toucher une case permet de mettre,
+  d'ôter ou de changer un objet.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
   score et la cause de leur mort, à partir du fichier `record`.
 

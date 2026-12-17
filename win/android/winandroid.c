@@ -539,50 +539,196 @@ Java_com_tbd_forkfront_engine_NetHackIO_SaveNetHackState(JNIEnv *env,
         save_currentstate();
 }
 
-/* What the hero wears and wields, for the equipment page: one string per
-   slot, "tile <tab> letter <tab> name", or null if it is empty.  Called on
-   the engine thread while it waits for input.  Same order as the Slot enum
-   in Equipment.java. */
+/* The equipment page.  Same order as the Slot enum in Equipment.java. */
+enum equip_slots {
+    EQ_EYES, EQ_HEAD, EQ_NECK, EQ_CLOAK, EQ_BODY, EQ_SHIRT, EQ_WEAPON,
+    EQ_HANDS, EQ_SHIELD, EQ_RIGHT_RING, EQ_FEET, EQ_LEFT_RING,
+    EQ_SECOND_WEAPON, EQ_CHAINED, EQ_QUIVER, EQ_COUNT
+};
+
+/* extended command to run next instead of asking for one, or Null */
+static int (*equip_command)(void) = 0;
+
+static struct obj *
+equip_worn(int slot)
+{
+    switch (slot) {
+    case EQ_EYES: return ublindf;
+    case EQ_HEAD: return uarmh;
+    case EQ_NECK: return uamul;
+    case EQ_CLOAK: return uarmc;
+    case EQ_BODY: return uarm;
+    case EQ_SHIRT: return uarmu;
+    case EQ_WEAPON: return uwep;
+    case EQ_HANDS: return uarmg;
+    case EQ_SHIELD: return uarms;
+    case EQ_RIGHT_RING: return uright;
+    case EQ_FEET: return uarmf;
+    case EQ_LEFT_RING: return uleft;
+    case EQ_SECOND_WEAPON: return uswapwep;
+    case EQ_CHAINED: return uball;
+    case EQ_QUIVER: return uquiver;
+    }
+    return (struct obj *) 0;
+}
+
+/* Can o, from the inventory, be proposed for this slot?  Only tells the
+   kinds of objects apart: the command decides if it is possible. */
+static boolean
+equip_fits(int slot, struct obj *o)
+{
+    if ((o->owornmask & (W_ARMOR | W_ACCESSORY | W_BALL | W_CHAIN))
+        || o->invlet == NOINVSYM || o == equip_worn(slot))
+        return FALSE;
+
+    switch (slot) {
+    case EQ_EYES:
+        return o->otyp == BLINDFOLD || o->otyp == TOWEL
+               || o->otyp == LENSES;
+    case EQ_HEAD: return is_helmet(o);
+    case EQ_NECK: return o->oclass == AMULET_CLASS;
+    case EQ_CLOAK: return is_cloak(o);
+    case EQ_BODY: return is_suit(o);
+    case EQ_SHIRT: return is_shirt(o);
+    case EQ_HANDS: return is_gloves(o);
+    case EQ_SHIELD: return is_shield(o);
+    case EQ_FEET: return is_boots(o);
+    case EQ_RIGHT_RING:
+    case EQ_LEFT_RING:
+        return o->oclass == RING_CLASS || o->otyp == MEAT_RING;
+    case EQ_WEAPON:
+        return o->oclass == WEAPON_CLASS || is_weptool(o);
+    case EQ_QUIVER:
+        if (o == uwep)
+            return FALSE;
+        return (o->oclass == WEAPON_CLASS && !is_launcher(o))
+               || (uwep && ammo_and_launcher(o, uwep))
+               || (uswapwep && ammo_and_launcher(o, uswapwep));
+    }
+    return FALSE;
+}
+
+/* "tile <tab> letter <tab> name" */
+static void
+equip_set_item(jobjectArray array, int idx, struct obj *o)
+{
+    char buf[BUFSZ * 2];
+    glyph_info gi;
+    long mask = o->owornmask;
+    jstring jstr;
+
+    map_glyphinfo(0, 0, obj_to_glyph(o, rn2_on_display_rng), 0U, &gi);
+    /* the slot already tells "(being worn)"; what doname() adds for
+       weapons says more, such as "(weapon in hands)" */
+    o->owornmask &= W_WEAPONS;
+    Snprintf(buf, sizeof buf, "%d\t%c\t%s", gi.gm.tileidx,
+             carried(o) ? o->invlet : ' ', doname(o));
+    o->owornmask = mask;
+    jstr = create_jstring(buf);
+    (*jEnv)->SetObjectArrayElement(jEnv, array, idx, jstr);
+    destroy_jobject(jstr);
+}
+
+/* For each slot, what is there (or null) then what could be put there.
+   Called on the engine thread while it waits for input. */
 JNIEXPORT jobjectArray JNICALL
 Java_com_tbd_forkfront_engine_NetHackIO_GetEquipment(JNIEnv *env,
                                                      jobject thiz UNUSED)
 {
-    struct obj *slots[] = {
-        ublindf, uarmh, uamul, uarmc, uarm, uarmu, uwep, uarmg, uarms,
-        uright, uarmf, uleft, uswapwep, uball, uquiver
-    };
-    char buf[BUFSZ * 2];
-    jobjectArray res;
-    jclass string_class;
-    jstring jstr;
-    glyph_info gi;
-    long mask;
-    int i;
+    jclass string_class, array_class;
+    jobjectArray res, items;
+    struct obj *o;
+    int slot, n;
 
     if (program_state.gameover || !program_state.something_worth_saving)
         return (jobjectArray) 0;
 
     string_class = (*env)->FindClass(env, "java/lang/String");
-    res = (*env)->NewObjectArray(env, SIZE(slots), string_class, 0);
-    for (i = 0; i < SIZE(slots); i++) {
-        struct obj *o = slots[i];
-
-        if (!o)
-            continue;
-        map_glyphinfo(0, 0, obj_to_glyph(o, rn2_on_display_rng), 0U, &gi);
-        /* the slot already tells "(being worn)"; what doname() adds for
-           weapons says more, such as "(weapon in hands)" */
-        mask = o->owornmask;
-        o->owornmask &= W_WEAPONS;
-        Snprintf(buf, sizeof buf, "%d\t%c\t%s", gi.gm.tileidx,
-                 carried(o) ? o->invlet : ' ', doname(o));
-        o->owornmask = mask;
-        jstr = create_jstring(buf);
-        (*env)->SetObjectArrayElement(env, res, i, jstr);
-        destroy_jobject(jstr);
+    array_class = (*env)->FindClass(env, "[Ljava/lang/String;");
+    res = (*env)->NewObjectArray(env, EQ_COUNT, array_class, 0);
+    for (slot = 0; slot < EQ_COUNT; slot++) {
+        n = 1;
+        for (o = gi.invent; o; o = o->nobj)
+            if (equip_fits(slot, o))
+                n++;
+        items = (*env)->NewObjectArray(env, n, string_class, 0);
+        if ((o = equip_worn(slot)) != 0)
+            equip_set_item(items, 0, o);
+        n = 1;
+        for (o = gi.invent; o; o = o->nobj)
+            if (equip_fits(slot, o))
+                equip_set_item(items, n++, o);
+        (*env)->SetObjectArrayElement(env, res, slot, items);
+        destroy_jobject(items);
     }
+    destroy_jobject(array_class);
     destroy_jobject(string_class);
     return res;
+}
+
+/* Prepares the command that puts the object with this letter in the slot,
+   or that empties it for '-'.  Returns the key that runs the command, or 0
+   if the game is not waiting for one. */
+JNIEXPORT jint JNICALL
+Java_com_tbd_forkfront_engine_NetHackIO_PrepareEquip(JNIEnv *env UNUSED,
+                                                     jobject thiz UNUSED,
+                                                     jint slot, jint letter)
+{
+    struct obj *o = 0, *worn = equip_worn(slot);
+
+    if (program_state.gameover || !program_state.something_worth_saving
+        || program_state.input_state != commandInp || cmdq_peek(CQ_CANNED))
+        return 0;
+
+    if (letter != HANDS_SYM) {
+        for (o = gi.invent; o; o = o->nobj)
+            if (o->invlet == letter && equip_fits(slot, o))
+                break;
+        if (!o)
+            return 0;
+    }
+
+    /* The queued keys answer the questions of the command.  One that is not
+       asked would be run as a command: don't queue it if the command gives
+       up before. */
+    switch (slot) {
+    case EQ_SECOND_WEAPON:
+        equip_command = doswapweapon;
+        break;
+    case EQ_WEAPON:
+        equip_command = dowield;
+        cmdq_add_key(CQ_CANNED, (char) letter);
+        break;
+    case EQ_QUIVER:
+        if (!gi.invent)
+            return 0;
+        equip_command = dowieldquiver;
+        cmdq_add_key(CQ_CANNED, (char) letter);
+        break;
+    case EQ_CHAINED:
+        return 0;
+    default:
+        if (letter == HANDS_SYM) {
+            if (!worn)
+                return 0;
+            equip_command = ia_dotakeoff;
+            cmdq_add_key(CQ_CANNED, worn->invlet);
+        } else if (worn) {
+            return 0;
+        } else if (o->oclass == ARMOR_CLASS) {
+            equip_command = dowear;
+            if (!verysmall(gy.youmonst.data) && !nohands(gy.youmonst.data))
+                cmdq_add_key(CQ_CANNED, (char) letter);
+        } else {
+            equip_command = doputon;
+            cmdq_add_key(CQ_CANNED, (char) letter);
+            if ((slot == EQ_RIGHT_RING || slot == EQ_LEFT_RING)
+                && !uleft && !uright && !nolimbs(gy.youmonst.data))
+                cmdq_add_key(CQ_CANNED, (slot == EQ_LEFT_RING) ? 'l' : 'r');
+        }
+        break;
+    }
+    return extcmd_initiator();
 }
 
 /* -------------------------------------------------------------------------
@@ -1676,6 +1822,18 @@ do_ext_cmd_menu(boolean complete)
 static int
 and_get_ext_cmd(void)
 {
+    if (equip_command) {
+        int i;
+        int (*func)(void) = equip_command;
+
+        equip_command = 0;
+        gm.multi = 0;
+        for (i = 0; extcmdlist[i].ef_txt != (char *) 0; i++)
+            if (extcmdlist[i].ef_funct == func)
+                return i;
+        cmdq_clear(CQ_CANNED);
+        return -1;
+    }
     if (!and_input_buffer_is_empty()) {
         int i;
         char *buffer = and_input_buffer_pop_all();
