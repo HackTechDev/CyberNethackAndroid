@@ -48,9 +48,8 @@
   classique ou anglais, pour le jeu et pour les boutons.
 - [ ] **Aide au premier lancement** : expliquer les gestes et le vocabulaire du
   thème (stim, puce, implant...).
-- [ ] **Export et import des sauvegardes** : un bouton dans les réglages pour
-  copier sa partie ailleurs et la reprendre. Désinstaller l'application risque
-  de faire perdre les parties.
+- [x] **Export et import des sauvegardes** : dans **Réglages > Sauvegardes**, avec
+  l'annulation du dernier import.
 - [ ] **Alerte de PV bas** : une vibration et un bord d'écran rouge sous 30 % de
   PV, avec un réglage pour la couper.
 - [ ] **Jauge de Pm** : une deuxième barre fine sous la jauge de PV, pour les

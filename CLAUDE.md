@@ -53,6 +53,7 @@ The `.so` is copied to `app/libs/<abi>/`, and the data to `app/assets/nethackdir
 - `RunNetHack` (in `win/android/winandroid.c`) looks up every Java callback by name and JNI signature, changes to the game directory, then calls `NetHackMain` in `androidmain.c`. If a required method is missing, it logs and returns without starting the game. Changing a callback signature therefore needs matching edits in the C file and in the submodule.
 - `nethack_exit()` uses `longjmp` to return to `NetHackMain`, and from there to `NetHackIO`, which then ends the process with `System.exit(0)`.
 - Java queues a save request when the app leaves the foreground; the engine thread handles it by calling `SaveNetHackState`, and only while it is waiting for input. `NetHackMain` also writes a `.meta` file beside the save (role, race, gender, alignment, wizard) for the Java UI to read.
+- Exporting and importing games (`SaveTransfer.java` in ForkFront) copies only the files matching its `GAME_FILE` pattern: a new kind of save file must be added there. An import is applied at the next start, before the engine opens its files.
 - `include/androidconf.h` is the place for engine feature switches on Android.
 - The engine is not completely vanilla. Small `ANDROID` / `ANDROID_GRAPHICS` blocks exist in `src/files.c` (listing saved and still-running games), `src/cfgfiles.c` (config file lookup), `src/windows.c`, `include/winprocs.h` and `include/global.h`. Expect conflicts there when merging upstream, and keep new engine edits behind those guards.
 

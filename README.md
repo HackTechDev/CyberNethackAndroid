@@ -85,6 +85,13 @@ Avec « Par défaut », le jeu suit l'option `language` de `defaults.nh` (`fr@cy
 `en`), et les boutons suivent la langue du téléphone. Sans cette option, le jeu est en
 français Cyberpunk.
 
+## Garder ses parties
+
+Désinstaller l'application peut effacer vos parties. Dans **Réglages > Sauvegardes**,
+**Exporter les parties** les copie dans un fichier zip, et **Importer des parties** les
+reprend, sur ce téléphone ou sur un autre. Les parties remplacées sont mises de côté :
+**Annuler le dernier import** permet de les retrouver.
+
 ## Les branches
 
 | Branche | Contenu |
