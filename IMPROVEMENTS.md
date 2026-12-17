@@ -47,8 +47,13 @@
   s'affichait `nekro-Cav-Hum-Mal-Law` au lieu de « nekro ».
 - [x] **Choix de la langue dans les réglages** : français Cyberpunk, français
   classique ou anglais, pour le jeu et pour les boutons.
-- [ ] **Aide au premier lancement** : expliquer les gestes et le vocabulaire du
-  thème (stim, puce, implant...).
+- [x] **Aide au premier lancement** : les gestes et le vocabulaire du thème
+  (stim, puce, implant...), avant le démarrage du jeu. La page se rouvre depuis
+  le menu latéral > **Premiers pas**.
+- [x] **Quitter la modification de l'affichage** : les widgets ne réagissent pas
+  tant qu'on les modifie, et rien ne l'indiquait. Une barre **Ajouter / Annuler /
+  Enregistrer** est maintenant affichée, un widget ajouté sans être déplacé est
+  bien enregistré, et un brouillon laissé en plan est repris.
 - [x] **Export et import des sauvegardes** : dans **Réglages > Sauvegardes**, avec
   l'annulation du dernier import.
 - [x] **Éditeur de carte** : dessiner un niveau et y jouer en essai, sans toucher

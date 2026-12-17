@@ -15,4 +15,17 @@
     <string name="cmd_cast_spell_desc">Lancer un programme</string>
     <string name="cmd_read_scroll">Lire puce</string>
     <string name="cmd_read_scroll_desc">Lire une puce ou un logiciel</string>
+
+    <!-- Help page: the word, and what it stands for in NetHack -->
+    <string-array name="help_words">
+        <item><b>Stim</b>\nPotion : à boire, ou à lancer</item>
+        <item><b>Puce</b>\nParchemin : à lire, ne sert qu\'une fois</item>
+        <item><b>Logiciel</b>\nLivre de sorts : à lire pour apprendre un programme</item>
+        <item><b>Programme</b>\nSort : se lance avec des Pm</item>
+        <item><b>Implant</b>\nBaguette : à utiliser, souvent dans une direction</item>
+        <item><b>Module</b>\nAnneau : agit tant qu\'on le porte</item>
+        <item><b>Eddies</b>\nPièces d\'or, pour les achats</item>
+        <item><b>Réplicant, foreur, squatteur</b>\nElfe, nain, gnome</item>
+        <item><b>Netrunner, Solo, Fixer...</b>\nMagicien, Valkyrie, Roublard... : les rôles de NetHack</item>
+    </string-array>
 </resources>
