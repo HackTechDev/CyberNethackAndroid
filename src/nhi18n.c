@@ -463,6 +463,18 @@ i18n_vowel_start(const char *text)
     for (i = 0; initials[i]; ++i)
         if (!strncmp(text, initials[i], strlen(initials[i])))
             return TRUE;
+
+    /* words with a mute h: the translation lists how they go on after it */
+    if (*text == 'h' || *text == 'H') {
+        const char *w = i18n_lookup("grammar", "mute h"), *end;
+
+        for (; w && *w; w = *end ? end + 1 : end) {
+            for (end = w; *end && *end != '|'; ++end)
+                continue;
+            if (end > w && !strncmp(text + 1, w, (size_t) (end - w)))
+                return TRUE;
+        }
+    }
     return FALSE;
 }
 
@@ -476,7 +488,7 @@ i18n_vowel_start(const char *text)
  */
 #if 0
 /* for xgettext: the contraction rules of the language */
-NC_("grammar", "contractions"),
+NC_("grammar", "contractions"), NC_("grammar", "mute h"),
 #endif
 
 void
