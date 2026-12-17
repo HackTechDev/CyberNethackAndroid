@@ -43,8 +43,8 @@
   et des messages ajustés au texte.
 - [ ] **Vérifier en jouant** : la taille du texte des boutons après la création
   d'un personnage.
-- [ ] **Noms bruts dans la liste des personnages** : une partie sauvegardée avec
-  « Sauvegarder » s'affiche `nekro-Cav-Hum-Mal-Law` au lieu de « nekro ».
+- [x] **Noms dans la liste des personnages** : une partie sauvegardée
+  s'affichait `nekro-Cav-Hum-Mal-Law` au lieu de « nekro ».
 - [x] **Choix de la langue dans les réglages** : français Cyberpunk, français
   classique ou anglais, pour le jeu et pour les boutons.
 - [ ] **Aide au premier lancement** : expliquer les gestes et le vocabulaire du

@@ -1382,7 +1382,12 @@ plname_from_file(
                X is actually NUL and X is playmode: one of '-', 'X', or 'D' */
             ln = (unsigned) PL_NSIZ_PLUS;
             result = memset((genericptr_t) alloc(ln), '\0', ln);
+#ifdef ANDROID
+            /* just the name: the character list has the rest in .meta files */
+            get_plname_from_file(nhfp, result, TRUE);
+#else
             get_plname_from_file(nhfp, result, FALSE);
+#endif
         }
         close_nhfile(nhfp);
     }
