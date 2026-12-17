@@ -70,14 +70,15 @@ void and_error(const char *, ...) __attribute__((format(printf, 1, 2), noreturn)
 #ifndef DEV_RANDOM
 #define DEV_RANDOM "/dev/urandom"
 #endif
+/* No compression of save files: Android kills the compressor when it calls
+   setgid(), and with NO_SIGNAL nobody waits for it. It left an empty .gz,
+   that replaced the save file at the next start. */
 #ifdef COMPRESS
 #undef COMPRESS
 #endif
-#define COMPRESS "/system/bin/gzip"
 #ifdef COMPRESS_EXTENSION
 #undef COMPRESS_EXTENSION
 #endif
-#define COMPRESS_EXTENSION ".gz"
 
 /* FALLTHROUGH fix for Clang < 10 (NDK r21 uses Clang 9) */
 #if defined(__clang__) && defined(__clang_major__) && __clang_major__ < 10
