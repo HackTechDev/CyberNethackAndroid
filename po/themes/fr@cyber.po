@@ -9654,6 +9654,12 @@ msgstr "Vous ne connaissiez aucun programme."
 msgid "Spells:"
 msgstr "Programmes :"
 
+msgid "Cast a spell"
+msgstr "Exécuter un programme"
+
+msgid "Spellcasting Skills"
+msgstr "Compétences de programmation"
+
 msgid "[sort spells]"
 msgstr "[trier les programmes]"
 

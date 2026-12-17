@@ -99,6 +99,11 @@
   `safe_qbuf()` (ramasser, forcer une serrure...). Les entrées encore vides
   sont voulues : noms propres, accords inutiles, ou phrases que le code
   remplace en français par une autre.
+- [x] **Menus restés en anglais** : coffres, choix d'un objet, découvertes
+  (avec le nom des objets), compétences, commandes sur une case. Les titres
+  des menus s'affichent aussi.
+- [ ] **Menus des options avancées et du mode débogage** : encore en partie en
+  anglais.
 
 ## Mineur
 

@@ -7150,6 +7150,433 @@ msgstr "Oh là là !"
 msgid "Why?"
 msgstr "Pourquoi ?"
 
+#, c-format
+msgid "Look inside %s"
+msgstr "Regarder dans %s"
+
+msgid "take something out"
+msgstr "sortir quelque chose"
+
+msgid "put something in"
+msgstr "ranger quelque chose"
+
+msgid "both; take out, then put in"
+msgstr "les deux ; sortir, puis ranger"
+
+msgid "take out, then put in"
+msgstr "sortir, puis ranger"
+
+msgid "both reversed; put in, then take out"
+msgstr "l'inverse ; ranger, puis sortir"
+
+msgid "put in, then take out"
+msgstr "ranger, puis sortir"
+
+#, c-format
+msgid "stash one item into %s"
+msgstr "ranger un seul objet dans %s"
+
+msgid "loot next container"
+msgstr "passer au conteneur suivant"
+
+msgid "done"
+msgstr "terminé"
+
+msgid "do nothing"
+msgstr "ne rien faire"
+
+msgid "Loot which containers?"
+msgstr "Piller quels conteneurs ?"
+
+msgid "tip something being carried"
+msgstr "vider un objet transporté"
+
+msgid "Tip which container?"
+msgstr "Vider quel conteneur ?"
+
+msgid "on the floor"
+msgstr "sur le sol"
+
+#, c-format
+msgid "Where to tip the contents of %s"
+msgstr "Où renverser le contenu @de %s ?"
+
+msgid "Swallowed Creatures"
+msgstr "Créatures avalées"
+
+msgid "Engulfed Creatures"
+msgstr "Créatures englouties"
+
+msgid "Miscellaneous"
+msgstr "Divers"
+
+msgid "In use"
+msgstr "En service"
+
+msgid "Inventory in use"
+msgstr "Objets en service"
+
+#, c-format
+msgid "bare %s (no weapon)"
+msgstr "%s nues (sans arme)"
+
+#, c-format
+msgid "gloved %s (no weapon)"
+msgstr "%s gantées (sans arme)"
+
+msgid "(list likely candidates)"
+msgstr "(voir les objets adaptés)"
+
+msgid "Special"
+msgstr "Autre choix"
+
+msgid "start the game with this character"
+msgstr "commencer la partie avec ce personnage"
+
+msgid "reroll another character"
+msgstr "tirer un autre personnage"
+
+msgid "Inventory letters used:"
+msgstr "Lettres d'inventaire utilisées :"
+
+msgid "Used up item:"
+msgstr "Objet consommé :"
+
+msgid "Used up items:"
+msgstr "Objets consommés :"
+
+msgid "Unpaid item:"
+msgstr "Objet impayé :"
+
+msgid "Unpaid items:"
+msgstr "Objets impayés :"
+
+msgid "buy %lu-%lu"
+msgstr "achat %lu-%lu"
+
+msgid "buy %lu"
+msgstr "achat %lu"
+
+#, c-format
+msgid "%ssell %lu-%lu"
+msgstr "%svente %lu-%lu"
+
+#, c-format
+msgid "%ssell %lu"
+msgstr "%svente %lu"
+
+msgid "Open a portal to which dungeon?"
+msgstr "Ouvrir un portail vers quel donjon ?"
+
+msgid "Artifacts"
+msgstr "Artefacts"
+
+msgid "artifacts"
+msgstr "artefacts"
+
+msgid "non-aligned"
+msgstr "sans alignement"
+
+msgid "by order of discovery within each class"
+msgstr "par ordre de découverte dans chaque catégorie"
+
+msgid "sortloot order (by class with some sub-class groupings)"
+msgstr "par catégorie, avec quelques regroupements"
+
+msgid "alphabetical within each class"
+msgstr "par ordre alphabétique dans chaque catégorie"
+
+msgid "alphabetical across all classes"
+msgstr "par ordre alphabétique, toutes catégories"
+
+msgid "Note: full alphabetical and alphabetical within class"
+msgstr "Note : les deux ordres alphabétiques"
+
+msgid "      are equivalent for single class discovery, but"
+msgstr "      reviennent au même pour une seule catégorie,"
+
+msgid "      will matter for future use of total discoveries."
+msgstr "      mais pas pour la liste complète des découvertes."
+
+msgid "Ordering of discoveries"
+msgstr "Ordre des découvertes"
+
+#, c-format
+msgid "Discoveries, %s"
+msgstr "Découvertes, %s"
+
+msgid "Unique items or Relics"
+msgstr "Objets uniques ou reliques"
+
+msgid "unique items or relics"
+msgstr "objets uniques ou reliques"
+
+msgid "Discovered items"
+msgstr "Objets découverts"
+
+msgid "items"
+msgstr "objets"
+
+#, c-format
+msgid "You haven't discovered any %s yet."
+msgstr "Vous n'avez encore rien découvert dans cette catégorie : %s."
+
+msgid "View discoveries for which sort of objects?"
+msgstr "Voir les découvertes de quelle catégorie d'objets ?"
+
+#, c-format
+msgid "Discovered %s in %s"
+msgstr "%s : découvertes %s"
+
+msgid "order of discovery"
+msgstr "par ordre de découverte"
+
+msgid "'sortloot' order"
+msgstr "par regroupement"
+
+msgid "alphabetical order"
+msgstr "par ordre alphabétique"
+
+msgid "Pick an object type to name"
+msgstr "Choisissez le type d'objet à nommer"
+
+msgid "Fighting Skills"
+msgstr "Compétences de combat"
+
+msgid "Weapon Skills"
+msgstr "Compétences d'armes"
+
+msgid "Spellcasting Skills"
+msgstr "Compétences de magie"
+
+msgctxt "skill menu"
+msgid "Unskilled"
+msgstr "non entraîné"
+
+msgctxt "skill menu"
+msgid "Basic"
+msgstr "de base"
+
+msgctxt "skill menu"
+msgid "Skilled"
+msgstr "confirmé"
+
+msgctxt "skill menu"
+msgid "Expert"
+msgstr "expert"
+
+msgctxt "skill menu"
+msgid "Master"
+msgstr "maître"
+
+msgctxt "skill menu"
+msgid "Grand Master"
+msgstr "grand maître"
+
+msgctxt "skill menu"
+msgid "Unknown"
+msgstr "inconnu"
+
+msgid "(Skills flagged by \"*\" may be enhanced when you're more experienced.)"
+msgstr "(Les compétences marquées « * » pourront progresser quand vous aurez plus d'expérience.)"
+
+msgid "(Skills flagged by \"*\" may be enhanced if skill slots become available.)"
+msgstr "(Les compétences marquées « * » pourront progresser si des places se libèrent.)"
+
+msgid "(Skills flagged by \"#\" cannot be enhanced any further.)"
+msgstr "(Les compétences marquées « # » ne peuvent plus progresser.)"
+
+msgid "Pick a skill to advance:"
+msgstr "Choisissez la compétence à améliorer :"
+
+msgid "Current skills:"
+msgstr "Compétences actuelles :"
+
+msgid "Drink from the fountain"
+msgstr "Boire à la fontaine"
+
+msgid "Drink from the sink"
+msgstr "Boire à l'évier"
+
+msgid "Dip something into the fountain"
+msgstr "Tremper un objet dans la fontaine"
+
+msgid "Sit on the throne"
+msgstr "S'asseoir sur le trône"
+
+msgid "Sacrifice something on the altar"
+msgstr "Offrir un sacrifice sur l'autel"
+
+msgid "Go up the stairs"
+msgstr "Monter l'escalier"
+
+msgid "Go up the ladder"
+msgstr "Monter à l'échelle"
+
+msgid "Go down the stairs"
+msgstr "Descendre l'escalier"
+
+msgid "Go down the ladder"
+msgstr "Descendre l'échelle"
+
+#, c-format
+msgid "Dismount %s"
+msgstr "Descendre @de %s"
+
+msgid "Pick up items"
+msgstr "Ramasser des objets"
+
+#, c-format
+msgid "Pick up %s"
+msgstr "Ramasser %s"
+
+#, c-format
+msgid "Loot %s"
+msgstr "Piller %s"
+
+#, c-format
+msgid "Tip %s"
+msgstr "Vider %s"
+
+#, c-format
+msgid "Eat %s"
+msgstr "Manger %s"
+
+msgid "Drop items"
+msgstr "Poser des objets"
+
+msgid "Rest one turn"
+msgstr "Se reposer un tour"
+
+msgid "Search around you"
+msgstr "Fouiller autour de vous"
+
+msgid "Look at what is here"
+msgstr "Regarder ce qu'il y a ici"
+
+msgid "Cast a spell"
+msgstr "Lancer un sort"
+
+msgid "Attempt to disarm trap"
+msgstr "Essayer de désarmer le piège"
+
+msgid "Open the door"
+msgstr "Ouvrir la porte"
+
+msgid "Lock or unlock the door"
+msgstr "Verrouiller ou déverrouiller la porte"
+
+msgid "Unlock the door"
+msgstr "Déverrouiller la porte"
+
+msgid "Search the door for a trap"
+msgstr "Chercher un piège sur la porte"
+
+msgid "Kick the door"
+msgstr "Donner un coup de pied dans la porte"
+
+msgid "Close the door"
+msgstr "Fermer la porte"
+
+msgid "Search for secret doors"
+msgstr "Chercher des portes secrètes"
+
+msgid "Examine trap"
+msgstr "Examiner le piège"
+
+msgid "Move on the trap"
+msgstr "Marcher sur le piège"
+
+msgid "Push the boulder"
+msgstr "Pousser le rocher"
+
+#, c-format
+msgid "Ride %s"
+msgstr "Monter sur %s"
+
+#, c-format
+msgid "Remove saddle from %s"
+msgstr "Retirer la selle @de %s"
+
+#, c-format
+msgid "Put saddle on %s"
+msgstr "Mettre une selle sur %s"
+
+#, c-format
+msgid "Talk to %s"
+msgstr "Parler @à %s"
+
+#, c-format
+msgid "Swap places with %s"
+msgstr "Échanger sa place avec %s"
+
+#, c-format
+msgid "Rename %s"
+msgstr "Renommer %s"
+
+#, c-format
+msgid "Attack %s"
+msgstr "Attaquer %s"
+
+msgid "unseen creature"
+msgstr "la créature invisible"
+
+msgid "Throw something"
+msgstr "Lancer un objet"
+
+msgid "Travel here"
+msgstr "Aller ici"
+
+msgid "Look at map symbol"
+msgstr "Examiner ce symbole de la carte"
+
+msgid "What do you want to do?"
+msgstr "Que voulez-vous faire ?"
+
+msgid "Hide"
+msgstr "Se cacher"
+
+msgid "Spin a web"
+msgstr "Tisser une toile"
+
+msgid "[A] Command autocompletes"
+msgstr "[A] La commande se complète seule"
+
+#, c-format
+msgid "[m] Command accepts '%s' prefix"
+msgstr "[m] La commande accepte le préfixe « %s »"
+
+msgid "Extended command list search phrase"
+msgstr "Texte à chercher dans les commandes étendues"
+
+msgid "Loot in what direction?"
+msgstr "Piller dans quelle direction ?"
+
+msgid "Invalid loot location"
+msgstr "On ne peut pas piller à cet endroit"
+
+#, c-format
+msgid "your bare %s"
+msgstr "vos %s nues"
+
+#, c-format
+msgid "your bare %s (wielded)"
+msgstr "vos %s nues (en cours)"
+
+#, c-format
+msgid "your gloved %s"
+msgstr "vos %s gantées"
+
+#, c-format
+msgid "your gloved %s (wielded)"
+msgstr "vos %s gantées (en cours)"
+
+msgid "empty quiver"
+msgstr "vider le carquois"
+
+msgid "empty quiver (nothing readied)"
+msgstr "carquois vide (rien de prêt)"
+
 msgid "Do you want to keep the save file?"
 msgstr "Voulez-vous garder le fichier de sauvegarde ?"
 
@@ -52369,6 +52796,10 @@ msgid "You hear %d gear turn."
 msgstr "Vous entendez %d engrenage tourner."
 
 #: src/nhi18n.c:479
+msgctxt "grammar"
+msgid "mute h"
+msgstr "abit|allucination|erbe|eure|iril|istoire|ippo|ologramme|omme|omoncule|uile|umain|yacinthe|ydre|ypermastodonte|éroïne"
+
 msgctxt "grammar"
 msgid "contractions"
 msgstr "de Hermès>d'Hermès|De Hermès>D'Hermès|de le >du |de les >des |de +>d'|De le >Du |De les >Des |De +>D'|à le >au |à les >aux |À le >Au |À les >Aux |de >de |De >De |à >à |À >À "
