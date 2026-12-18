@@ -1621,10 +1621,19 @@ get_saved_games(void)
             if (sscanf(namelist2[i]->d_name, "%d%63[^.].0", &uid, name) == 2) {
                 if (uid == myuid) {
                     char *r;
+                    int k;
 
                     r = plname_from_running(namelist2[i]->d_name);
-                    if (r)
-                        result[j++] = r;
+                    if (!r)
+                        continue;
+                    /* the game is found again by the name of its files:
+                       in debug mode, the one inside is "wizard" */
+                    free((genericptr_t) r);
+                    for (k = 0; k < j; k++)
+                        if (!strcmp(result[k], name))
+                            break;
+                    if (k == j)
+                        result[j++] = dupstr(name);
                 }
             }
         }
