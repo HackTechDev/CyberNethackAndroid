@@ -35,8 +35,9 @@
   parties sur une page « Légendes du Réseau » (« Meilleurs scores » en
   français classique), la partie qui vient de finir en cyan. Avant, ces
   scores partaient sur la sortie standard et n'étaient jamais affichés.
-- [ ] **Effet d'écran cathodique**, désactivable : lignes fines et léger halo
-  sur la carte.
+- [x] **Effet d'écran cathodique** : lignes fines, halo cyan au centre et
+  coins assombris sur tout l'écran de jeu. Il se met en marche dans les
+  réglages, à « Effet d'écran cathodique ».
 - [ ] **Sons du thème** : quelques sons (porte, coup, niveau gagné) remplacés
   par des bruits électroniques, en option.
 
