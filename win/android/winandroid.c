@@ -745,10 +745,10 @@ and_tell(const char *text)
 {
     jbyteArray jq = create_bytearray(text);
     jbyteArray jb = (*jEnv)->NewByteArray(jEnv, 1);
-    jbyte ok = ' ';
+    jbyte ok = '\n'; /* labelled OK by NH_Question.java */
 
     (*jEnv)->SetByteArrayRegion(jEnv, jb, 0, 1, &ok);
-    JNICallV(jYNFunction, jq, jb, ' ');
+    JNICallV(jYNFunction, jq, jb, '\n');
     destroy_jobject(jq);
     destroy_jobject(jb);
     (void) and_nhgetch();
