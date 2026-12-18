@@ -227,7 +227,7 @@ static void
 apply_pickup_choice(void)
 {
     const char *choice = nh_getenv("NETHACK_PICKUP");
-    char buf[BUFSZ];
+    int num = 0, oc_sym;
 
     if (!choice || !*choice)
         return;
@@ -235,8 +235,18 @@ apply_pickup_choice(void)
         flags.pickup = FALSE;
         return;
     }
-    Snprintf(buf, sizeof buf, "autopickup,pickup_types:%s", choice);
-    (void) parseoptions(buf, FALSE, FALSE);
+    /* as optfn_pickup_types() does; parseoptions() would prompt */
+    flags.pickup_types[0] = '\0';
+    for (; *choice && num < MAXOCLASSES - 1; choice++) {
+        oc_sym = def_char_to_objclass(*choice);
+        if (oc_sym != MAXOCLASSES
+            && !strchr(flags.pickup_types, oc_sym)) {
+            flags.pickup_types[num] = (char) oc_sym;
+            flags.pickup_types[++num] = '\0';
+        }
+    }
+    /* no known class: keep it off rather than pick up everything */
+    flags.pickup = num > 0;
 }
 
 /* move the hero to a level loaded from a lua file, as #wizloaddes does */
