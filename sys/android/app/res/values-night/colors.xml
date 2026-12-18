@@ -59,4 +59,8 @@
         <item>#FF3DF5FF</item> <!-- CLR_BRIGHT_CYAN -->
         <item>#FFFFFFFF</item> <!-- CLR_WHITE -->
     </array>
+    <!-- Badges of the status bar -->
+    <color name="nh_badge_deadly">#FF3B5C</color>
+    <color name="nh_badge_warning">#FFB300</color>
+    <color name="nh_badge_info">@color/md_theme_primary</color>
 </resources>

@@ -109,8 +109,9 @@
 - [x] **Historique des messages** : toucher les messages, ou **Derniers
   messages** dans le menu, montre les 300 derniers, en couleur. Avant, le
   journal repartait de zéro à chaque tour, même avec `^P`.
-- [ ] **États du personnage en badges** : Faim, Confus, Aveugle, Malade… en
-  pastilles colorées sous la barre d'état ; les plus graves en rouge.
+- [x] **États du personnage en badges** : faim, charge et états (Confus,
+  Aveugle…) sur une ligne à part, en pastilles : rouge pour les mortels,
+  orange pour les gênants, cyan pour les autres.
 - [ ] **Appui long sur la carte** : décrire la case (monstre, objet, terrain)
   sans passer par la commande `;`.
 - [ ] **Bouton « Répéter »** : relancer la dernière commande (`^A`), pour
