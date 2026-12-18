@@ -1406,12 +1406,15 @@ and_yn_function(const char *question, const char *choices, char def)
     }
     allow_num = choices && strchr(choices, '#');
 
-    /* Short yes/no prompts with ≤4 choices: show a popup dialog.
+    /* Short yes/no prompts with ≤4 choices: show a popup dialog, always
+       for the questions at the end of the game (possessions, attributes,
+       conduct...), else with force_invmenu.
        Some 5.0 prompts use "\033x" to hide extra choices in the text
        prompt (e.g. "ynq\033a").  Strip \033 for the popup — count only
        non-escape characters and send just those to Java so the user
        sees all options as tappable buttons. */
-    if (iflags.force_invmenu && choices && !allow_num) {
+    if ((iflags.force_invmenu || program_state.gameover) && choices
+        && !allow_num) {
         const char *cp;
         int vis = 0;
 
