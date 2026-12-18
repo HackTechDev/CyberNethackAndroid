@@ -32,15 +32,11 @@
   `sound_soundeffect`, `sound_achievement`. À prévoir : citer les auteurs des
   sons en CC BY 4.0 dans les crédits, et les convertir en OGG à la
   compilation (environ 4,5 Mo en WAV).
-
 - [ ] **Transition « glitch »** : un bref brouillage numérique de l'écran au
   changement de niveau ou à la téléportation.
 - [ ] **Musique d'ambiance** : des boucles synthwave discrètes, différentes en
   surface, dans les mines et aux enfers, avec un réglage du volume. Il faut
   des musiques sous licence libre.
-- [ ] **Galerie d'apparences** : une dizaine d'apparences toutes faites
-  (« Netrunner », « Samouraï des rues », « Corpo »…) à appliquer d'un geste
-  dans l'éditeur de personnage.
 
 ## Confort de jeu
 
