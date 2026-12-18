@@ -25,29 +25,6 @@
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval
   (parchemin pour une puce, fiole pour un stim). Commencer par les objets de
   départ et les rôles.
-- [ ] **Éditeur de personnage, suite** : la page « Apparence du héros »
-  recolore déjà la tuile du héros. Restent la retouche au pixel, et
-  l'ajout des tuiles modifiées (`files/tile_looks/`) à l'export des
-  sauvegardes (`SaveTransfer`).
-  - Palettes toutes prêtes (« Néon », « Chrome », « Furtif »,
-    « Toxique ») : plusieurs remplacements et réglages en un geste.
-  - Bouton « Hasard » qui tire des couleurs au hasard.
-  - Annuler et rétablir le dernier changement.
-  - Couleur libre : une roue ou un code `#RRGGBB`, en plus des 16 pastilles.
-  - Aperçu sur une case de sol du jeu de tuiles, pour juger le contraste.
-  - Pipette : toucher un pixel de la grande tuile pour choisir la couleur à
-    remplacer.
-  - Partager une apparence seule (petit fichier ou code à copier).
-  - Une apparence par partie, liée au nom du personnage (lu dans le
-    `.meta`) plutôt qu'à la tuile du rôle.
-  - Choisir une autre tuile : l'animal de compagnie, ou le héros de l'autre
-    sexe, sans jouer ce personnage.
-  - Accessoires en calques sur la tuile (visière, implant lumineux, crête,
-    cape), sans dessiner.
-  - Halo néon de couleur réglable autour du héros sur la carte.
-  - Recolorer aussi la tuile du monstre quand le héros est polymorphé.
-  - Tuile animée : deux images en alternance (implant qui clignote) ; la
-    carte devrait se redessiner régulièrement.
 - [ ] **Sons de `sound/wav/`** : NetHack 5.0 fournit 62 sons (notes des
   instruments, planche qui craque, montée et descente de niveau), inutilisés
   sur Android. Une bibliothèque de sons pour Android (`sound_procs`) les
