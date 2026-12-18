@@ -36,6 +36,8 @@
   stockage de l'application, avant celle de l'image. Limites : pas en mode
   texte, une retouche par jeu de tuiles, les autres personnages du même rôle
   changent aussi, et le héros polymorphé garde la tuile du monstre.
+  Fait : la page, le remplacement de couleurs, les curseurs et
+  « Réinitialiser » ; restent la retouche au pixel et l'export.
 - [x] **Écran de fin de partie néon** : le résumé (« Farvel… », la cause, le
   score) occupe tout l'écran, sous le titre « Connexion perdue » en magenta
   (« Fin de partie » en français classique), avec un bouton Continuer.
