@@ -106,9 +106,9 @@
   d'essai n'apparaît pas dans la liste des personnages.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
   score et la cause de leur mort, à partir du fichier `record`.
-- [ ] **Historique des messages** : glisser vers le bas sur les messages ouvre
-  une page avec les derniers messages, en couleur. Aujourd'hui, un message
-  trop rapide est perdu, sauf avec `^P`.
+- [x] **Historique des messages** : toucher les messages, ou **Derniers
+  messages** dans le menu, montre les 300 derniers, en couleur. Avant, le
+  journal repartait de zéro à chaque tour, même avec `^P`.
 - [ ] **États du personnage en badges** : Faim, Confus, Aveugle, Malade… en
   pastilles colorées sous la barre d'état ; les plus graves en rouge.
 - [ ] **Appui long sur la carte** : décrire la case (monstre, objet, terrain)
