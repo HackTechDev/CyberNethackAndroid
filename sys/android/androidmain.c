@@ -19,6 +19,7 @@ static jmp_buf nethack_exit_jmp;
 static void process_options(int, char **);
 static void wd_message(void);
 static void try_level(const char *);
+static void apply_pickup_choice(void);
 boolean whoami(void);
 
 /* Called by nethack_exit() / nh_terminate() to return control to JNI */
@@ -213,9 +214,29 @@ NetHackMain(int argc, char **argv)
             try_level(trylevel);
     }
 
+    apply_pickup_choice();
     moveloop(resuming);
     exit(EXIT_SUCCESS);
     return 0;
+}
+
+/* the automatic pickup chosen in the settings, if any: "-" turns it off,
+   anything else is the classes of objects to pick up.  Applied once the
+   game is restored, since the save file holds its own choice */
+static void
+apply_pickup_choice(void)
+{
+    const char *choice = nh_getenv("NETHACK_PICKUP");
+    char buf[BUFSZ];
+
+    if (!choice || !*choice)
+        return;
+    if (!strcmp(choice, "-")) {
+        flags.pickup = FALSE;
+        return;
+    }
+    Snprintf(buf, sizeof buf, "autopickup,pickup_types:%s", choice);
+    (void) parseoptions(buf, FALSE, FALSE);
 }
 
 /* move the hero to a level loaded from a lua file, as #wizloaddes does */

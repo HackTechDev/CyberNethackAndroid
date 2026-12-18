@@ -152,8 +152,11 @@
   `#overview` (niveaux visités, autels, boutiques, fontaines).
 - [ ] **Découvertes et noms donnés** : une page avec les objets identifiés et
   ceux qu'on a nommés (`\` et `#name`).
-- [ ] **Ramassage automatique dans les réglages** : des cases à cocher par
-  type d'objet (or, puces, stims, anneaux…), passées par `NETHACKOPTIONS`.
+- [x] **Ramassage automatique dans les réglages** : « Comme dans le jeu »,
+  « Désactivé » ou « Activé », avec des cases par type d'objet. Le choix passe
+  par `NETHACK_PICKUP` et s'applique une fois la partie reprise, car une
+  sauvegarde garde son propre choix (`NETHACKOPTIONS` ne servirait qu'aux
+  nouvelles parties).
 
 ## À vérifier
 

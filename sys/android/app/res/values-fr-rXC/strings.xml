@@ -32,4 +32,20 @@
         <item><b>Réplicant, foreur, squatteur</b>\nElfe, nain, gnome</item>
         <item><b>Netrunner, Solo, Fixer...</b>\nMagicien, Valkyrie, Roublard... : les rôles de NetHack</item>
     </string-array>
+
+    <!-- Automatic pickup, in the settings -->
+    <string-array name="autopickupTypeNames">
+        <item>Eddies</item>
+        <item>Puces</item>
+        <item>Stims</item>
+        <item>Modules</item>
+        <item>Amulettes</item>
+        <item>Implants</item>
+        <item>Logiciels</item>
+        <item>Gemmes et pierres</item>
+        <item>Outils</item>
+        <item>Nourriture</item>
+        <item>Armures</item>
+        <item>Armes</item>
+    </string-array>
 </resources>
