@@ -135,9 +135,9 @@
 - [x] **Bouton « Tirer »** : il apparaît parmi les actions du moment quand un
   monstre hostile est en vue, en ligne droite, à 2 à 8 cases. Il lance ce qui
   est dans le carquois ; s'il est vide, le jeu demande quoi tirer.
-- [ ] **Appui long sur un objet de l'inventaire** : un menu court avec les
-  actions qui ont du sens pour lui (manger, porter, manier, lire, lancer,
-  nommer).
+- [x] **Actions sur un objet de l'inventaire** : déjà dans le jeu. Toucher un
+  objet de l'inventaire ouvre « Que faire de … ? » avec les actions qui ont
+  du sens pour lui (lancer, manier, nommer, lâcher…).
 - [x] **Objets au sol en liste** : en arrivant sur un tas de deux objets ou
   plus, une ligne le signale, puis le menu « Prendre » s'ouvre pour cocher
   ceux à ramasser (`check_here()` dans `src/pickup.c`, bloc `ANDROID`).
