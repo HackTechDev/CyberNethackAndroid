@@ -7584,6 +7584,10 @@ msgstr "Voulez-vous garder le fichier de sauvegarde ?"
 msgid "Quit the game? It will be saved."
 msgstr "Quitter la partie ? Elle sera sauvegardée."
 
+#: win/android/winandroid.c
+msgid "Your game is saved."
+msgstr "Votre partie est sauvegardée."
+
 msgid "Gee!  All of a sudden, you can see right through yourself."
 msgstr "Ça alors !  Tout à coup, vous voyez à travers vous-même."
 

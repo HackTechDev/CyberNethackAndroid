@@ -744,6 +744,8 @@ Java_com_tbd_forkfront_engine_NetHackIO_PrepareEquip(JNIEnv *env UNUSED,
 static void
 save_and_exit(void)
 {
+    winid w;
+
     clear_nhwindow(WIN_MESSAGE);
     pline("Saving...");
     program_state.done_hup = 0;
@@ -753,7 +755,14 @@ save_and_exit(void)
     if (dosave0()) {
         program_state.savefile_completed++;
         u.uhp = -1; /* universal game's over indicator */
-        display_nhwindow(WIN_MESSAGE, TRUE);
+        /* the message window of the UI never waits: a text window
+           shows that the game is saved until the player closes it */
+        w = create_nhwindow(NHW_TEXT);
+        putstr(w, 0, _("Your game is saved."));
+        putstr(w, 0, "");
+        putstr(w, 0, _("Be seeing you..."));
+        display_nhwindow(w, TRUE);
+        destroy_nhwindow(w);
         exit_nhwindows(_("Be seeing you..."));
         nh_terminate(EXIT_SUCCESS);
     }
@@ -1415,7 +1424,9 @@ and_nhgetch(void)
         return and_nhgetch();
     }
     if (c == 0x80 || c == ASK_SAVE_AND_QUIT) {
-        if (!program_state.gameover && program_state.something_worth_saving)
+        /* once saved, the extra ones must not skip the last messages */
+        if (!program_state.gameover && program_state.something_worth_saving
+            && !program_state.savefile_completed)
             return '\033';
         return and_nhgetch();
     }
