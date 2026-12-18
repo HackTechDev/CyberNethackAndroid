@@ -138,9 +138,9 @@
 - [ ] **Appui long sur un objet de l'inventaire** : un menu court avec les
   actions qui ont du sens pour lui (manger, porter, manier, lire, lancer,
   nommer).
-- [ ] **Objets au sol en liste** : sur un tas d'objets, une petite fenêtre les
-  liste pour choisir ceux à prendre, au lieu du message « Il y a plusieurs
-  objets ici ».
+- [x] **Objets au sol en liste** : en arrivant sur un tas de deux objets ou
+  plus, une ligne le signale, puis le menu « Prendre » s'ouvre pour cocher
+  ceux à ramasser (`check_here()` dans `src/pickup.c`, bloc `ANDROID`).
 - [ ] **Confirmations de sécurité** : un réglage active `paranoid_confirmation`
   (prier, attaquer un pacifique, retirer un objet porté) par
   `NETHACKOPTIONS`, sans toucher à `defaults.nh`.

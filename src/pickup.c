@@ -494,6 +494,20 @@ check_here(boolean picked_some)
         if (svc.context.run)
             nomul(0);
         flush_screen(1);
+#ifdef ANDROID
+        /* a pile: one line instead of a list to dismiss, then the menu
+           to pick some of them up */
+        if (ct >= 2 && !gm.multi && !notake(gy.youmonst.data)
+            && can_reach_floor(TRUE)) {
+            int save_pile_limit = flags.pile_limit;
+
+            flags.pile_limit = 2;
+            (void) look_here(ct, lhflags);
+            flags.pile_limit = save_pile_limit;
+            cmdq_add_ec(CQ_CANNED, dopickup);
+            return;
+        }
+#endif
         (void) look_here(ct, lhflags);
     } else {
         read_engr_at(u.ux, u.uy);
