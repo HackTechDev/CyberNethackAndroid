@@ -92,9 +92,9 @@
   disposition déjà enregistrée ne change pas.
 - [ ] **Vibration sur la croix et les boutons**, avec un réglage, comme pour
   l'alerte de PV bas.
-- [ ] **Signaler les modifications non enregistrées** : en quittant le jeu
-  pendant la modification de l'affichage, le brouillon est gardé, mais rien ne
-  le dit à la réouverture.
+- [x] **Signaler les modifications non enregistrées** : au démarrage, un
+  message le dit quand la dernière modification de l'affichage n'a été ni
+  enregistrée ni annulée, avec un bouton **Reprendre**.
 - [x] **Partie d'essai de l'éditeur à part** : déjà le cas. Le nom « Maptest »
   est refusé aux vraies parties (quelle que soit la casse), et la partie
   d'essai n'apparaît pas dans la liste des personnages.
