@@ -1374,6 +1374,9 @@ and_player_selection(void)
    at a command asks whether to save and quit (0x80 does it at once: "Save
    and quit" of the side menu).  Same value in GameInputRouter.java. */
 #define ASK_SAVE_AND_QUIT 0x81
+/* Sent by a long press on the map, before the square to describe: same
+   value in MapGestureController.java */
+#define DESCRIBE_SQUARE 0x82
 
 static int
 and_nhgetch(void)
@@ -1385,6 +1388,8 @@ and_nhgetch(void)
 
     c = JNICallI(jReceiveKey);
 
+    if (c == DESCRIBE_SQUARE)
+        return and_nhgetch(); /* only meant for a command */
     if (c == 0x80 || c == ASK_SAVE_AND_QUIT) {
         if (!program_state.gameover && program_state.something_worth_saving)
             return '\033';
@@ -1419,6 +1424,21 @@ and_nh_poskey(coordxy *x, coordxy *y, int *mod)
         (*jEnv)->ReleaseIntArrayElements(jEnv, a, e, 0);
     }
     destroy_jobject(a);
+    if (c == DESCRIBE_SQUARE) {
+        coordxy sx, sy;
+        int smod;
+
+        /* the square follows; nothing happens if it does not */
+        if (!and_nh_poskey(&sx, &sy, &smod)
+            && program_state.input_state == commandInp
+            && !program_state.gameover && isok(sx, sy)) {
+            coord cc;
+
+            cc.x = sx, cc.y = sy;
+            (void) do_look(2, &cc);
+        }
+        return and_nh_poskey(x, y, mod);
+    }
     if (c == ASK_SAVE_AND_QUIT) {
         if (program_state.gameover || !program_state.something_worth_saving)
             return and_nh_poskey(x, y, mod);
