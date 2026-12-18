@@ -16,6 +16,9 @@
     <string name="cmd_read_scroll">Lire puce</string>
     <string name="cmd_read_scroll_desc">Lire une puce ou un logiciel</string>
 
+    <!-- Title of the page that ends the game -->
+    <string name="game_over">Connexion perdue</string>
+
     <!-- Help page: the word, and what it stands for in NetHack -->
     <string-array name="help_words">
         <item><b>Stim</b>\nPotion : à boire, ou à lancer</item>

@@ -840,9 +840,22 @@ and_get_nh_event(void)
  * Window lifecycle
  * ---------------------------------------------------------------------- */
 
+/* The text that ends the game ("Goodbye...", how the hero ended, the
+   score) gets a page of its own in the interface: same value in
+   NhEngineCallbacks.java */
+#define NHW_GAMEOVER_TEXT 0x105
+
 static winid
 and_create_nhwindow(int type)
 {
+    static boolean gameover_text_done = FALSE;
+
+    /* really_done() destroys the map, then creates that window first */
+    if (type == NHW_TEXT && program_state.gameover && WIN_MAP == WIN_ERR
+        && !gameover_text_done) {
+        gameover_text_done = TRUE;
+        type = NHW_GAMEOVER_TEXT;
+    }
     return JNICallI(jCreateWindow, type);
 }
 

@@ -27,10 +27,9 @@
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval
   (parchemin pour une puce, fiole pour un stim). Commencer par les objets de
   départ et les rôles.
-- [ ] **Écran de fin de partie néon** : après les questions, le résumé
-  (« Farvel… ») est du texte brut. Une page dans le style du jeu avec le
-  score, la cause et la durée. Différent de l'historique des morts : seulement
-  la partie qui vient de finir.
+- [x] **Écran de fin de partie néon** : le résumé (« Farvel… », la cause, le
+  score) occupe tout l'écran, sous le titre « Connexion perdue » en magenta
+  (« Fin de partie » en français classique), avec un bouton Continuer.
 - [x] **Icône et écran de démarrage** : le « @ » du héros en néon.
 
 ## Confort de jeu
