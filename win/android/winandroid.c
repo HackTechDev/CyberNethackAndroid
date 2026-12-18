@@ -1303,6 +1303,11 @@ and_player_selection(void)
  * Input
  * ---------------------------------------------------------------------- */
 
+/* The Back key of Android when nothing is open: cancels what is asked, and
+   at a command asks whether to save and quit (0x80 does it at once: "Save
+   and quit" of the side menu).  Same value in GameInputRouter.java. */
+#define ASK_SAVE_AND_QUIT 0x81
+
 static int
 and_nhgetch(void)
 {
@@ -1313,7 +1318,7 @@ and_nhgetch(void)
 
     c = JNICallI(jReceiveKey);
 
-    if (c == 0x80) {
+    if (c == 0x80 || c == ASK_SAVE_AND_QUIT) {
         if (!program_state.gameover && program_state.something_worth_saving)
             return '\033';
         return and_nhgetch();
@@ -1347,6 +1352,16 @@ and_nh_poskey(coordxy *x, coordxy *y, int *mod)
         (*jEnv)->ReleaseIntArrayElements(jEnv, a, e, 0);
     }
     destroy_jobject(a);
+    if (c == ASK_SAVE_AND_QUIT) {
+        if (program_state.gameover || !program_state.something_worth_saving)
+            return and_nh_poskey(x, y, mod);
+        if (program_state.input_state != commandInp)
+            return '\033';
+        if (yn_function(N_("Quit the game? It will be saved."), ynchars, 'n',
+                        FALSE) == 'y')
+            save_and_exit();
+        return and_nh_poskey(x, y, mod);
+    }
     if (c == 0x80) {
         if (program_state.gameover || !program_state.something_worth_saving)
             return and_nh_poskey(x, y, mod);

@@ -7580,6 +7580,10 @@ msgstr "carquois vide (rien de prêt)"
 msgid "Do you want to keep the save file?"
 msgstr "Voulez-vous garder le fichier de sauvegarde ?"
 
+#: win/android/winandroid.c
+msgid "Quit the game? It will be saved."
+msgstr "Quitter la partie ? Elle sera sauvegardée."
+
 msgid "Gee!  All of a sudden, you can see right through yourself."
 msgstr "Ça alors !  Tout à coup, vous voyez à travers vous-même."
 

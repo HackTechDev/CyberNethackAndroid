@@ -77,9 +77,10 @@
 - [x] **Page Équipement** : ce que porte le personnage, emplacement par
   emplacement, depuis le menu latéral. Toucher une case permet de mettre,
   d'ôter ou de changer un objet.
-- [ ] **Confirmer avant que Retour quitte la partie** : dans une partie, la
-  touche Retour d'Android sauvegarde et quitte sans rien demander. Demander
-  d'abord « Quitter la partie ? Elle sera sauvegardée ».
+- [x] **Confirmer avant que Retour quitte la partie** : la touche Retour
+  d'Android sauvegardait et quittait sans rien demander. Elle demande d'abord
+  « Quitter la partie ? Elle sera sauvegardée. » ; « Sauvegarder et quitter »
+  du menu latéral reste immédiat.
 - [x] **Questions de fin de partie en fenêtre** : possessions, caractéristiques,
   conduite, résumé du donjon, avec les boutons Oui / Non / Annuler.
 - [x] **Autres questions Oui / Non en fenêtre** : toutes les questions à
