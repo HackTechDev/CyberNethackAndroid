@@ -38,6 +38,22 @@
       }
     },
     {
+      "type": "dpad",
+      "anchor": {
+        "horizontal": "LEFT",
+        "vertical": "BOTTOM",
+        "marginLeft": "15dp",
+        "marginBottom": "25%"
+      },
+      "size": {
+        "width": "150dp",
+        "height": "150dp"
+      },
+      "properties": {
+        "opacity": 191
+      }
+    },
+    {
       "type": "command_palette",
       "anchor": {
         "horizontal": "CENTER",

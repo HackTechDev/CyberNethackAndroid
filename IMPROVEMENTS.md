@@ -88,8 +88,9 @@
   (après « Oui » à l'identification des possessions), et aussi « Facture
   détaillée ? » chez un marchand ou « Ramasser ? » avec un nombre (le nombre
   se donne alors par les menus).
-- [ ] **Croix directionnelle en portrait** : elle fait partie de la disposition
-  de base en paysage, mais en portrait il faut l'ajouter soi-même.
+- [x] **Croix directionnelle en portrait** : elle fait maintenant partie de la
+  disposition de base, en bas à gauche, au-dessus des commandes. Une
+  disposition déjà enregistrée ne change pas.
 - [ ] **Vibration sur la croix et les boutons**, avec un réglage, comme pour
   l'alerte de PV bas.
 - [ ] **Signaler les modifications non enregistrées** : en quittant le jeu
