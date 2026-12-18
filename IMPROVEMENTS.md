@@ -95,9 +95,9 @@
 - [ ] **Signaler les modifications non enregistrées** : en quittant le jeu
   pendant la modification de l'affichage, le brouillon est gardé, mais rien ne
   le dit à la réouverture.
-- [ ] **Partie d'essai de l'éditeur à part** : elle s'appelle « Maptest » et
-  écrase une vraie partie de ce nom. Lui réserver un nom, ou ranger ses
-  fichiers ailleurs.
+- [x] **Partie d'essai de l'éditeur à part** : déjà le cas. Le nom « Maptest »
+  est refusé aux vraies parties (quelle que soit la casse), et la partie
+  d'essai n'apparaît pas dans la liste des personnages.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
   score et la cause de leur mort, à partir du fichier `record`.
 
