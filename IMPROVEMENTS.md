@@ -33,6 +33,15 @@
   sons en CC BY 4.0 dans les crédits, et les convertir en OGG à la
   compilation (environ 4,5 Mo en WAV).
 
+- [ ] **Transition « glitch »** : un bref brouillage numérique de l'écran au
+  changement de niveau ou à la téléportation.
+- [ ] **Musique d'ambiance** : des boucles synthwave discrètes, différentes en
+  surface, dans les mines et aux enfers, avec un réglage du volume. Il faut
+  des musiques sous licence libre.
+- [ ] **Galerie d'apparences** : une dizaine d'apparences toutes faites
+  (« Netrunner », « Samouraï des rues », « Corpo »…) à appliquer d'un geste
+  dans l'éditeur de personnage.
+
 ## Confort de jeu
 
 - [ ] **Vérifier en jouant** : la taille du texte des boutons après la création
@@ -52,6 +61,36 @@
   vibration.
 - [ ] **Découvertes et noms donnés** : une page avec les objets identifiés et
   ceux qu'on a nommés (`\` et `#name`).
+
+- [ ] **Courir d'un geste** : un balayage sur la carte fait courir le héros
+  dans cette direction (comme Maj + direction), jusqu'à la première chose
+  intéressante.
+- [ ] **Page « Exploits et conduite »** : les succès (`#achievements`) et la
+  conduite (`#conduct`) sur une page illustrée, ce qui est obtenu et ce qui
+  reste.
+- [ ] **Inventaire triable et filtrable** : par catégorie, par état connu
+  (béni, maudit), objets portés, et recherche par nom.
+- [ ] **Carnet de notes par personnage** : « autel chaotique au niveau 4 »,
+  sauvegardé et exporté avec la partie.
+- [ ] **Mini-carte** : une vignette du niveau dans un coin quand la carte est
+  zoomée ; la toucher recentre la vue.
+
+## Accessibilité
+
+- [ ] **Couleurs pour daltoniens** : une palette réglable pour la jauge de PV,
+  les badges et les couleurs du texte, selon les trois formes courantes de
+  daltonisme.
+- [ ] **Taille et police des messages** : la taille du texte des messages
+  réglable, et en option une police plus lisible.
+
+## Android
+
+- [ ] **Widget d'écran d'accueil** : le personnage en cours (portrait modifié,
+  niveau, PV, tours) ; le toucher reprend la partie.
+- [ ] **Tablettes et écrans pliables** : en mode large, l'inventaire ou les
+  messages restent ouverts à côté de la carte.
+- [ ] **Export automatique** : une copie des sauvegardes dans un dossier choisi
+  (Drive, carte SD) à chaque sortie du jeu, en plus des copies de secours.
 
 ## À vérifier
 
