@@ -148,8 +148,8 @@
   barre d'état ou la page Équipement.
 - [ ] **Arrêter la course quand un monstre apparaît**, avec une courte
   vibration.
-- [ ] **Vue du donjon** : `#overview` (niveaux visités, autels, boutiques,
-  fontaines) dans une page lisible, depuis le menu latéral.
+- [x] **Vue du donjon** : **Vue du donjon** dans le menu latéral ouvre
+  `#overview` (niveaux visités, autels, boutiques, fontaines).
 - [ ] **Découvertes et noms donnés** : une page avec les objets identifiés et
   ceux qu'on a nommés (`\` et `#name`).
 - [ ] **Ramassage automatique dans les réglages** : des cases à cocher par
