@@ -116,8 +116,9 @@
   case (monstre, objet, terrain). À côté du héros, il fait toujours courir.
 - [x] **Bouton « Répéter »** : la commande `^A` est dans la palette, et
   épinglée dans la disposition de base en portrait.
-- [ ] **Inventaire illustré** : la tuile de chaque objet devant son nom, et des
-  catégories repliables.
+- [x] **Inventaire illustré** : la tuile de chaque objet y était déjà. Les
+  catégories se replient d'un toucher sur leur titre (appui long dans les
+  menus où ce toucher les sélectionne).
 
 ## À vérifier
 
