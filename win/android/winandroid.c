@@ -739,12 +739,27 @@ Java_com_tbd_forkfront_engine_NetHackIO_PrepareEquip(JNIEnv *env UNUSED,
  * Lifecycle helpers used by Java
  * ---------------------------------------------------------------------- */
 
+/* A small dialog with the text and one button, closed by the player */
+static void
+and_tell(const char *text)
+{
+    jbyteArray jq = create_bytearray(text);
+    jbyteArray jb = (*jEnv)->NewByteArray(jEnv, 1);
+    jbyte ok = ' ';
+
+    (*jEnv)->SetByteArrayRegion(jEnv, jb, 0, 1, &ok);
+    JNICallV(jYNFunction, jq, jb, ' ');
+    destroy_jobject(jq);
+    destroy_jobject(jb);
+    (void) and_nhgetch();
+}
+
 /* "Save and quit" of the side menu, already confirmed there. Like dosave(),
    but without questions. Only call it where a command is expected. */
 static void
 save_and_exit(void)
 {
-    winid w;
+    char buf[BUFSZ];
 
     clear_nhwindow(WIN_MESSAGE);
     pline("Saving...");
@@ -755,14 +770,11 @@ save_and_exit(void)
     if (dosave0()) {
         program_state.savefile_completed++;
         u.uhp = -1; /* universal game's over indicator */
-        /* the message window of the UI never waits: a text window
-           shows that the game is saved until the player closes it */
-        w = create_nhwindow(NHW_TEXT);
-        putstr(w, 0, _("Your game is saved."));
-        putstr(w, 0, "");
-        putstr(w, 0, _("Be seeing you..."));
-        display_nhwindow(w, TRUE);
-        destroy_nhwindow(w);
+        /* the message window of the UI never waits: a small dialog
+           says the game is saved until the player closes it */
+        Snprintf(buf, sizeof buf, "%s %s", _("Your game is saved."),
+                 _("Be seeing you..."));
+        and_tell(buf);
         exit_nhwindows(_("Be seeing you..."));
         nh_terminate(EXIT_SUCCESS);
     }
