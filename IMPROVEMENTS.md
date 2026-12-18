@@ -82,9 +82,11 @@
   d'abord « Quitter la partie ? Elle sera sauvegardée ».
 - [x] **Questions de fin de partie en fenêtre** : possessions, caractéristiques,
   conduite, résumé du donjon, avec les boutons Oui / Non / Annuler.
-- [ ] **Autres questions Oui / Non en fenêtre** : vérifier quelles questions
-  du jeu restent une ligne de texte `[ynq]` (« Vraiment attaquer ? »...) et les
-  faire passer par la même fenêtre. Le clavier ne doit jamais être nécessaire.
+- [x] **Autres questions Oui / Non en fenêtre** : toutes les questions à
+  quatre réponses au plus, même quand le jeu coupe l'option `force_invmenu`
+  (après « Oui » à l'identification des possessions), et aussi « Facture
+  détaillée ? » chez un marchand ou « Ramasser ? » avec un nombre (le nombre
+  se donne alors par les menus).
 - [ ] **Croix directionnelle en portrait** : elle fait partie de la disposition
   de base en paysage, mais en portrait il faut l'ajouter soi-même.
 - [ ] **Vibration sur la croix et les boutons**, avec un réglage, comme pour

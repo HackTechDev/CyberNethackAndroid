@@ -1406,30 +1406,28 @@ and_yn_function(const char *question, const char *choices, char def)
     }
     allow_num = choices && strchr(choices, '#');
 
-    /* Short yes/no prompts with ≤4 choices: show a popup dialog, always
-       for the questions at the end of the game (possessions, attributes,
-       conduct...), else with force_invmenu.
-       Some 5.0 prompts use "\033x" to hide extra choices in the text
-       prompt (e.g. "ynq\033a").  Strip \033 for the popup — count only
-       non-escape characters and send just those to Java so the user
-       sees all options as tappable buttons. */
-    if ((iflags.force_invmenu || program_state.gameover) && choices
-        && !allow_num) {
+    /* Questions with at most 4 answers: a dialog with a button each, as
+       the keyboard must never be needed.  Some 5.0 prompts use "\033x" to
+       hide extra choices in the text prompt (e.g. "ynq\033a"): the dialog
+       shows them all.  Spaces only separate choices ("ynq m"), and '#'
+       (type a count) can't be a button: the count is lost, the menus
+       allow it. */
+    if (choices) {
         const char *cp;
         int vis = 0;
 
         for (cp = choices; *cp; cp++)
-            if (*cp != '\033')
+            if (*cp != '\033' && *cp != ' ' && *cp != '#')
                 vis++;
 
-        if (vis <= 4) {
+        if (vis > 0 && vis <= 4) {
             jbyteArray jq = create_bytearray(question);
             jbyteArray jb = (*jEnv)->NewByteArray(jEnv, vis);
             jbyte *pTmp = (*jEnv)->GetByteArrayElements(jEnv, jb, 0);
             int idx = 0;
 
             for (cp = choices; *cp; cp++)
-                if (*cp != '\033')
+                if (*cp != '\033' && *cp != ' ' && *cp != '#')
                     pTmp[idx++] = (jbyte) *cp;
             (*jEnv)->ReleaseByteArrayElements(jEnv, jb, pTmp, 0);
             JNICallV(jYNFunction, jq, jb, def);
