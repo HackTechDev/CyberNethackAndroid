@@ -124,6 +124,34 @@
 - [x] **Inventaire illustré** : la tuile de chaque objet y était déjà. Les
   catégories se replient d'un toucher sur leur titre (appui long dans les
   menus où ce toucher les sélectionne).
+- [x] **Supprimer une partie** : dans le choix du personnage, un appui long
+  (ou le bouton Y de la manette) demande confirmation, puis efface la
+  sauvegarde du personnage et sa partie en cours. Les scores et les journaux
+  de fin de partie restent ; une copie de secours permet de revenir en
+  arrière.
+- [ ] **Fouiller plusieurs fois** : un appui long sur « Fouiller » propose 5,
+  10 ou 20 tours (`n20s`), sans clavier. Pareil pour « Attendre ».
+- [ ] **Bouton « Tirer »** : il lance ce qui est dans le carquois, ou ouvre son
+  choix s'il est vide ; la direction se donne avec la croix.
+- [ ] **Appui long sur un objet de l'inventaire** : un menu court avec les
+  actions qui ont du sens pour lui (manger, porter, manier, lire, lancer,
+  nommer).
+- [ ] **Objets au sol en liste** : sur un tas d'objets, une petite fenêtre les
+  liste pour choisir ceux à prendre, au lieu du message « Il y a plusieurs
+  objets ici ».
+- [ ] **Confirmations de sécurité** : un réglage active `paranoid_confirmation`
+  (prier, attaquer un pacifique, retirer un objet porté) par
+  `NETHACKOPTIONS`, sans toucher à `defaults.nh`.
+- [ ] **Rappel de la dernière prière** : le tour de la dernière prière, dans la
+  barre d'état ou la page Équipement.
+- [ ] **Arrêter la course quand un monstre apparaît**, avec une courte
+  vibration.
+- [ ] **Vue du donjon** : `#overview` (niveaux visités, autels, boutiques,
+  fontaines) dans une page lisible, depuis le menu latéral.
+- [ ] **Découvertes et noms donnés** : une page avec les objets identifiés et
+  ceux qu'on a nommés (`\` et `#name`).
+- [ ] **Ramassage automatique dans les réglages** : des cases à cocher par
+  type d'objet (or, puces, stims, anneaux…), passées par `NETHACKOPTIONS`.
 
 ## À vérifier
 
