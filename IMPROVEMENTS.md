@@ -27,6 +27,10 @@
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval
   (parchemin pour une puce, fiole pour un stim). Commencer par les objets de
   départ et les rôles.
+- [ ] **Écran de fin de partie néon** : après les questions, le résumé
+  (« Farvel… ») est du texte brut. Une page dans le style du jeu avec le
+  score, la cause et la durée. Différent de l'historique des morts : seulement
+  la partie qui vient de finir.
 - [x] **Icône et écran de démarrage** : le « @ » du héros en néon.
 
 ## Confort de jeu
@@ -73,6 +77,24 @@
 - [x] **Page Équipement** : ce que porte le personnage, emplacement par
   emplacement, depuis le menu latéral. Toucher une case permet de mettre,
   d'ôter ou de changer un objet.
+- [ ] **Confirmer avant que Retour quitte la partie** : dans une partie, la
+  touche Retour d'Android sauvegarde et quitte sans rien demander. Demander
+  d'abord « Quitter la partie ? Elle sera sauvegardée ».
+- [x] **Questions de fin de partie en fenêtre** : possessions, caractéristiques,
+  conduite, résumé du donjon, avec les boutons Oui / Non / Annuler.
+- [ ] **Autres questions Oui / Non en fenêtre** : vérifier quelles questions
+  du jeu restent une ligne de texte `[ynq]` (« Vraiment attaquer ? »...) et les
+  faire passer par la même fenêtre. Le clavier ne doit jamais être nécessaire.
+- [ ] **Croix directionnelle en portrait** : elle fait partie de la disposition
+  de base en paysage, mais en portrait il faut l'ajouter soi-même.
+- [ ] **Vibration sur la croix et les boutons**, avec un réglage, comme pour
+  l'alerte de PV bas.
+- [ ] **Signaler les modifications non enregistrées** : en quittant le jeu
+  pendant la modification de l'affichage, le brouillon est gardé, mais rien ne
+  le dit à la réouverture.
+- [ ] **Partie d'essai de l'éditeur à part** : elle s'appelle « Maptest » et
+  écrase une vraie partie de ce nom. Lui réserver un nom, ou ranger ses
+  fichiers ailleurs.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
   score et la cause de leur mort, à partir du fichier `record`.
 
