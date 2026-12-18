@@ -31,6 +31,12 @@
   score) occupe tout l'écran, sous le titre « Connexion perdue » en magenta
   (« Fin de partie » en français classique), avec un bouton Continuer.
 - [x] **Icône et écran de démarrage** : le « @ » du héros en néon.
+- [ ] **Tableau des scores néon** : les meilleures parties sur une page dans
+  le style de la fin de partie.
+- [ ] **Effet d'écran cathodique**, désactivable : lignes fines et léger halo
+  sur la carte.
+- [ ] **Sons du thème** : quelques sons (porte, coup, niveau gagné) remplacés
+  par des bruits électroniques, en option.
 
 ## Confort de jeu
 
@@ -100,6 +106,17 @@
   d'essai n'apparaît pas dans la liste des personnages.
 - [ ] **Historique des morts** : un écran avec les anciens personnages, leur
   score et la cause de leur mort, à partir du fichier `record`.
+- [ ] **Historique des messages** : glisser vers le bas sur les messages ouvre
+  une page avec les derniers messages, en couleur. Aujourd'hui, un message
+  trop rapide est perdu, sauf avec `^P`.
+- [ ] **États du personnage en badges** : Faim, Confus, Aveugle, Malade… en
+  pastilles colorées sous la barre d'état ; les plus graves en rouge.
+- [ ] **Appui long sur la carte** : décrire la case (monstre, objet, terrain)
+  sans passer par la commande `;`.
+- [ ] **Bouton « Répéter »** : relancer la dernière commande (`^A`), pour
+  fouiller ou crocheter plusieurs fois.
+- [ ] **Inventaire illustré** : la tuile de chaque objet devant son nom, et des
+  catégories repliables.
 
 ## À vérifier
 
@@ -115,6 +132,13 @@
   tout de suite une erreur.
 - [ ] **Traduction sur Android** : jouer une partie complète en `fr@cyber` et
   relever les textes restés en anglais ou coupés.
+
+## Fiabilité
+
+- [ ] **Sauvegarde de secours** : garder une copie de la dernière sauvegarde,
+  restaurable depuis **Réglages > Sauvegardes** si le fichier est abîmé.
+- [ ] **Rapport de plantage lisible** : après un arrêt du jeu, montrer le
+  `paniclog` au lancement suivant, avec un bouton pour le copier.
 
 ## Traduction
 
