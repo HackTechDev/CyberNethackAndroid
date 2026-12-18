@@ -27,6 +27,15 @@
 - [ ] **Tuiles Cyberpunk** : les images sont toujours celles du monde médiéval
   (parchemin pour une puce, fiole pour un stim). Commencer par les objets de
   départ et les rôles.
+- [ ] **Éditeur de personnage** : « Apparence du héros » dans le menu latéral
+  montre la tuile du héros (rôle et sexe) dans le jeu de tuiles actif.
+  D'abord recolorier (teinte, luminosité, saturation) et remplacer une
+  couleur par une autre ; ensuite retoucher au pixel, réinitialiser, et
+  inclure les tuiles modifiées dans l'export. Rien dans le moteur :
+  `Tileset.getTile()` prendrait la tuile modifiée, enregistrée dans le
+  stockage de l'application, avant celle de l'image. Limites : pas en mode
+  texte, une retouche par jeu de tuiles, les autres personnages du même rôle
+  changent aussi, et le héros polymorphé garde la tuile du monstre.
 - [x] **Écran de fin de partie néon** : le résumé (« Farvel… », la cause, le
   score) occupe tout l'écran, sous le titre « Connexion perdue » en magenta
   (« Fin de partie » en français classique), avec un bouton Continuer.
@@ -42,6 +51,13 @@
   ennemi vaincu, nouveau niveau, PV perdus). Ils se mettent en marche dans
   les réglages, à « Sons du thème ». Les sons `SOUND=` de `defaults.nh` ne
   marchent toujours pas : le moteur n'a pas de bibliothèque de sons ici.
+- [ ] **Sons de `sound/wav/`** : NetHack 5.0 fournit 62 sons (notes des
+  instruments, planche qui craque, montée et descente de niveau), inutilisés
+  sur Android. Une bibliothèque de sons pour Android (`sound_procs`) les
+  jouerait par le lecteur de ForkFront : `sound_hero_playnotes`,
+  `sound_soundeffect`, `sound_achievement`. À prévoir : citer les auteurs des
+  sons en CC BY 4.0 dans les crédits, et les convertir en OGG à la
+  compilation (environ 4,5 Mo en WAV).
 
 ## Confort de jeu
 
