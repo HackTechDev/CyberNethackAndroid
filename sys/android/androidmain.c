@@ -20,6 +20,7 @@ static void process_options(int, char **);
 static void wd_message(void);
 static void try_level(const char *);
 static void apply_pickup_choice(void);
+void set_username(void); /* winandroid.c */
 boolean whoami(void);
 
 /* Called by nethack_exit() / nh_terminate() to return control to JNI */
@@ -215,6 +216,8 @@ NetHackMain(int argc, char **argv)
     }
 
     apply_pickup_choice();
+    /* The UI keeps the hero looks of each character */
+    set_username();
     moveloop(resuming);
     exit(EXIT_SUCCESS);
     return 0;
