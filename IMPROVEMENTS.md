@@ -114,8 +114,8 @@
   orange pour les gênants, cyan pour les autres.
 - [x] **Appui long sur la carte** : à deux cases ou plus du héros, il décrit la
   case (monstre, objet, terrain). À côté du héros, il fait toujours courir.
-- [ ] **Bouton « Répéter »** : relancer la dernière commande (`^A`), pour
-  fouiller ou crocheter plusieurs fois.
+- [x] **Bouton « Répéter »** : la commande `^A` est dans la palette, et
+  épinglée dans la disposition de base en portrait.
 - [ ] **Inventaire illustré** : la tuile de chaque objet devant son nom, et des
   catégories repliables.
 

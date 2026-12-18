@@ -74,6 +74,7 @@
         "contextualOnly": true,
         "pinnedCommands": [
           "s",
+          "\u0001",
           "e",
           "#loot",
           "i",
