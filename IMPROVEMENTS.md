@@ -115,8 +115,8 @@
   messages** dans le menu, montre les 300 derniers, en couleur. Avant, le
   journal repartait de zéro à chaque tour, même avec `^P`.
 - [x] **États du personnage en badges** : faim, charge et états (Confus,
-  Aveugle…) sur une ligne à part, en pastilles : rouge pour les mortels,
-  orange pour les gênants, cyan pour les autres.
+  Aveugle…) au bout de la ligne des caractéristiques, en pastilles : rouge
+  pour les mortels, orange pour les gênants, cyan pour les autres.
 - [x] **Appui long sur la carte** : à deux cases ou plus du héros, il décrit la
   case (monstre, objet, terrain). À côté du héros, il fait toujours courir.
 - [x] **Bouton « Répéter »** : la commande `^A` est dans la palette, et
