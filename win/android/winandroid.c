@@ -1377,6 +1377,25 @@ and_player_selection(void)
 /* Sent by a long press on the map, before the square to describe: same
    value in MapGestureController.java */
 #define DESCRIBE_SQUARE 0x82
+/* Sent by a long press on Search or Wait, before the count and the
+   command: same value in CommandPaletteWidget.java */
+#define COUNT_PREFIX 0x83
+
+/* put the count of the next command in the input buffer, as typed */
+static void
+and_push_count(int n)
+{
+    char buf[12];
+    int i;
+
+    if (program_state.input_state != commandInp || n <= 0)
+        return;
+    if (gc.Cmd.num_pad)
+        and_input_buffer_push((char) gc.Cmd.spkeys[NHKF_COUNT]);
+    Sprintf(buf, "%d", n);
+    for (i = 0; buf[i]; i++)
+        and_input_buffer_push(buf[i]);
+}
 
 static int
 and_nhgetch(void)
@@ -1390,6 +1409,10 @@ and_nhgetch(void)
 
     if (c == DESCRIBE_SQUARE)
         return and_nhgetch(); /* only meant for a command */
+    if (c == COUNT_PREFIX) {
+        and_push_count(JNICallI(jReceiveKey));
+        return and_nhgetch();
+    }
     if (c == 0x80 || c == ASK_SAVE_AND_QUIT) {
         if (!program_state.gameover && program_state.something_worth_saving)
             return '\033';
@@ -1424,6 +1447,10 @@ and_nh_poskey(coordxy *x, coordxy *y, int *mod)
         (*jEnv)->ReleaseIntArrayElements(jEnv, a, e, 0);
     }
     destroy_jobject(a);
+    if (c == COUNT_PREFIX) {
+        and_push_count(JNICallI(jReceiveKey));
+        return and_nh_poskey(x, y, mod);
+    }
     if (c == DESCRIBE_SQUARE) {
         coordxy sx, sy;
         int smod;

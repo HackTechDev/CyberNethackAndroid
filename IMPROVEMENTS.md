@@ -129,8 +129,9 @@
   sauvegarde du personnage et sa partie en cours. Les scores et les journaux
   de fin de partie restent ; une copie de secours permet de revenir en
   arrière.
-- [ ] **Fouiller plusieurs fois** : un appui long sur « Fouiller » propose 5,
-  10 ou 20 tours (`n20s`), sans clavier. Pareil pour « Attendre ».
+- [x] **Fouiller plusieurs fois** : un appui long sur « Fouiller » ou
+  « Attendre » propose 5, 10 ou 20 fois. Le pont envoie le compte comme s'il
+  était tapé (avec `n` devant si `number_pad` est actif).
 - [ ] **Bouton « Tirer »** : il lance ce qui est dans le carquois, ou ouvre son
   choix s'il est vide ; la direction se donne avec la croix.
 - [ ] **Appui long sur un objet de l'inventaire** : un menu court avec les
