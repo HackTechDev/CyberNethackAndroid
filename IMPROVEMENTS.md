@@ -112,8 +112,8 @@
 - [x] **États du personnage en badges** : faim, charge et états (Confus,
   Aveugle…) sur une ligne à part, en pastilles : rouge pour les mortels,
   orange pour les gênants, cyan pour les autres.
-- [ ] **Appui long sur la carte** : décrire la case (monstre, objet, terrain)
-  sans passer par la commande `;`.
+- [x] **Appui long sur la carte** : à deux cases ou plus du héros, il décrit la
+  case (monstre, objet, terrain). À côté du héros, il fait toujours courir.
 - [ ] **Bouton « Répéter »** : relancer la dernière commande (`^A`), pour
   fouiller ou crocheter plusieurs fois.
 - [ ] **Inventaire illustré** : la tuile de chaque objet devant son nom, et des
