@@ -38,8 +38,10 @@
 - [x] **Effet d'écran cathodique** : lignes fines, halo cyan au centre et
   coins assombris sur tout l'écran de jeu. Il se met en marche dans les
   réglages, à « Effet d'écran cathodique ».
-- [ ] **Sons du thème** : quelques sons (porte, coup, niveau gagné) remplacés
-  par des bruits électroniques, en option.
+- [x] **Sons du thème** : quatre sons électroniques, créés pour le jeu (porte,
+  ennemi vaincu, nouveau niveau, PV perdus). Ils se mettent en marche dans
+  les réglages, à « Sons du thème ». Les sons `SOUND=` de `defaults.nh` ne
+  marchent toujours pas : le moteur n'a pas de bibliothèque de sons ici.
 
 ## Confort de jeu
 

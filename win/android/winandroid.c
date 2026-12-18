@@ -86,6 +86,9 @@ static void and_destroy_nhwindow(winid);
 static void and_curs(winid, int, int);
 static void and_putstr(winid, int, const char *);
 static void and_putmixed(winid, int, const char *);
+static void theme_sound(const char *);
+static boolean message_is(const char *, const char *);
+static void theme_sound_for_message(const char *);
 static void and_display_file(const char *, boolean);
 static void and_start_menu(winid, unsigned long);
 static void and_add_menu(winid, const glyph_info *, const ANY_P *,
@@ -948,11 +951,56 @@ and_putstr(winid wid, int attr, const char *str)
 
     if (wid == WIN_MESSAGE) {
         save_msg(str);
+        if (!restoring_msghistory)
+            theme_sound_for_message(str);
 #ifdef USER_SOUNDS
         if (!restoring_msghistory)
             play_sound_for_message(str);
 #endif
     }
+}
+
+/* Sounds of the theme, in the assets of the app; ForkFront plays them
+   when they are turned on in its settings */
+static void
+theme_sound(const char *name)
+{
+    char buf[40];
+    jbyteArray jstr;
+
+    Snprintf(buf, sizeof buf, "theme:%s", name);
+    jstr = create_bytearray(buf);
+    JNICallV(jPlaySound, jstr, 100);
+    destroy_jobject(jstr);
+}
+
+/* Whether msg is fmt, translated, with any text in place of its one
+   conversion (%s or %d) */
+static boolean
+message_is(const char *msg, const char *fmt)
+{
+    const char *tr = _(fmt), *conv = strchr(tr, '%');
+    size_t mlen = strlen(msg), plen, slen;
+
+    if (!conv)
+        return !strcmp(msg, tr);
+    plen = (size_t) (conv - tr);
+    slen = strlen(conv + 2);
+    return mlen > plen + slen && !strncmp(msg, tr, plen)
+           && !strcmp(msg + mlen - slen, conv + 2);
+}
+
+static void
+theme_sound_for_message(const char *msg)
+{
+    if (message_is(msg, "The door opens.")
+        || message_is(msg, "The door closes."))
+        theme_sound("door");
+    else if (message_is(msg, "You kill %s!")
+             || message_is(msg, "You destroy %s!"))
+        theme_sound("kill");
+    else if (message_is(msg, "Welcome to experience level %d."))
+        theme_sound("levelup");
 }
 
 static void
@@ -2110,6 +2158,15 @@ and_status_update(int idx, genericptr_t ptr, int chg, int percent, int color,
 
         /* Cache color for the C-side status rendering path */
         status_colors[idx] = color;
+
+        if (idx == BL_HP) {
+            static int last_hp = -1;
+            int hp = atoi(text);
+
+            if (last_hp > 0 && hp < last_hp && !program_state.gameover)
+                theme_sound("hurt");
+            last_hp = hp;
+        }
 
         jValue = create_jstring(text);
         (*jEnv)->CallVoidMethod(jEnv, jAppInstance, jStatusUpdate,
