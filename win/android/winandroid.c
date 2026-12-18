@@ -100,6 +100,7 @@ static void and_mark_synch(void);
 static void and_wait_synch(void);
 #ifdef CLIPPING
 static void and_cliparound(int, int);
+static boolean and_fire_target(void);
 #endif
 #ifdef POSITIONBAR
 static void and_update_positionbar(char *);
@@ -2019,6 +2020,36 @@ and_ctrl_nhwindow(winid window UNUSED, int request UNUSED,
 }
 
 #ifdef CLIPPING
+static boolean
+and_fire_target(void)
+{
+    int dx, dy, i;
+
+    if (u.uswallow)
+        return FALSE;
+    for (dx = -1; dx <= 1; dx++) {
+        for (dy = -1; dy <= 1; dy++) {
+            if (!dx && !dy)
+                continue;
+            for (i = 1; i <= 8; i++) {
+                coordxy nx = u.ux + i * dx, ny = u.uy + i * dy;
+                struct monst *mtmp;
+
+                if (!isok(nx, ny) || !couldsee(nx, ny)
+                    || !ZAP_POS(levl[nx][ny].typ) || closed_door(nx, ny))
+                    break;
+                if ((mtmp = m_at(nx, ny)) != 0) {
+                    if (i > 1 && canspotmon(mtmp) && !mtmp->mpeaceful
+                        && !mtmp->mtame)
+                        return TRUE;
+                    break;
+                }
+            }
+        }
+    }
+    return FALSE;
+}
+
 static void
 and_cliparound(int x, int y)
 {
@@ -2046,6 +2077,9 @@ and_cliparound(int x, int y)
         if (IS_FOUNTAIN(lev->typ) || IS_SINK(lev->typ)) objFlags |= 64;
         if (IS_THRONE(lev->typ))  objFlags |= 128;
     }
+    /* a hostile monster in sight, in line, past the next square */
+    if (and_fire_target())
+        objFlags |= 256;
 
     for (dx = -1; dx <= 1; dx++) {
         for (dy = -1; dy <= 1; dy++) {

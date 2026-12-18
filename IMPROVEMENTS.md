@@ -132,8 +132,9 @@
 - [x] **Fouiller plusieurs fois** : un appui long sur « Fouiller » ou
   « Attendre » propose 5, 10 ou 20 fois. Le pont envoie le compte comme s'il
   était tapé (avec `n` devant si `number_pad` est actif).
-- [ ] **Bouton « Tirer »** : il lance ce qui est dans le carquois, ou ouvre son
-  choix s'il est vide ; la direction se donne avec la croix.
+- [x] **Bouton « Tirer »** : il apparaît parmi les actions du moment quand un
+  monstre hostile est en vue, en ligne droite, à 2 à 8 cases. Il lance ce qui
+  est dans le carquois ; s'il est vide, le jeu demande quoi tirer.
 - [ ] **Appui long sur un objet de l'inventaire** : un menu court avec les
   actions qui ont du sens pour lui (manger, porter, manier, lire, lancer,
   nommer).
