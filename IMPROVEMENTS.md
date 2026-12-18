@@ -142,8 +142,10 @@
 
 ## Fiabilité
 
-- [ ] **Sauvegarde de secours** : garder une copie de la dernière sauvegarde,
-  restaurable depuis **Réglages > Sauvegardes** si le fichier est abîmé.
+- [x] **Sauvegarde de secours** : à chaque lancement, une copie des parties si
+  elles ont changé, et la copie d'avant. **Réglages > Sauvegardes >
+  Restaurer une copie de secours** en remet une, comme un import (les parties
+  remplacées sont mises de côté).
 - [ ] **Rapport de plantage lisible** : après un arrêt du jeu, montrer le
   `paniclog` au lancement suivant, avec un bouton pour le copier.
 
