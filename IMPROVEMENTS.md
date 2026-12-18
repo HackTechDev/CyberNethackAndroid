@@ -146,8 +146,9 @@
   elles ont changé, et la copie d'avant. **Réglages > Sauvegardes >
   Restaurer une copie de secours** en remet une, comme un import (les parties
   remplacées sont mises de côté).
-- [ ] **Rapport de plantage lisible** : après un arrêt du jeu, montrer le
-  `paniclog` au lancement suivant, avec un bouton pour le copier.
+- [x] **Rapport de plantage lisible** : au lancement, les lignes ajoutées au
+  `paniclog` depuis la dernière fois s'affichent, avec un bouton **Copier**.
+  Les erreurs de chargement d'une carte de l'éditeur y apparaissent aussi.
 
 ## Traduction
 
