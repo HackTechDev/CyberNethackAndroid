@@ -132,6 +132,8 @@ NetHackMain(int argc, char **argv)
     initoptions();
 
     iflags.force_invmenu = TRUE; /* Android: show yn dialogs */
+    /* Android: the scores go to a page, stdout is lost */
+    iflags.toptenwin = TRUE;
 
     init_nhwindows(&argc, argv);
 

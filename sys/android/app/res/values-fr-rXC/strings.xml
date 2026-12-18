@@ -18,6 +18,7 @@
 
     <!-- Title of the page that ends the game -->
     <string name="game_over">Connexion perdue</string>
+    <string name="best_scores">Légendes du Réseau</string>
 
     <!-- Help page: the word, and what it stands for in NetHack -->
     <string-array name="help_words">

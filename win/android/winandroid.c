@@ -841,20 +841,26 @@ and_get_nh_event(void)
  * ---------------------------------------------------------------------- */
 
 /* The text that ends the game ("Goodbye...", how the hero ended, the
-   score) gets a page of its own in the interface: same value in
-   NhEngineCallbacks.java */
+   score) and the list of the best scores that follows get pages of their
+   own in the interface: same values in NhEngineCallbacks.java */
 #define NHW_GAMEOVER_TEXT 0x105
+#define NHW_SCORES_TEXT 0x106
 
 static winid
 and_create_nhwindow(int type)
 {
-    static boolean gameover_text_done = FALSE;
+    static boolean gameover_text_done = FALSE, scores_text_done = FALSE;
 
-    /* really_done() destroys the map, then creates that window first */
-    if (type == NHW_TEXT && program_state.gameover && WIN_MAP == WIN_ERR
-        && !gameover_text_done) {
-        gameover_text_done = TRUE;
-        type = NHW_GAMEOVER_TEXT;
+    /* really_done() destroys the map, then creates that window first,
+       and topten() the one of the scores */
+    if (type == NHW_TEXT && program_state.gameover && WIN_MAP == WIN_ERR) {
+        if (!gameover_text_done) {
+            gameover_text_done = TRUE;
+            type = NHW_GAMEOVER_TEXT;
+        } else if (!scores_text_done && iflags.toptenwin) {
+            scores_text_done = TRUE;
+            type = NHW_SCORES_TEXT;
+        }
     }
     return JNICallI(jCreateWindow, type);
 }

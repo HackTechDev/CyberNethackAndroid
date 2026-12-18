@@ -31,8 +31,10 @@
   score) occupe tout l'écran, sous le titre « Connexion perdue » en magenta
   (« Fin de partie » en français classique), avec un bouton Continuer.
 - [x] **Icône et écran de démarrage** : le « @ » du héros en néon.
-- [ ] **Tableau des scores néon** : les meilleures parties sur une page dans
-  le style de la fin de partie.
+- [x] **Tableau des scores néon** : après la page de fin, les meilleures
+  parties sur une page « Légendes du Réseau » (« Meilleurs scores » en
+  français classique), la partie qui vient de finir en cyan. Avant, ces
+  scores partaient sur la sortie standard et n'étaient jamais affichés.
 - [ ] **Effet d'écran cathodique**, désactivable : lignes fines et léger halo
   sur la carte.
 - [ ] **Sons du thème** : quelques sons (porte, coup, niveau gagné) remplacés
