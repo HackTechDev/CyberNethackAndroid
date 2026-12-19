@@ -754,13 +754,41 @@ and_tell(const char *text)
     (void) and_nhgetch();
 }
 
+/* The hero as on the status line, then where and how the game stands:
+   "Sam the Stripling" and "Dlvl:2 HP:16(16) Xp:1 $:0 T:1" */
+static void
+save_summary(char *who, char *stats)
+{
+    char num[40];
+
+    Strcpy(who, svp.plname);
+    who[0] = highc(who[0]);
+    Strcat(who, title_the());
+    Strcat(who, !Upolyd
+                    ? gendered_word(rank_of(u.ulevel, Role_switch,
+                                            flags.female), flags.female)
+                    : pmname(&mons[u.umonnum], Ugender));
+    (void) describe_level(stats, 0);
+    (void) mungspaces(stats);
+    Sprintf(num, "%d(%d)", Upolyd ? u.mh : u.uhp,
+            Upolyd ? u.mhmax : u.uhpmax);
+    Sprintf(eos(stats), _(" HP:%s"), num);
+    Sprintf(num, "%d", u.ulevel);
+    Sprintf(eos(stats), _(" Xp:%s"), num);
+    Sprintf(eos(stats), " $:%ld", money_cnt(gi.invent));
+    Sprintf(num, "%ld", svm.moves);
+    Sprintf(eos(stats), _(" T:%s"), num);
+}
+
 /* "Save and quit" of the side menu, already confirmed there. Like dosave(),
    but without questions. Only call it where a command is expected. */
 static void
 save_and_exit(void)
 {
-    char buf[BUFSZ];
+    char buf[BUFSZ * 2], who[BUFSZ], stats[BUFSZ];
 
+    /* before saving, which frees the game */
+    save_summary(who, stats);
     clear_nhwindow(WIN_MESSAGE);
     pline("Saving...");
     program_state.done_hup = 0;
@@ -772,8 +800,8 @@ save_and_exit(void)
         u.uhp = -1; /* universal game's over indicator */
         /* the message window of the UI never waits: a small dialog
            says the game is saved until the player closes it */
-        Snprintf(buf, sizeof buf, "%s %s", _("Your game is saved."),
-                 _("Be seeing you..."));
+        Snprintf(buf, sizeof buf, "%s\n%s\n\n%s %s", who, stats,
+                 _("Your game is saved."), _("Be seeing you..."));
         and_tell(buf);
         exit_nhwindows(_("Be seeing you..."));
         nh_terminate(EXIT_SUCCESS);
