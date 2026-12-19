@@ -1688,6 +1688,9 @@ and_player_selection(void)
 /* Sent by a long press on Search or Wait, before the count and the
    command: same value in CommandPaletteWidget.java */
 #define COUNT_PREFIX 0x83
+/* Sent by a shortcut button before a command and the letter of the
+   object it uses: same value in WidgetLayout.java */
+#define ITEM_SHORTCUT 0x84
 
 /* put the count of the next command in the input buffer, as typed */
 static void
@@ -1717,6 +1720,10 @@ and_nhgetch(void)
 
     if (c == DESCRIBE_SQUARE)
         return and_nhgetch(); /* only meant for a command */
+    if (c == ITEM_SHORTCUT) {
+        (void) JNICallI(jReceiveKey), (void) JNICallI(jReceiveKey);
+        return and_nhgetch(); /* likewise */
+    }
     if (c == COUNT_PREFIX) {
         and_push_count(JNICallI(jReceiveKey));
         return and_nhgetch();
@@ -1760,6 +1767,15 @@ and_nh_poskey(coordxy *x, coordxy *y, int *mod)
     if (c == COUNT_PREFIX) {
         and_push_count(JNICallI(jReceiveKey));
         return and_nh_poskey(x, y, mod);
+    }
+    if (c == ITEM_SHORTCUT) {
+        int cmd = JNICallI(jReceiveKey), letter = JNICallI(jReceiveKey);
+
+        if (program_state.input_state != commandInp || program_state.gameover)
+            return and_nh_poskey(x, y, mod);
+        /* getobj() takes the letter from the queue, without asking */
+        cmdq_add_key(CQ_CANNED, (char) letter);
+        return cmd;
     }
     if (c == DESCRIBE_SQUARE) {
         coordxy sx, sy;
