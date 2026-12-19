@@ -112,3 +112,20 @@
 
 - [ ] **README de ForkFront** : il parle encore de NetHack 3.6.7 et de l'ancien
   nom du projet. À corriger dans le dépôt du sous-module.
+
+## Corrections faites
+
+- [x] **Entrée « Sauvegarder » du menu latéral** : retirée. La commande de
+  sauvegarde de NetHack quitte toujours le jeu, donc elle faisait la même
+  chose que « Sauvegarder et quitter », sans sa confirmation.
+- [x] **Fin de « Sauvegarder et quitter »** : le jeu se fermait aussitôt, sans
+  message, car la fenêtre de messages de l'interface n'attend jamais. Une
+  petite fenêtre résume maintenant la partie (nom et titre, niveau, PV,
+  expérience, or, tours) et dit « Votre partie est sauvegardée. À
+  bientôt... » ; le jeu se ferme sur « OK ».
+- [x] **Curseurs des réglages** : les ouvrir faisait planter l'application
+  (« Opacité du bord de la carte ») et leur texte d'aide s'affichait sous la
+  forme « @2131755628 ».
+- [x] **Héros trop près du pavé de direction** : la carte le gardait au milieu
+  de l'écran. Le réglage « Hauteur du héros à l'écran » le place de 20 % à
+  50 % de la hauteur, à 35 % par défaut.
