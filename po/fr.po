@@ -7597,6 +7597,31 @@ msgid "Not identified yet."
 msgstr "Pas encore identifié."
 
 #: win/android/winandroid.c
+#, c-format
+msgid "Turns: %ld"
+msgstr "Tours : %ld"
+
+#: win/android/winandroid.c
+#, c-format
+msgid "Deepest level reached: %d"
+msgstr "Niveau le plus profond atteint : %d"
+
+#: win/android/winandroid.c
+#, c-format
+msgid "Experience level: %d"
+msgstr "Niveau d'expérience : %d"
+
+#: win/android/winandroid.c
+#, c-format
+msgid "Gold carried: %ld"
+msgstr "Or en poche : %ld"
+
+#: win/android/winandroid.c
+#, c-format
+msgid "Creatures vanquished: %ld"
+msgstr "Créatures vaincues : %ld"
+
+#: win/android/winandroid.c
 msgid "Blessed or cursed: unknown."
 msgstr "Béni ou maudit : inconnu."
 

@@ -847,6 +847,59 @@ query_level_features(JNIEnv *env)
     return lines_to_array(env, lines, n);
 }
 
+#define QUERY_GAME_STATS 3
+#define MAX_KILL_LINES 15
+
+/* For the most killed creatures first */
+static int
+cmp_killed(const genericptr vptr1, const genericptr vptr2)
+{
+    int i1 = *(const int *) vptr1, i2 = *(const int *) vptr2;
+    int d1 = svm.mvitals[i1].died, d2 = svm.mvitals[i2].died;
+
+    return (d1 != d2) ? d2 - d1 : i1 - i2;
+}
+
+/* Where the game stands: turns, depth, experience, gold, then the
+   creatures killed, the most killed first */
+static jobjectArray
+query_game_stats(JNIEnv *env)
+{
+    static char buf[6 + MAX_KILL_LINES][BUFSZ];
+    const char *lines[6 + MAX_KILL_LINES];
+    int kinds[NUMMONS];
+    int i, n = 0, nkinds = 0;
+    long total = 0L;
+
+    for (i = LOW_PM; i < NUMMONS; i++)
+        if (svm.mvitals[i].died) {
+            kinds[nkinds++] = i;
+            total += (long) svm.mvitals[i].died;
+        }
+    qsort((genericptr_t) kinds, nkinds, sizeof *kinds, cmp_killed);
+
+    Sprintf(buf[n], _("Turns: %ld"), svm.moves);
+    n++;
+    Sprintf(buf[n], _("Deepest level reached: %d"),
+            deepest_lev_reached(FALSE));
+    n++;
+    Sprintf(buf[n], _("Experience level: %d"), u.ulevel);
+    n++;
+    Sprintf(buf[n], _("Gold carried: %ld"), money_cnt(gi.invent));
+    n++;
+    Sprintf(buf[n], _("Creatures vanquished: %ld"), total);
+    n++;
+    for (i = 0; i < nkinds && i < MAX_KILL_LINES; i++) {
+        Snprintf(buf[n], BUFSZ, "%d \u00d7 %s",
+                 (int) svm.mvitals[kinds[i]].died,
+                 C_("monster", pmname(&mons[kinds[i]], NEUTRAL)));
+        n++;
+    }
+    for (i = 0; i < n; i++)
+        lines[i] = buf[i];
+    return lines_to_array(env, lines, n);
+}
+
 /* Information asked by the interface while the game waits for a command.
    Called on the engine thread; returns null when there is nothing. */
 JNIEXPORT jobjectArray JNICALL
@@ -862,6 +915,8 @@ Java_com_tbd_forkfront_engine_NetHackIO_Query(JNIEnv *env,
         return query_square_name(env, a, b);
     case QUERY_LEVEL_FEATURES:
         return query_level_features(env);
+    case QUERY_GAME_STATS:
+        return query_game_stats(env);
     }
     return (jobjectArray) 0;
 }

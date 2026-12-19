@@ -10077,3 +10077,8 @@ msgstr "player_selection : valeur d'origine choisie incorrecte %d"
 # l'en-tête de ^X ne doit pas se confondre avec l'origine (race)
 msgid "Background:"
 msgstr "Parcours :"
+
+# statistiques de la partie (Android)
+#, c-format
+msgid "Gold carried: %ld"
+msgstr "Eddies en poche : %ld"
