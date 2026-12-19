@@ -70,6 +70,32 @@
   sauvegardé et exporté avec la partie.
 - [ ] **Mini-carte** : une vignette du niveau dans un coin quand la carte est
   zoomée ; la toucher recentre la vue.
+- [ ] **Hauteur du héros selon l'orientation** : une valeur pour le portrait
+  et une pour le paysage, où les boutons sont sur les côtés et 35 % place le
+  héros trop haut.
+- [ ] **Bouton « Recentrer »** : après avoir fait glisser la carte, un petit
+  bouton ramène la vue sur le héros, sans attendre le prochain pas.
+- [ ] **Repères en bord d'écran** : quand la carte est zoomée, une petite
+  flèche au bord indique un escalier découvert ou un monstre visible hors du
+  cadre.
+- [ ] **Bouton d'action selon la case** : un seul bouton qui devient
+  « Descendre » sur un escalier, « Ramasser » sur un objet, « Ouvrir » devant
+  une porte fermée, « Boire » sur une fontaine.
+- [ ] **Fiche d'objet au toucher** : un appui long sur un objet de
+  l'inventaire montre sa description, son poids, son état et les actions
+  possibles (porter, lancer, lire…).
+- [ ] **Lancer le tutoriel** : une entrée « Apprendre à jouer » dans le choix
+  du personnage ouvre le niveau tutoriel de NetHack 5.
+- [ ] **Résumé dans le choix du personnage** : étage, PV et tours sous chaque
+  partie, comme dans la fenêtre de sauvegarde, écrits dans le fichier `.meta`
+  à la sauvegarde.
+- [ ] **Date de dernière partie** : « joué il y a 2 jours » dans le choix du
+  personnage, les parties triées de la plus récente à la plus ancienne.
+- [ ] **Mode une main** : le pavé de direction et les boutons regroupés du côté
+  choisi (gauche ou droite), à portée du pouce.
+- [ ] **Dispositions enregistrées** : plusieurs dispositions de boutons sous un
+  nom (« Exploration », « Combat », « Manette »), choisies depuis le menu
+  latéral.
 
 ## Accessibilité
 
