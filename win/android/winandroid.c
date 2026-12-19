@@ -11,6 +11,9 @@
 #include "func_tab.h"   /* for extended commands */
 #include "dlb.h"
 
+void write_save_meta(void); /* androidmain.c */
+void and_game_summary(char *, char *);
+
 /*
  * Input buffer: Java pushes characters here; nhgetch() pops them.
  * Used for macro/script replay and for feeding strings to getlin().
@@ -539,8 +542,10 @@ JNIEXPORT void JNICALL
 Java_com_tbd_forkfront_engine_NetHackIO_SaveNetHackState(JNIEnv *env,
                                                          jobject thiz)
 {
-    if (!program_state.gameover && program_state.something_worth_saving)
+    if (!program_state.gameover && program_state.something_worth_saving) {
+        write_save_meta(); /* where the game stands, for the character list */
         save_currentstate();
+    }
 }
 
 /* The equipment page.  Same order as the Slot enum in Equipment.java. */
@@ -803,9 +808,10 @@ and_tell(const char *text)
 }
 
 /* The hero as on the status line, then where and how the game stands:
-   "Sam the Stripling" and "Dlvl:2 HP:16(16) Xp:1 $:0 T:1" */
-static void
-save_summary(char *who, char *stats)
+   "Sam the Stripling" and "Dlvl:2 HP:16(16) Xp:1 $:0 T:1".  Also written
+   in the .meta file of the save by androidmain.c. */
+void
+and_game_summary(char *who, char *stats)
 {
     char num[40];
 
@@ -836,7 +842,8 @@ save_and_exit(void)
     char buf[BUFSZ * 2], who[BUFSZ], stats[BUFSZ];
 
     /* before saving, which frees the game */
-    save_summary(who, stats);
+    and_game_summary(who, stats);
+    write_save_meta();
     clear_nhwindow(WIN_MESSAGE);
     pline("Saving...");
     program_state.done_hup = 0;

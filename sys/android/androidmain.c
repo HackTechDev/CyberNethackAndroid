@@ -47,12 +47,16 @@ remove_lock_file(const char *filename)
     unlink(locknambuf);
 }
 
-/* Write Android-specific save metadata sidecar for the Java UI */
-static void
+void and_game_summary(char *, char *); /* winandroid.c */
+void write_save_meta(void);
+
+/* Write Android-specific save metadata sidecar for the Java UI; written
+   again at each save, for the summary of the game */
+void
 write_save_meta(void)
 {
     FILE *fp;
-    char metafile[BUFSZ];
+    char metafile[BUFSZ], who[BUFSZ], stats[BUFSZ];
     const char *role_name, *race_name, *gender, *alignment;
 
     Sprintf(metafile, "%s.meta", fqname(gs.SAVEF, SAVEPREFIX, 0));
@@ -79,6 +83,10 @@ write_save_meta(void)
     fprintf(fp, "gender=%s\n",    gender);
     fprintf(fp, "alignment=%s\n", alignment);
     fprintf(fp, "wizard=%d\n",    wizard ? 1 : 0);
+    if (u.uhp > 0) {
+        and_game_summary(who, stats);
+        fprintf(fp, "summary=%s\n", stats);
+    }
     fclose(fp);
 }
 
