@@ -74,6 +74,30 @@
   du personnage ouvre le niveau tutoriel de NetHack 5.
 - [ ] **Mode une main** : le pavé de direction et les boutons regroupés du côté
   choisi (gauche ou droite), à portée du pouce.
+- [ ] **Raccourcis qui suivent l'objet** : un raccourci ne garde que la
+  lettre de l'objet ; si elle change (objet lancé puis ramassé, inventaire
+  réorganisé), il utilise un autre objet. Vérifier le nom avant d'agir et
+  griser le bouton quand l'objet n'est plus là.
+- [ ] **Raccourcis de sorts** : le même bouton pour un programme appris, lancé
+  d'un appui.
+- [ ] **Restaurer une seule partie** : restaurer une copie nommée remplace
+  aujourd'hui toutes les parties du téléphone. Ne restaurer que les fichiers
+  d'un personnage, choisi dans le choix du personnage.
+- [ ] **Encyclopédie depuis l'infobulle** : un appui long sur la bulle ouvre
+  la fiche complète du monstre ou de l'objet, avec le texte de
+  l'encyclopédie du jeu.
+- [ ] **Bande des monstres en vue** : une rangée d'icônes des monstres
+  visibles, les hostiles signalés ; un appui montre leur nom ou centre la
+  carte sur eux.
+- [ ] **Viser d'un appui** : pour lancer, tirer ou utiliser un appareil, les
+  huit directions possibles surlignées sur la carte ; on touche la cible.
+- [ ] **Aperçu du trajet** : avant un voyage lointain, le chemin prévu tracé
+  un instant sur la carte.
+- [ ] **Fiche d'objet enrichie** : dégâts d'une arme et CA d'une armure une
+  fois identifiées, comparés à l'objet porté.
+- [ ] **Chronique de la partie** : les grands événements que tient NetHack 5
+  (`#chronicle` : premier autel, boutiques, niveaux atteints) sur une page
+  en forme de frise.
 
 ## Accessibilité
 
@@ -89,6 +113,9 @@
   niveau, PV, tours) ; le toucher reprend la partie.
 - [ ] **Tablettes et écrans pliables** : en mode large, l'inventaire ou les
   messages restent ouverts à côté de la carte.
+- [ ] **Sauvegarde automatique régulière** : l'état de la partie enregistré
+  tous les N tours, pour ne rien perdre si le téléphone s'éteint ou si
+  Android ferme le jeu.
 - [ ] **Export automatique** : une copie des sauvegardes dans un dossier choisi
   (Drive, carte SD) à chaque sortie du jeu, en plus des copies de secours.
 
