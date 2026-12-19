@@ -694,7 +694,9 @@ Java_com_tbd_forkfront_engine_NetHackIO_GetObjectInfo(JNIEnv *env,
     int i, n = 0;
 
     if (program_state.gameover || !program_state.something_worth_saving
-        || menu_shown != WIN_INVEN)
+        || menu_shown == WIN_ERR
+        || (menu_shown != WIN_INVEN
+            && menu_shown != gc.cached_pickinv_win))
         return (jobjectArray) 0;
     for (o = gi.invent; o; o = o->nobj)
         if (o->invlet == letter)
