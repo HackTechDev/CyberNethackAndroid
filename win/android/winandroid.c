@@ -840,7 +840,7 @@ query_level_features(JNIEnv *env)
                     continue;
                 Snprintf(buf[n], BUFSZ, "%d\t%d\t%d\t%s", x, y,
                          distmin(u.ux, u.uy, x, y),
-                         _(defsyms[cmap].explanation));
+                         C_("symbol", defsyms[cmap].explanation));
                 lines[n] = buf[n];
                 n++;
             }
