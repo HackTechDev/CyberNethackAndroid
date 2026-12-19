@@ -725,6 +725,67 @@ Java_com_tbd_forkfront_engine_NetHackIO_GetObjectInfo(JNIEnv *env,
     return res;
 }
 
+/* The lines as a Java array of strings */
+static jobjectArray
+lines_to_array(JNIEnv *env, const char **lines, int n)
+{
+    jclass string_class = (*env)->FindClass(env, "java/lang/String");
+    jobjectArray res = (*env)->NewObjectArray(env, n, string_class, 0);
+    int i;
+
+    for (i = 0; i < n; i++) {
+        jstring js = create_jstring(lines[i]);
+
+        (*env)->SetObjectArrayElement(env, res, i, js);
+        destroy_jobject(js);
+    }
+    destroy_jobject(string_class);
+    return res;
+}
+
+#define QUERY_SQUARE_NAME 1
+
+/* The short name of a monster or object seen on this square, or nothing */
+static jobjectArray
+query_square_name(JNIEnv *env, int x, int y)
+{
+    const char *lines[1], *firstmatch = 0;
+    char buf[BUFSZ];
+    coord cc;
+    int glyph;
+
+    if (!isok(x, y) || u_at(x, y))
+        return (jobjectArray) 0;
+    glyph = glyph_at(x, y);
+    if (!glyph_is_monster(glyph) && !glyph_is_object(glyph)
+        && !glyph_is_invisible(glyph))
+        return (jobjectArray) 0;
+    cc.x = x, cc.y = y;
+    buf[0] = '\0';
+    (void) do_screen_description(cc, TRUE, 0, buf, &firstmatch, NULL);
+    if (!firstmatch || !*firstmatch)
+        return (jobjectArray) 0;
+    lines[0] = firstmatch;
+    return lines_to_array(env, lines, 1);
+}
+
+/* Information asked by the interface while the game waits for a command.
+   Called on the engine thread; returns null when there is nothing. */
+JNIEXPORT jobjectArray JNICALL
+Java_com_tbd_forkfront_engine_NetHackIO_Query(JNIEnv *env,
+                                              jobject thiz UNUSED,
+                                              jint kind, jint a, jint b)
+{
+    if (program_state.gameover || !program_state.something_worth_saving
+        || program_state.input_state != commandInp)
+        return (jobjectArray) 0;
+    switch (kind) {
+    case QUERY_SQUARE_NAME:
+        return query_square_name(env, a, b);
+    }
+    return (jobjectArray) 0;
+}
+
 /* Prepares the command that puts the object with this letter in the slot,
    or that empties it for '-'.  Returns the key that runs the command, or 0
    if the game is not waiting for one. */
