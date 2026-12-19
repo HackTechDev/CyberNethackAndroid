@@ -2339,8 +2339,14 @@ and_cliparound(int x, int y)
         for (dy = -1; dy <= 1; dy++) {
             if (dx == 0 && dy == 0) continue;
             int nx = u.ux + dx, ny = u.uy + dy;
-            if (isok(nx, ny) && svl.level.monsters[nx][ny])
+            struct monst *mtmp;
+
+            if (isok(nx, ny) && (mtmp = svl.level.monsters[nx][ny]) != 0) {
                 monMask |= (1 << ((dx + 1) + (dy + 1) * 3));
+                /* a hostile monster seen next to the hero */
+                if (canspotmon(mtmp) && !mtmp->mpeaceful && !mtmp->mtame)
+                    objFlags |= 512;
+            }
         }
     }
 
