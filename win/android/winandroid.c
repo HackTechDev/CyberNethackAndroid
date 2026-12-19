@@ -670,6 +670,54 @@ Java_com_tbd_forkfront_engine_NetHackIO_GetEquipment(JNIEnv *env,
     return res;
 }
 
+/* The menu the player is choosing in, or WIN_ERR */
+static winid menu_shown = WIN_ERR;
+
+/* The sheet of the object with this letter, while the inventory is shown:
+   its name, its kind, its weight, then what is not known yet.  Called on
+   the engine thread while it waits for the choice. */
+JNIEXPORT jobjectArray JNICALL
+Java_com_tbd_forkfront_engine_NetHackIO_GetObjectInfo(JNIEnv *env,
+                                                      jobject thiz UNUSED,
+                                                      jint letter)
+{
+    const char *lines[5];
+    char weight[BUFSZ];
+    jclass string_class;
+    jobjectArray res;
+    struct obj *o;
+    int i, n = 0;
+
+    if (program_state.gameover || !program_state.something_worth_saving
+        || menu_shown != WIN_INVEN)
+        return (jobjectArray) 0;
+    for (o = gi.invent; o; o = o->nobj)
+        if (o->invlet == letter)
+            break;
+    if (!o)
+        return (jobjectArray) 0;
+
+    lines[n++] = doname(o);
+    lines[n++] = let_to_name(o->oclass, FALSE, FALSE);
+    Sprintf(weight, _("Weight: %u"), o->owt);
+    lines[n++] = weight;
+    if (!objects[o->otyp].oc_name_known && !objects[o->otyp].oc_uname)
+        lines[n++] = _("Not identified yet.");
+    if (!o->bknown)
+        lines[n++] = _("Blessed or cursed: unknown.");
+
+    string_class = (*env)->FindClass(env, "java/lang/String");
+    res = (*env)->NewObjectArray(env, n, string_class, 0);
+    for (i = 0; i < n; i++) {
+        jstring js = create_jstring(lines[i]);
+
+        (*env)->SetObjectArrayElement(env, res, i, js);
+        destroy_jobject(js);
+    }
+    destroy_jobject(string_class);
+    return res;
+}
+
 /* Prepares the command that puts the object with this letter in the slot,
    or that empties it for '-'.  Returns the key that runs the command, or 0
    if the game is not waiting for one. */
@@ -1218,7 +1266,12 @@ and_select_menu_r(winid wid, int how, MENU_ITEM_P **selected, int reentry)
 static int
 and_select_menu(winid wid, int how, MENU_ITEM_P **selected)
 {
-    return and_select_menu_r(wid, how, selected, 0);
+    int n;
+
+    menu_shown = wid;
+    n = and_select_menu_r(wid, how, selected, 0);
+    menu_shown = WIN_ERR;
+    return n;
 }
 
 static char

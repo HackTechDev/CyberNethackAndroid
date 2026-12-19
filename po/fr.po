@@ -7588,6 +7588,18 @@ msgstr "Quitter la partie ? Elle sera sauvegardée."
 msgid "Your game is saved."
 msgstr "Votre partie est sauvegardée."
 
+#: win/android/winandroid.c
+msgid "Weight: %u"
+msgstr "Poids : %u"
+
+#: win/android/winandroid.c
+msgid "Not identified yet."
+msgstr "Pas encore identifié."
+
+#: win/android/winandroid.c
+msgid "Blessed or cursed: unknown."
+msgstr "Béni ou maudit : inconnu."
+
 msgid "Gee!  All of a sudden, you can see right through yourself."
 msgstr "Ça alors !  Tout à coup, vous voyez à travers vous-même."
 
