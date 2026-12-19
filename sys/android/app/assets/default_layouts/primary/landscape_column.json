@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "widgets": [
+    {
+      "type": "status",
+      "anchor": {
+        "horizontal": "LEFT",
+        "vertical": "TOP",
+        "marginLeft": "0dp",
+        "marginTop": "0dp"
+      },
+      "size": {
+        "width": "240dp",
+        "height": "100dp"
+      },
+      "properties": {
+        "opacity": 191,
+        "fontSize": 13
+      }
+    },
+    {
+      "type": "message",
+      "anchor": {
+        "horizontal": "LEFT",
+        "vertical": "TOP",
+        "marginLeft": "0dp",
+        "marginTop": "102dp",
+        "marginBottom": "92dp"
+      },
+      "size": {
+        "width": "240dp",
+        "height": "MATCH_PARENT"
+      },
+      "properties": {
+        "opacity": 191,
+        "fontSize": 13,
+        "rows": 8
+      }
+    },
+    {
+      "type": "command_palette",
+      "anchor": {
+        "horizontal": "LEFT",
+        "vertical": "BOTTOM",
+        "marginLeft": "0dp",
+        "marginBottom": "0dp"
+      },
+      "size": {
+        "width": "240dp",
+        "height": "88dp"
+      },
+      "properties": {
+        "opacity": 191,
+        "fontSize": 14,
+        "horizontal": true,
+        "rows": 2,
+        "contextualOnly": true,
+        "pinnedCommands": [
+          "s"
+        ]
+      }
+    },
+    {
+      "type": "command_palette",
+      "anchor": {
+        "horizontal": "RIGHT",
+        "vertical": "TOP",
+        "marginRight": "0dp",
+        "marginTop": "0dp",
+        "marginBottom": "176dp"
+      },
+      "size": {
+        "width": "160dp",
+        "height": "MATCH_PARENT"
+      },
+      "properties": {
+        "opacity": 191,
+        "fontSize": 14,
+        "horizontal": false,
+        "columns": 2,
+        "contextualOnly": false
+      }
+    },
+    {
+      "type": "dpad",
+      "anchor": {
+        "horizontal": "RIGHT",
+        "vertical": "BOTTOM",
+        "marginRight": "0dp",
+        "marginBottom": "8dp"
+      },
+      "size": {
+        "width": "160dp",
+        "height": "160dp"
+      },
+      "properties": {
+        "opacity": 191
+      }
+    }
+  ]
+}
