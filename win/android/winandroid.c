@@ -800,6 +800,53 @@ query_square_name(JNIEnv *env, int x, int y)
     return lines_to_array(env, lines, 1);
 }
 
+#define QUERY_LEVEL_FEATURES 2
+#define MAX_FEATURES 60
+
+/* Is this remembered map symbol a place worth going back to? */
+static boolean
+feature_cmap(int cmap)
+{
+    switch (cmap) {
+    case S_upstair: case S_dnstair: case S_upladder: case S_dnladder:
+    case S_brupstair: case S_brdnstair: case S_brupladder:
+    case S_brdnladder: case S_altar: case S_grave: case S_throne:
+    case S_sink: case S_fountain: case S_magic_portal:
+        return TRUE;
+    }
+    return FALSE;
+}
+
+/* The places of the level the hero remembers: stairs, ladders, altars,
+   fountains...  One line each, the stairs and ladders first: x, y, the
+   distance from the hero and the name, separated by tabs. */
+static jobjectArray
+query_level_features(JNIEnv *env)
+{
+    static char buf[MAX_FEATURES][BUFSZ];
+    const char *lines[MAX_FEATURES];
+    int pass, x, y, n = 0;
+
+    for (pass = 0; pass < 2; pass++)
+        for (y = 0; y < ROWNO; y++)
+            for (x = 1; x < COLNO; x++) {
+                int glyph = levl[x][y].glyph, cmap;
+
+                if (n >= MAX_FEATURES || !glyph_is_cmap(glyph))
+                    continue;
+                cmap = glyph_to_cmap(glyph);
+                if (!feature_cmap(cmap)
+                    || (pass == 0) != (cmap <= S_brdnladder))
+                    continue;
+                Snprintf(buf[n], BUFSZ, "%d\t%d\t%d\t%s", x, y,
+                         distmin(u.ux, u.uy, x, y),
+                         _(defsyms[cmap].explanation));
+                lines[n] = buf[n];
+                n++;
+            }
+    return lines_to_array(env, lines, n);
+}
+
 /* Information asked by the interface while the game waits for a command.
    Called on the engine thread; returns null when there is nothing. */
 JNIEXPORT jobjectArray JNICALL
@@ -813,6 +860,8 @@ Java_com_tbd_forkfront_engine_NetHackIO_Query(JNIEnv *env,
     switch (kind) {
     case QUERY_SQUARE_NAME:
         return query_square_name(env, a, b);
+    case QUERY_LEVEL_FEATURES:
+        return query_level_features(env);
     }
     return (jobjectArray) 0;
 }
