@@ -678,16 +678,44 @@ Java_com_tbd_forkfront_engine_NetHackIO_GetEquipment(JNIEnv *env,
 /* The menu the player is choosing in, or WIN_ERR */
 static winid menu_shown = WIN_ERR;
 
+/* The command that uses an object of the inventory, for a shortcut, or 0 */
+static char
+use_key(struct obj *o)
+{
+    switch (o->oclass) {
+    case POTION_CLASS:
+        return 'q';
+    case SCROLL_CLASS:
+    case SPBOOK_CLASS:
+        return 'r';
+    case WAND_CLASS:
+        return 'z';
+    case FOOD_CLASS:
+        return 'e';
+    case TOOL_CLASS:
+        return 'a';
+    case RING_CLASS:
+    case AMULET_CLASS:
+        return (o->owornmask & (W_RING | W_AMUL)) ? 'R' : 'P';
+    case WEAPON_CLASS:
+        return 'w';
+    case ARMOR_CLASS:
+        return (o->owornmask & W_ARMOR) ? 'T' : 'W';
+    }
+    return 0;
+}
+
 /* The sheet of the object with this letter, while the inventory is shown:
-   its name, its kind, its weight, then what is not known yet.  Called on
-   the engine thread while it waits for the choice. */
+   the key of a shortcut (empty if none) and a short name, then its full
+   name, its kind, its weight, then what is not known yet.  Called on the
+   engine thread while it waits for the choice. */
 JNIEXPORT jobjectArray JNICALL
 Java_com_tbd_forkfront_engine_NetHackIO_GetObjectInfo(JNIEnv *env,
                                                       jobject thiz UNUSED,
                                                       jint letter)
 {
-    const char *lines[5];
-    char weight[BUFSZ];
+    const char *lines[7];
+    char weight[BUFSZ], key[2];
     jclass string_class;
     jobjectArray res;
     struct obj *o;
@@ -704,6 +732,9 @@ Java_com_tbd_forkfront_engine_NetHackIO_GetObjectInfo(JNIEnv *env,
     if (!o)
         return (jobjectArray) 0;
 
+    key[0] = use_key(o), key[1] = '\0';
+    lines[n++] = key;
+    lines[n++] = cxname(o);
     lines[n++] = doname(o);
     lines[n++] = let_to_name(o->oclass, FALSE, FALSE);
     Sprintf(weight, _("Weight: %u"), o->owt);
