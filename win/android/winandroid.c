@@ -2423,6 +2423,12 @@ and_status_update(int idx, genericptr_t ptr, int chg, int percent, int color,
             last_hp = hp;
         }
 
+        /* how serious the hunger or the load is, for the interface */
+        if (idx == BL_HUNGER)
+            percent = u.uhs;
+        else if (idx == BL_CAP)
+            percent = near_capacity();
+
         jValue = create_jstring(text);
         (*jEnv)->CallVoidMethod(jEnv, jAppInstance, jStatusUpdate,
                                 idx, jValue, (jlong) 0L,
