@@ -89,8 +89,6 @@
 - [ ] **Bande des monstres en vue** : une rangée d'icônes des monstres
   visibles, les hostiles signalés ; un appui montre leur nom ou centre la
   carte sur eux.
-- [ ] **Viser d'un appui** : pour lancer, tirer ou utiliser un appareil, les
-  huit directions possibles surlignées sur la carte ; on touche la cible.
 - [ ] **Aperçu du trajet** : avant un voyage lointain, le chemin prévu tracé
   un instant sur la carte.
 - [ ] **Fiche d'objet enrichie** : dégâts d'une arme et CA d'une armure une
@@ -138,14 +136,6 @@
 
 - [ ] **Menus des options avancées et du mode débogage** : encore en partie en
   anglais.
-
-## Mineur
-
-- [ ] **README de ForkFront** : il parle encore de NetHack 3.6.7 et de l'ancien
-  nom du projet. À corriger dans le dépôt du sous-module.
-- [ ] **Flèches de bord sous la croix** : en paysage, les repères du bord
-  droit de la carte passent sous la croix directionnelle. Les décaler pour
-  éviter les widgets.
 
 ## Corrections faites
 
