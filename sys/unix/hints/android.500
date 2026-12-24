@@ -43,6 +43,8 @@ NHCFLAGS += -DTILES_IN_GLYPHMAP
 # at runtime via JNI before calling NetHackMain().
 NHCFLAGS += -DHACKDIR="\"$(HACKDIR)\""
 
+# Without a level, clang compiles at -O0.
+CFLAGS += -O2
 CFLAGS += -I../include
 CFLAGS += $(NHCFLAGS)
 CFLAGS += -fPIC -fvisibility=default
