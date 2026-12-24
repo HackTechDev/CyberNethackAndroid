@@ -694,6 +694,9 @@ topten(int how, time_t when)
     copynchars(t0->plgend, genders[flags.female].filecode, ROLESZ);
     copynchars(t0->plalign, aligns[1 - u.ualign.type].filecode, ROLESZ);
     copynchars(t0->name, svp.plname, NAMSZ);
+#ifdef ANDROID
+    and_trim_utf8(t0->name);
+#endif
     formatkiller(t0->death, sizeof t0->death, how, TRUE);
     t0->birthdate = yyyymmdd(ubirthday);
     t0->deathdate = yyyymmdd(when);

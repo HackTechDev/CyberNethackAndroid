@@ -1077,6 +1077,9 @@ bot_via_windowport(void)
     if (i > 30) {
         i = 30 - (int) (strlen(the) + strlen(titl));
         nb[max(i, BOTL_NSIZ)] = '\0';
+#ifdef ANDROID
+        and_trim_utf8(nb);
+#endif
     }
     Strcpy(nb = eos(nb), the);
     Strcpy(nb = eos(nb), titl);

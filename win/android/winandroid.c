@@ -389,6 +389,44 @@ utf8_encode(unsigned ch, char *buf)
     return 3;
 }
 
+/* drop the last character of str if a length limit cut it in the middle */
+void
+and_trim_utf8(char *str)
+{
+    size_t len = strlen(str), start = len;
+
+    while (start > 0 && ((unsigned char) str[start - 1] & 0xC0) == 0x80)
+        start--;
+    /* str[start - 1] begins the last character, unless it is ASCII */
+    if (start > 0 && (unsigned char) str[start - 1] >= 0xC0
+        && !utf8_seqlen((const unsigned char *) &str[start - 1]))
+        str[start - 1] = '\0';
+}
+
+/* write n Java characters to buf as UTF-8, as many as fit in size bytes with
+   the terminating NUL; what the game can't show becomes '?' */
+static void
+jchars_to_utf8(const jchar *chars, int n, char *buf, int size)
+{
+    char ch[3];
+    int i, len, k = 0;
+
+    for (i = 0; i < n; i++) {
+        if (chars[i] >= 0xA0 && (chars[i] < 0xD800 || chars[i] > 0xDFFF)) {
+            len = utf8_encode((unsigned) chars[i], ch);
+        } else {
+            ch[0] = (chars[i] < 0x80 && isprint((int) chars[i]))
+                        ? (char) chars[i] : '?';
+            len = 1;
+        }
+        if (k + len >= size)
+            break;
+        (void) memcpy(&buf[k], ch, (size_t) len);
+        k += len;
+    }
+    buf[k] = '\0';
+}
+
 /* copy of str as valid UTF-8: bytes that aren't part of a UTF-8 sequence
    are taken as CP437 symbols; the caller frees the result */
 static char *
@@ -2048,23 +2086,20 @@ and_n_getline_r(const char *question, char *buf, int nMax, int showLog,
     jstring jstr;
     jbyteArray jq;
     const jchar *pChars;
-    int i, n;
+    int n;
 
     jq   = create_bytearray(question);
     jstr = (jstring) JNICallO(jGetLine, jq, nMax, showLog, reentry);
     destroy_jobject(jq);
 
     n = (int) (*jEnv)->GetStringLength(jEnv, jstr);
-    if (n >= nMax)
-        n = nMax - 1;
-    i = 0;
+    buf[0] = '\0';
     if (n > 0) {
         pChars = (*jEnv)->GetStringChars(jEnv, jstr, 0);
         if (*pChars == 0x80) {
             if (!program_state.gameover
                 && program_state.something_worth_saving) {
-                buf[0] = '\033';
-                i = 1;
+                Strcpy(buf, "\033");
             } else {
                 (*jEnv)->ReleaseStringChars(jEnv, jstr, pChars);
                 destroy_jobject(jstr);
@@ -2072,27 +2107,13 @@ and_n_getline_r(const char *question, char *buf, int nMax, int showLog,
                 return;
             }
         } else if (*pChars == '\033') {
-            buf[0] = '\033';
-            i = 1;
+            Strcpy(buf, "\033");
         } else {
-            int k;
-
-            /* i counts bytes in buf; accented letters take more than one */
-            for (k = 0; k < n && i < nMax - 3; k++) {
-                if (pChars[k] < 0x80)
-                    buf[i++] = isprint((int) pChars[k])
-                               ? (char) pChars[k] : '?';
-                else if (pChars[k] >= 0xA0
-                         && (pChars[k] < 0xD800 || pChars[k] > 0xDFFF))
-                    i += utf8_encode((unsigned) pChars[k], &buf[i]);
-                else
-                    buf[i++] = '?';
-            }
+            jchars_to_utf8(pChars, n, buf, nMax);
         }
         (*jEnv)->ReleaseStringChars(jEnv, jstr, pChars);
     }
     destroy_jobject(jstr);
-    buf[i] = '\0';
 }
 
 static void
@@ -2116,7 +2137,7 @@ and_askname(void)
 {
     const jchar *pChars;
     jstring jstr;
-    int i, n, w;
+    int i, n;
 
     char **saves = get_saved_games();
     int nSaves = 0;
@@ -2135,11 +2156,9 @@ and_askname(void)
         destroy_jobject((*jEnv)->GetObjectArrayElement(jEnv, strings, i));
     destroy_jobject(strings);
 
+    /* the name, then '1' for wizard mode or '0' */
     n = (int) (*jEnv)->GetStringLength(jEnv, jstr) - 1;
-    w = n;
-    if (n >= PL_NSIZ)
-        n = PL_NSIZ - 1;
-    i = 0;
+    svp.plname[0] = '\0';
     if (n > 0) {
         pChars = (*jEnv)->GetStringChars(jEnv, jstr, 0);
         if (*pChars == 0x80 || *pChars == '\033') {
@@ -2147,14 +2166,11 @@ and_askname(void)
             and_exit_nhwindows("bye");
             nh_terminate(EXIT_SUCCESS);
         }
-        if (pChars[w] == '1')
+        if (pChars[n] == '1')
             wizard = TRUE;
-        for (; i < n; i++)
-            svp.plname[i] = isprint((unsigned char) pChars[i])
-                            ? (char) pChars[i] : '?';
+        jchars_to_utf8(pChars, n, svp.plname, PL_NSIZ);
         (*jEnv)->ReleaseStringChars(jEnv, jstr, pChars);
     }
-    svp.plname[i] = '\0';
     destroy_jobject(jstr);
 }
 

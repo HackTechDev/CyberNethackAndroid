@@ -13,6 +13,9 @@ void debuglog(const char *, ...) __attribute__((format(printf, 1, 2)));
 void and_error(const char *, ...) __attribute__((format(printf, 1, 2), noreturn));
 #define error and_error
 
+/* The names are UTF-8: for the places that cut them at a number of bytes */
+void and_trim_utf8(char *);
+
 /* Port features */
 #ifndef DLB
 #define DLB                     /* bundle data files into nhdat */
