@@ -57,18 +57,29 @@ and_input_buffer_pop_all(void)
     return buf;
 }
 
-/* Called from Java to push a UTF-8 string into the input buffer */
-JNIEXPORT void JNICALL
-Java_com_tbd_forkfront_engine_NetHackIO_pushInput(JNIEnv *env, jobject thiz,
-                                                  jstring str)
+/* Prepares the extended command with this name: and_get_ext_cmd() takes the
+   name from the input buffer.  Returns the key that runs the command, or 0
+   if the game is not waiting for one: the letters of the name would be read
+   as commands.  Called on the engine thread. */
+JNIEXPORT jint JNICALL
+Java_com_tbd_forkfront_engine_NetHackIO_PrepareExtCmd(JNIEnv *env,
+                                                      jobject thiz UNUSED,
+                                                      jstring name)
 {
-    const char *pChars = (*env)->GetStringUTFChars(env, str, 0);
+    const char *pChars;
+
+    if (program_state.gameover || !program_state.something_worth_saving
+        || program_state.input_state != commandInp)
+        return 0;
+
+    pChars = (*env)->GetStringUTFChars(env, name, 0);
     if (pChars) {
         int i;
         for (i = 0; pChars[i]; i++)
             and_input_buffer_push(pChars[i]);
-        (*env)->ReleaseStringUTFChars(env, str, pChars);
+        (*env)->ReleaseStringUTFChars(env, name, pChars);
     }
+    return extcmd_initiator();
 }
 
 /* -------------------------------------------------------------------------
