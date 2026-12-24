@@ -121,9 +121,11 @@
 
 - [ ] **Pages mémoire de 16 Ko** : `libnethack.so` est alignée sur 16 Ko, mais
   le jeu n'a été testé que sur un appareil à pages de 4 Ko.
-- [ ] **Hearse** (partage de fichiers bones) : `config.xml` annonce encore
-  `Gurr Android Nethack 3.6.0` comme client et `54` comme version de NetHack.
-  Vérifier ces valeurs pour NetHack 5.0.0.
+- [ ] **Hearse** (partage de fichiers bones) : caché (`hearseAvailable` à
+  `false` dans `config.xml`), car il ne marchait pas. Pour le remettre :
+  appeler `Hearse.start()`, que rien n'appelle ; trouver un serveur en HTTPS,
+  car Android bloque le HTTP et l'adresse e-mail partirait en clair ; corriger
+  le client (`Gurr Android Nethack 3.6.0`) et la version (`54`) annoncés.
 - [ ] **`SmokeTest`** : ce test (`./gradlew connectedAndroidTest`) n'a pas encore
   été lancé. Sauvegarder d'abord les parties : il peut désinstaller
   l'application à la fin.
